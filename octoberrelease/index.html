@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6D1V6P86GC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6D1V6P86GC');
+  </script>
+  <!-- Share preview metadata: edit title/description/image here when you want to refresh link previews. -->
+  <meta name="description" content="Find the hidden overlap between three categories. Play today’s puzzle in under 2 minutes." />
+  <meta name="theme-color" content="#51341f" />
+  <meta name="apple-mobile-web-app-title" content="CG" />
+  <meta name="application-name" content="CG" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="/manifest.webmanifest?v=20260404c" />
+  <link rel="canonical" href="https://commongroundpuzzle.com/" />
+  <meta property="og:title" content="Common Ground: The Daily Connection Game" />
+  <meta property="og:description" content="Find the hidden overlap between three categories. Play today’s puzzle in under 2 minutes." />
+<meta property="og:image" content="https://raw.githubusercontent.com/thefullrob/Common-Ground/main/social-post-today.png?v=20260703" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1080" />
+  <meta property="og:url" content="https://commongroundpuzzle.com/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Common Ground: The Daily Connection Game" />
+  <meta name="twitter:description" content="Find the hidden overlap between three categories. Play today’s puzzle in under 2 minutes." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/thefullrob/Common-Ground/main/social-post-today.png?v=20260703" />
+  <title>Common Ground: The Daily Connection Game</title>
+      <style>
+    :root {
+      --bg: #f3efe6;
+      --panel: #fcfaf5;
+      --line: #d8cfbe;
+      --line-soft: #e8e0d3;
+      --ink: #162033;
+      --muted: #667188;
+      --cream: #f6f1e7;
+      --a-alpha: 0;
+      --b-alpha: 0;
+      --c-alpha: 0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255,255,255,0.75) 0, transparent 32%),
+        linear-gradient(180deg, #f7f4ed 0%, var(--bg) 100%);
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .app {
+      width: min(470px, 100%);
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      grid-auto-rows: max-content;
+    }
+
+
+    body.app-loading .app {
+      visibility: hidden;
+    }
+
+    body.app-ready .app {
+      visibility: visible;
+    }
+
+    .launch-screen {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      inset: 0;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.72) 0, transparent 34%),
+        linear-gradient(180deg, #f7f0df 0%, #efe3cb 52%, #e6d5b7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 4200;
+    }
+
+    .launch-screen[hidden] {
+      display: none;
+    }
+
+    .launch-card {
+      width: min(420px, 100%);
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+      text-align: center;
+      color: #111827;
+    }
+
+    .launch-mark {
+      width: 190px;
+      height: 170px;
+      position: relative;
+      filter: drop-shadow(0 18px 30px rgba(91, 59, 24, 0.10));
+    }
+
+    .launch-circle {
+      position: absolute;
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 6px solid #5b3820;
+      background: rgba(255, 250, 240, 0.18);
+    }
+
+    .launch-circle-a {
+      top: 2px;
+      left: 41px;
+    }
+
+    .launch-circle-b {
+      left: 10px;
+      top: 60px;
+    }
+
+    .launch-circle-c {
+      right: 10px;
+      top: 60px;
+    }
+
+    .launch-wordmark {
+      color: #231815;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.3rem, 6vw, 3.2rem);
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      margin-top: -4px;
+    }
+
+    .launch-copy {
+      max-width: 28ch;
+      color: #5f4525;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .launch-actions {
+      width: min(240px, 100%);
+      display: grid;
+      gap: 18px;
+    }
+
+    .launch-primary,
+    .launch-secondary {
+      min-height: 58px;
+      border-radius: 999px;
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .launch-primary {
+      background: #51341f;
+      color: #fffaf0;
+      border: 1px solid #51341f;
+    }
+
+    .launch-secondary {
+      background: rgba(255,249,240,0.62);
+      color: #51341f;
+      border: 1px solid rgba(81, 52, 31, 0.34);
+    }
+
+    .launch-meta {
+      display: grid;
+      gap: 4px;
+      color: #5f4525;
+    }
+
+    .launch-date {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .launch-number {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #7a5a35;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.04);
+    }
+
+    .top {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 6px 6px 0;
+      display: grid;
+      gap: 6px;
+      align-content: start;
+      height: fit-content;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      letter-spacing: 0.04em;
+      font-size: 2.25rem;
+      line-height: 0.95;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .hud {
+      display: grid;
+      gap: 6px;
+    }
+
+    .lives-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .lives {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 108px;
+      gap: 6px;
+    }
+
+    .life {
+      height: 8px;
+      border-radius: 999px;
+      border: 1px solid #cabfa8;
+      background: #e2d8c7;
+    }
+
+    .life.on {
+      background: #2f855a;
+      border-color: #2f855a;
+    }
+
+    .message {
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(252, 250, 245, 0.9);
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .message:empty {
+      display: none;
+    }
+
+    .game {
+      padding: 12px;
+      display: grid;
+      gap: 12px;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .game.transitioning {
+      opacity: 0.35;
+      transform: translateY(6px);
+    }
+
+    .board {
+      position: relative;
+      width: 100%;
+      height: 352px;
+      border-radius: 18px;
+      border: 1px solid var(--line-soft);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.75) 0, transparent 48%),
+        var(--cream);
+      overflow: hidden;
+    }
+
+    .circle {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 3px solid #243042;
+      transition: background-color 260ms ease, border-color 260ms ease;
+      pointer-events: none;
+    }
+
+    #circle-A { top: 24px; left: 50%; transform: translateX(-50%); background: rgba(96, 165, 250, var(--a-alpha)); }
+    #circle-B { top: 130px; left: calc(50% - 146px); background: rgba(244, 114, 182, var(--b-alpha)); }
+    #circle-C { top: 130px; right: calc(50% - 146px); background: rgba(134, 239, 172, var(--c-alpha)); }
+
+    .board.failed .circle {
+      border-color: #7f1d1d;
+    }
+
+    .board.failed #circle-A,
+    .board.failed #circle-B,
+    .board.failed #circle-C {
+      background: rgba(220, 38, 38, 0.18);
+    }
+
+    .label {
+      position: absolute;
+      text-align: center;
+      font-size: 0.68rem;
+      line-height: 1.1;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid #d8cfbe;
+      background: #fcfaf5;
+      color: #3f4b61;
+      pointer-events: none;
+    }
+
+    #label-A { top: 74px; left: 50%; transform: translateX(-50%); }
+    #label-B { top: 220px; left: 16px; text-align: center; }
+    #label-C { top: 220px; right: 16px; text-align: center; }
+    /* Keep side labels inside their own half (clear of the bottom-center tile) and wrap instead of colliding. */
+    #label-B, #label-C {
+      width: max-content;
+      max-width: calc(50% - 62px);
+      white-space: normal;
+      border-radius: 12px;
+      text-wrap: balance;
+    }
+
+    .slot {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      transition: transform 130ms ease;
+    }
+
+    .slot::before,
+    .slot::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 2px;
+      background: #e11d48;
+      border-radius: 999px;
+      transition: opacity 120ms ease, transform 120ms ease, background-color 120ms ease;
+      z-index: 3;
+    }
+
+    .slot::before {
+      transform: rotate(45deg);
+    }
+
+    .slot::after {
+      transform: rotate(-45deg);
+    }
+
+    .slot.drag-target::before,
+    .slot.drag-target::after {
+      background: #111827;
+    }
+
+    .slot.drag-target::before {
+      transform: rotate(45deg) scale(1.15);
+    }
+
+    .slot.drag-target::after {
+      transform: rotate(-45deg) scale(1.15);
+    }
+
+    .slot.has-tile::before,
+    .slot.has-tile::after,
+    .slot.revealed::before,
+    .slot.revealed::after {
+      opacity: 0;
+    }
+
+    /* Slot positions are computed at runtime from the circle geometry. */
+
+    .bank {
+      border: 1px solid var(--line-soft);
+      border-radius: 18px;
+      padding: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(247,244,237,0.92));
+    }
+
+    .bank-title {
+      display: none;
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      min-height: 68px;
+    }
+
+    .tile {
+      border: 1.5px solid #af9f83;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfaf6 100%);
+      padding: 9px 7px;
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      min-height: 56px;
+      transition: border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .tile:hover {
+      border-color: #7b6d54;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .tile.selected { border-color: #111827; box-shadow: 0 0 0 2px #11182718; }
+    .tile.locked { border-color: #b7791f; background: #fff1bf; cursor: default; }
+    .slot .tile {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 70px;
+      min-height: 44px;
+      transform: translate(-50%, -50%);
+      border-radius: 13px;
+      padding: 4px 4px 5px;
+      box-shadow: 0 7px 10px rgba(15, 23, 42, 0.06);
+      z-index: 2;
+    }
+    .slot .tile.long-text {
+      width: 82px;
+      min-height: 46px;
+    }
+    .slot .tile.very-long-text {
+      width: 94px;
+      min-height: 48px;
+      padding: 4px 3px 5px;
+    }
+
+    #slot-S1 .tile { transform: translate(-85%, -98%); }
+    #slot-S2 .tile { transform: translate(-15%, -98%); }
+    #slot-S3 .tile { transform: translate(-50%, 8%); }
+    #slot-S4 .tile { transform: translate(-50%, -46%); }
+
+    .text {
+      font-size: 0.72rem;
+      line-height: 1.1;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+    .tile.emoji-face .text {
+      font-size: 1.45rem;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+    .slot .tile.emoji-face .text {
+      font-size: 1.6rem;
+    }
+    .slot .tile.long-text .text {
+      font-size: 0.64rem;
+      line-height: 1.04;
+    }
+    .slot .tile.very-long-text .text {
+      font-size: 0.54rem;
+      line-height: 1.01;
+      letter-spacing: 0;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid #ccb999;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f8f1e2 0%, #f2e7d2 100%);
+      color: #162033;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 10px 8px;
+      cursor: pointer;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.72) inset;
+    }
+
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+    .controls button {
+      min-height: 44px;
+    }
+    #prev-btn,
+    #restart-btn {
+      background: linear-gradient(180deg, #fffdf8 0%, #f5ead7 100%);
+    }
+    #undo-btn {
+      background: linear-gradient(180deg, #f4eee3 0%, #ede3d2 100%);
+      color: #6b7280;
+    }
+    #clear-btn {
+      background: linear-gradient(180deg, #fffdf8 0%, #f5ead7 100%);
+      color: #162033;
+    }
+    .summary {
+      min-height: 18px;
+      text-align: center;
+      white-space: pre-line;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+     .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .top-action {
+      min-width: 70px;
+      padding: 8px 12px;
+      font-size: 0.68rem;
+    }
+
+    .stats-modal {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      inset: 0;
+      background: rgba(22, 32, 51, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 3900;
+    }
+
+    .stats-modal[hidden] {
+      display: none;
+    }
+
+    .stats-card {
+      width: min(460px, 100%);
+      max-height: min(82vh, 760px);
+      overflow: auto;
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+      display: grid;
+      gap: 14px;
+    }
+
+    .stats-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stats-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+    }
+
+    .stats-close,
+    .stats-reset {
+      min-height: 42px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stats-item,
+    .stats-puzzle-item {
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      background: #faf6ee;
+      padding: 12px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .stats-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #667188;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stats-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #162033;
+    }
+
+    .stats-note {
+      font-size: 0.78rem;
+      color: #667188;
+      line-height: 1.3;
+    }
+
+    .stats-puzzle-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .stats-puzzle-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #667188;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .stats-puzzle-meta {
+      font-size: 0.86rem;
+      color: #435066;
+      line-height: 1.35;
+    }
+    .share-panel {
+      display: grid;
+      gap: 10px;
+    }
+
+    .share-panel[hidden] {
+      display: none;
+    }
+
+    .tile-info-panel {
+      display: grid;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7f0e2 100%);
+      padding: 14px;
+      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .tile-info-panel[hidden] {
+      display: none;
+    }
+
+    .tile-info-kicker {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8a6b41;
+    }
+
+    .tile-info-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #162033;
+      line-height: 1.2;
+    }
+
+    .tile-info-section {
+      display: grid;
+      gap: 3px;
+    }
+
+    .tile-info-section[hidden] {
+      display: none;
+    }
+
+    .tile-info-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7a5a35;
+    }
+
+    .tile-info-copy {
+      font-size: 0.9rem;
+      color: #435066;
+      line-height: 1.4;
+    }
+
+    .share-card {
+      display: grid;
+      gap: 8px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7f0e2 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .share-kicker {
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8a6b41;
+    }
+
+    .share-headline {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #162033;
+      line-height: 1.2;
+    }
+
+    .share-subcopy,
+    .share-helper {
+      font-size: 0.88rem;
+      color: #526074;
+      line-height: 1.35;
+    }
+
+    .share-preview {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: #162033;
+      background: rgba(255, 253, 248, 0.78);
+      border: 1px solid #e7dcc9;
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    #share-btn {
+      width: 100%;
+    }
+
+    .drag-ghost {
+      position: fixed;
+      z-index: 3000;
+      pointer-events: none;
+      border: 2px solid #111827;
+      border-radius: 12px;
+      background: #fff;
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+      padding: 8px 10px;
+      box-shadow: 0 12px 20px rgba(15, 23, 42, 0.2);
+      max-width: 180px;
+      text-align: center;
+    }
+
+    .tutorial {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      inset: 0;
+      background: rgba(22, 32, 51, 0.52);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+      z-index: 4000;
+    }
+
+    .tutorial[hidden] {
+      display: none;
+    }
+
+    .tutorial-card {
+      width: min(460px, 100%);
+      max-height: min(92vh, 860px);
+      max-height: min(92dvh, 860px);
+      overflow-y: auto;
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+      display: grid;
+      gap: 10px;
+    }
+
+    .tutorial-card h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      text-align: center;
+    }
+
+    .tutorial-copy {
+      color: #435066;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .tutorial-video-shell {
+      border: 1px solid var(--line-soft);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7efe2 100%);
+      padding: 10px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tutorial-video-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #111827;
+      aspect-ratio: 1320 / 2868;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+
+    .tutorial-video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #111827;
+    }
+
+    /* iOS < 15 has no aspect-ratio: reserve the video's height with padding instead. */
+    @supports not (aspect-ratio: 1 / 1) {
+      .tutorial-video-wrap { height: 0; padding-top: 217.2%; }
+      .tutorial-video { position: absolute; top: 0; left: 0; }
+    }
+
+    .tutorial-play-fallback {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #243042;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.35);
+      z-index: 6;
+    }
+
+    .tutorial-play-fallback[hidden] {
+      display: none;
+    }
+
+    .tutorial-caption {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(17, 24, 39, 0.82);
+      color: #fffdf8;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      font-weight: 900;
+      text-align: center;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.24);
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .tutorial-caption[hidden] {
+      display: none;
+    }
+
+    .tutorial-support-copy {
+      font-size: 0.84rem;
+      color: #435066;
+      line-height: 1.35;
+      font-weight: 800;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .tutorial-steps {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tutorial-step {
+      border: 1px solid var(--line-soft);
+      border-radius: 16px;
+      padding: 12px;
+      background: #faf6ee;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tutorial-step-head {
+      display: grid;
+      gap: 3px;
+    }
+
+    .tutorial-step-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #162033;
+      line-height: 1.2;
+    }
+
+    .tutorial-step-subtitle {
+      font-size: 0.82rem;
+      color: #5f6c83;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .tutorial-step-copy {
+      font-size: 0.82rem;
+      color: #435066;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .tutorial-demo-legend {
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+    }
+
+    .tutorial-demo-legend-title {
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7a5a35;
+    }
+
+    .tutorial-demo-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .tutorial-demo-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #d8cfbe;
+      background: rgba(255, 253, 248, 0.96);
+      color: #44516a;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .tutorial-demo-venn {
+      position: relative;
+      height: 118px;
+      border-radius: 16px;
+      border: 1px solid #e8e0d3;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7efe2 100%);
+      overflow: hidden;
+    }
+
+    .tutorial-demo-circle {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px solid #23324a;
+      opacity: 0.95;
+    }
+
+    .tutorial-demo-circle.a {
+      top: 12px;
+      left: calc(50% - 34px);
+      background: rgba(155, 188, 236, 0.82);
+    }
+
+    .tutorial-demo-circle.b {
+      top: 48px;
+      left: calc(50% - 68px);
+      background: rgba(233, 172, 203, 0.82);
+    }
+
+    .tutorial-demo-circle.c {
+      top: 48px;
+      left: calc(50%);
+      background: rgba(191, 237, 194, 0.9);
+    }
+
+    .tutorial-demo-label {
+      position: absolute;
+      font-size: 0.56rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #44516a;
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid #d8cfbe;
+      border-radius: 999px;
+      padding: 3px 7px;
+    }
+
+    .tutorial-demo-label.a {
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .tutorial-demo-label.b {
+      top: 81px;
+      left: 16px;
+    }
+
+    .tutorial-demo-label.c {
+      top: 81px;
+      right: 16px;
+    }
+
+    .tutorial-demo-tile {
+      position: absolute;
+      min-width: 68px;
+      min-height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      border: 2px solid #111827;
+      background: #fff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #162033;
+      text-align: center;
+      padding: 6px 8px;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
+      line-height: 1.05;
+    }
+
+    .tutorial-demo-tile.overlap {
+      top: 48px;
+      left: calc(50% - 48px);
+      min-width: 96px;
+      border-color: #a855f7;
+      background: #f2e8ff;
+    }
+
+    .tutorial-demo-check {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tutorial-demo-lane {
+      border-radius: 14px;
+      border: 1px solid #e8e0d3;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7efe2 100%);
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+
+    .tutorial-demo-kicker {
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #7a5a35;
+    }
+
+    .tutorial-demo-tile.good {
+      position: static;
+      border-color: #10b981;
+      background: #dff5ec;
+      min-width: 88px;
+    }
+
+    .tutorial-demo-tile.bad {
+      position: static;
+      border-color: #ef4444;
+      background: #fee2e2;
+      min-width: 88px;
+    }
+
+    .tutorial-demo-lock {
+      font-size: 1rem;
+      color: #10b981;
+      line-height: 1;
+    }
+
+    .tutorial-demo-return {
+      font-size: 1rem;
+      color: #ef4444;
+      line-height: 1;
+    }
+
+    .tutorial-demo-flow {
+      border-radius: 16px;
+      border: 1px solid #e8e0d3;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7efe2 100%);
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tutorial-flow-stages {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tutorial-stage-pill {
+      min-width: 78px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #ccb999;
+      background: #fffdf8;
+      color: #162033;
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .tutorial-stage-pill.primary {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+
+    .tutorial-stage-arrow {
+      font-size: 0.96rem;
+      color: #7a5a35;
+      font-weight: 900;
+    }
+
+    .tutorial-flow-hud {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tutorial-flow-chip {
+      border-radius: 14px;
+      border: 1px solid #e4dbc9;
+      background: rgba(255,255,255,0.78);
+      padding: 8px;
+      display: grid;
+      gap: 4px;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .tutorial-flow-chip strong {
+      font-size: 0.76rem;
+      color: #162033;
+      line-height: 1.1;
+    }
+
+    .tutorial-flow-chip span {
+      font-size: 0.68rem;
+      color: #6a768b;
+      font-weight: 800;
+    }
+
+    .tutorial-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      position: -webkit-sticky;
+      position: sticky;
+      bottom: -16px;
+      margin: 0 -16px -16px;
+      padding: 10px 16px 16px;
+      background: #fffdf8;
+      border-top: 1px solid var(--line-soft);
+      border-radius: 0 0 22px 22px;
+      z-index: 7;
+    }
+
+    .tutorial-primary {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+
+    .shake { animation: shake 260ms ease; }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      30% { transform: translateX(-4px); }
+      60% { transform: translateX(4px); }
+      100% { transform: translateX(0); }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 8px; }
+      .app { gap: 6px; }
+      .top { padding: 4px 4px 0; gap: 5px; }
+      h1 { font-size: 1.95rem; }
+      .subtitle { font-size: 0.8rem; }
+      .lives-label { font-size: 0.82rem; }
+      .lives { width: 108px; gap: 5px; }
+      .message { padding: 8px 10px; font-size: 0.84rem; }
+      .game { padding: 10px; gap: 10px; }
+      .board { height: 318px; }
+      .circle { width: 180px; height: 180px; }
+      #circle-A { top: 20px; }
+      #circle-B { top: 122px; left: calc(50% - 138px); }
+      #circle-C { top: 122px; right: calc(50% - 138px); }
+      .label { font-size: 0.62rem; padding: 3px 9px; }
+      #label-A { top: 72px; }
+      #label-B { top: 214px; left: 10px; }
+      #label-C { top: 214px; right: 10px; }
+
+      .bank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tile { padding: 7px 7px; min-height: 44px; }
+      .slot .tile { width: 70px; min-height: 44px; padding: 4px 4px 5px; }
+      .slot .tile.long-text { width: 82px; min-height: 46px; }
+      .slot .tile.very-long-text { width: 92px; min-height: 48px; padding: 4px 3px 5px; }
+      #slot-S1 .tile { transform: translate(-85%, -98%); }
+      #slot-S2 .tile { transform: translate(-15%, -98%); }
+      #slot-S3 .tile { transform: translate(-50%, 8%); }
+      #slot-S4 .tile { transform: translate(-50%, -46%); }
+      .text { font-size: 0.74rem; }
+      .tile.emoji-face .text { font-size: 1.38rem; }
+      .slot .tile.emoji-face .text { font-size: 1.5rem; }
+      .slot .tile.long-text .text { font-size: 0.6rem; line-height: 1.03; }
+      .slot .tile.very-long-text .text { font-size: 0.5rem; line-height: 0.98; letter-spacing: 0; }
+      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      button { font-size: 0.8rem; padding: 10px 8px; }
+      .summary { font-size: 0.76rem; }
+      .tutorial { padding: 12px; }
+      .tutorial-card { padding: 14px; max-height: 94vh; max-height: 94dvh; }
+      .tutorial-actions { bottom: -14px; margin: 0 -14px -14px; padding: 10px 14px 14px; }
+      .tutorial-caption { left: 10px; right: 10px; bottom: 10px; font-size: 0.78rem; padding: 8px 10px; }
+      .tutorial-flow-hud { grid-template-columns: 1fr; }
+      .tutorial-demo-check { grid-template-columns: 1fr; }
+      .tutorial-demo-venn { height: 112px; }
+      .tutorial-demo-circle { width: 64px; height: 64px; }
+      .tutorial-demo-circle.a { left: calc(50% - 34px); }
+      .tutorial-demo-circle.b { left: calc(50% - 68px); }
+      .tutorial-demo-tile.overlap { left: calc(50% - 46px); min-width: 92px; top: 46px; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stats-head { align-items: start; }
+      .top-row { gap: 7px; }
+      .top-action { min-width: 61px; padding: 7px 9px; font-size: 0.67rem; }
+    }
+    .business-contact { text-align: center; margin: 16px 0 8px; font-size: 0.8rem; line-height: 1.5; }
+    .business-contact a { color: #475569; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 10px 8px; }
+    .business-contact a:hover { color: #162033; }
+    .business-contact a:focus-visible { outline: 2px solid #475569; outline-offset: 3px; border-radius: 4px; }
+  </style>
+</head>
+<body class="app-loading">
+  <div style="position:fixed;left:0;bottom:0;z-index:99999;background:#b45309;color:#fff;font:700 11px/1.2 system-ui,sans-serif;padding:4px 8px;border-top-right-radius:8px;pointer-events:none;">PREVIEW: October release (not the live site)</div>
+  <div class="app">
+    <section class="card top">
+      <h1>COMMON GROUND</h1>
+      <div class="top-row">
+        <div class="subtitle" id="subtitle">Today</div>
+        <div class="nav-row">
+          <button id="today-btn" class="top-action active">Today</button>
+          <button id="archive-btn" class="top-action">Archive</button>
+          <button id="stats-btn" class="top-action">Stats</button>
+          <button id="badges-btn" class="top-action">Badges</button>
+          <button class="top-action" data-home-screen-trigger>Save App</button>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="lives-label" id="lives-label">Tries Left: 3</div>
+        <div class="lives" id="lives"></div>
+        <div class="timer-wrap" id="timer-wrap" hidden>
+          <div class="timer-label" id="timer-label">Time Left: 1:30</div>
+          <div class="timer-bar">
+            <div class="timer-fill" id="timer-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div class="message" id="message"></div>
+    </section>
+
+    <section class="card game">
+      <div class="game-wordmark">COMMON GROUND</div>
+      <div class="stage-row">
+        <button id="easy-btn" class="stage-btn active">Easy</button>
+        <button id="medium-btn" class="stage-btn locked" disabled>Medium</button>
+        <button id="hard-btn" class="stage-btn locked" disabled>Hard</button>
+      </div>
+      <div class="feature-ribbon" id="feature-ribbon" hidden></div>
+      <div class="board" id="board">
+        <div id="circle-A" class="circle"></div>
+        <div id="circle-B" class="circle"></div>
+        <div id="circle-C" class="circle"></div>
+
+        <div id="label-A" class="label">Ben Stiller</div>
+        <div id="label-B" class="label">Owen Wilson</div>
+        <div id="label-C" class="label">Vince Vaughn</div>
+
+        <div id="slot-S1" class="slot" data-slot="S1"></div>
+        <div id="slot-S2" class="slot" data-slot="S2"></div>
+        <div id="slot-S3" class="slot" data-slot="S3"></div>
+        <div id="slot-S4" class="slot" data-slot="S4"></div>
+      </div>
+
+      <div class="bank" id="bank">
+        <div class="bank-title">Tile Pool</div>
+        <div class="bank-grid" id="bank-grid"></div>
+      </div>
+
+      <div class="controls">
+        <button id="undo-btn" disabled>Undo</button>
+        <button id="clear-btn">Clear</button>
+      </div>
+
+      <div class="summary" id="summary"></div>
+      <div class="share-panel" id="share-panel" hidden>
+        <div class="share-card">
+          <div class="share-kicker" id="share-kicker">Share The Challenge</div>
+          <div class="share-headline" id="share-headline">Challenge a friend to beat your result.</div>
+          <div class="share-subcopy" id="share-subcopy">The best shares feel like a dare, not a receipt.</div>
+          <pre class="share-preview" id="share-preview"></pre>
+        </div>
+        <button id="share-btn">Challenge a Friend</button>
+        <div class="share-helper" id="share-helper">Send today’s puzzle and see who finds the overlap faster.</div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="business-contact"><a href="#" data-open-submit="footer">Submit a puzzle</a> <span aria-hidden="true">·</span> <a href="mailto:robert@hartfordnoodles.com?subject=Common%20Ground%20Business%20Inquiry">Business &amp; acquisition inquiries</a></footer>
+
+  <div class="modal-overlay" id="tile-info-modal" hidden>
+    <div class="tile-info-panel tile-info-modal-card" id="tile-info-panel" role="dialog" aria-modal="true" aria-labelledby="tile-info-title">
+      <div class="tile-info-modal-head">
+        <div class="tile-info-modal-copy">
+          <div class="tile-info-kicker">Learn The Logic</div>
+          <div class="tile-info-title" id="tile-info-title"></div>
+        </div>
+        <button id="tile-info-close" class="tile-info-close" type="button">Close</button>
+      </div>
+      <div class="tile-info-section" id="tile-info-logic-section">
+        <div class="tile-info-label">Why It Fits</div>
+        <div class="tile-info-copy" id="tile-info-logic"></div>
+      </div>
+      <div class="tile-info-section" id="tile-info-fact-section">
+        <div class="tile-info-label">Did You Know?</div>
+        <div class="tile-info-copy" id="tile-info-fact"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="launch-screen" id="launch-screen">
+    <div class="launch-card">
+      <div class="launch-mark" aria-hidden="true"><span class="launch-circle launch-circle-a"></span><span class="launch-circle launch-circle-b"></span><span class="launch-circle launch-circle-c"></span></div>
+      <div class="launch-wordmark">COMMON GROUND</div>
+      <div class="launch-copy" id="launch-copy">Keep your 0-day streak alive.</div>
+      <div class="launch-actions">
+        <button id="launch-play" class="launch-primary">Play</button>
+        <button id="launch-how" class="launch-secondary">How To Play</button>
+      </div>
+      <div class="business-contact"><a href="mailto:robert@hartfordnoodles.com?subject=Common%20Ground%20Business%20Inquiry">Business &amp; acquisition inquiries</a></div>
+      <div class="launch-meta">
+        <div class="launch-date" id="launch-date">March 13, 2026</div>
+        <div class="launch-number" id="launch-number">No. 11</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-modal" id="stats-modal" hidden>
+    <div class="stats-card">
+      <div class="stats-head">
+        <h2>Your Stats</h2>
+        <button id="stats-close" class="stats-close">Close</button>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="stats-puzzle-list" id="stats-puzzle-list"></div>
+        <button id="stats-reset" class="stats-reset" hidden>Reset Stats</button>
+    </div>
+  </div>
+
+  <div class="stats-modal" id="archive-modal" hidden>
+    <div class="stats-card archive-card">
+      <div class="stats-head">
+        <h2>Archive</h2>
+        <button id="archive-close" class="modal-close">Close</button>
+      </div>
+      <div class="archive-toolbar">
+        <button id="archive-prev" class="archive-nav" aria-label="Previous month">&#8249;</button>
+        <div class="archive-month-label" id="archive-month-label">March 2026</div>
+        <button id="archive-next" class="archive-nav" aria-label="Next month">&#8250;</button>
+      </div>
+      <div class="archive-weekdays" aria-hidden="true">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+      </div>
+      <div class="archive-grid" id="archive-list"></div>
+    </div>
+  </div>
+
+  <div class="stats-modal" id="badges-modal" hidden>
+    <div class="stats-card">
+      <div class="stats-head">
+        <h2>Badges</h2>
+        <button id="badges-close" class="modal-close">Close</button>
+      </div>
+      <div class="badge-list" id="badge-list"></div>
+    </div>
+  </div>
+
+    <div class="modal-overlay" id="badge-unlock-modal" hidden>
+    <div class="badge-reward-card">
+      <div class="badge-reward-kicker">Badge Unlocked</div>
+      <h2 id="badge-unlock-title">First Light</h2>
+      <div class="badge-reward-art" id="badge-unlock-art"></div>
+      <div class="badge-reward-copy" id="badge-unlock-copy"></div>
+      <button id="badge-unlock-close" class="modal-primary">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="badge-detail-modal" hidden>
+    <div class="badge-detail-card">
+      <h2 id="badge-detail-title">First Light</h2>
+      <div class="badge-detail-art" id="badge-detail-art"></div>
+      <div class="badge-reward-copy" id="badge-detail-copy"></div>
+      <button id="badge-detail-close" class="modal-primary">Close</button>
+    </div>
+  </div>
+
+  <div class="tutorial" id="tutorial" hidden>
+    <div class="tutorial-card">
+      <h2>How To Play</h2>
+      <div class="tutorial-copy">Watch one quick example, then try it yourself.</div>
+      <div class="tutorial-video-shell">
+        <div class="tutorial-video-wrap">
+          <video id="tutorial-video" class="tutorial-video" muted playsinline loop preload="auto" poster="/tutorial-poster.jpg?v=20261015a">
+            <source src="/tutorial-720.mp4?v=20261015a" type="video/mp4" />
+            <track id="tutorial-track" src="/tutorial-subtitles.vtt?v=20260405c" kind="subtitles" srclang="en" label="English" default />
+          </video>
+          <button id="tutorial-play-fallback" class="tutorial-play-fallback" type="button" aria-label="Play tutorial video" hidden>&#9654;</button>
+          <div class="tutorial-caption" id="tutorial-caption" hidden></div>
+        </div>
+        <div class="tutorial-support-copy">Drag each tile to the overlap that matches the categories. When all 4 answers are placed, the board checks automatically.</div>
+      </div>
+      <div class="tutorial-actions">
+        <button id="tutorial-skip">Skip</button>
+        <button class="tutorial-primary" id="tutorial-start">Start Playing</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="lifeline-modal" hidden>
+    <div class="modal-card">
+      <h2>No Timer Needed</h2>
+      <div class="modal-copy">Hard is untimed now. Take your time and trust the logic.</div>
+      <div class="modal-actions">
+        <button id="home-screen-btn" data-home-screen-trigger>Save To Home Screen</button>
+        <button id="use-lifeline-btn" class="modal-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="home-screen-modal" hidden>
+    <div class="modal-card">
+      <h2>Save To Home Screen</h2>
+      <div class="modal-copy" id="home-screen-copy">On iPhone, tap Share then <strong>Add to Home Screen</strong>. On Android, open the browser menu and choose <strong>Add to Home screen</strong>.</div>
+      <div class="modal-actions">
+        <button id="home-screen-close">Back</button>
+        <button id="home-screen-use" class="modal-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="hard-ready-modal" hidden>
+    <div class="modal-card">
+      <h2>Get Ready!</h2>
+      <div class="modal-copy" id="hard-ready-copy">Hard is unlocked. You get 1 try and no timer, so take your time.</div>
+      <div class="modal-actions">
+        <button id="hard-ready-zen">Practice Later</button>
+        <button id="hard-ready-start" class="modal-primary">Play Hard</button>
+      </div>
+      <div class="modal-copy">No timer. The challenge is the single official try.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="daily-complete-modal" hidden>
+    <div class="modal-card">
+      <div class="celebration-lights" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h2>CONGRATULATIONS!</h2>
+      <div class="dc-streak" id="dc-streak" hidden></div>
+      <div class="modal-copy" id="daily-complete-copy">You finished today's Common Ground set. Challenge a friend before tomorrow's categories drop.</div>
+      <div class="modal-actions">
+        <button id="daily-complete-stats">View Stats</button>
+        <button id="daily-complete-share" class="modal-primary">Challenge a Friend</button>
+      </div>
+      <div class="dc-panel dc-teaser" id="dc-teaser" hidden></div>
+      <div class="dc-panel dc-saveapp" id="dc-saveapp" hidden>
+        <div class="dc-kicker">Protect your streak</div>
+        <div class="dc-saveapp-copy" id="dc-saveapp-copy"></div>
+        <button type="button" id="dc-saveapp-btn" class="modal-primary dc-saveapp-btn">Save to Home Screen</button>
+      </div>
+      <form class="dc-panel dc-reminder" id="reminder-panel" hidden novalidate>
+        <div class="dc-kicker">Never miss a day</div>
+        <div class="dc-reminder-copy">Get each morning's puzzle in your inbox. Free, one email a day, unsubscribe anytime.</div>
+        <div class="dc-reminder-row">
+          <input type="email" id="reminder-email" name="EMAIL" placeholder="you@email.com" autocomplete="email" inputmode="email" aria-label="Email address" />
+          <button type="submit" id="reminder-submit" class="modal-primary">Remind me</button>
+        </div>
+        <div class="dc-reminder-status" id="reminder-status" aria-live="polite"></div>
+      </form>
+      <div class="difficulty-panel" id="daily-complete-difficulty" hidden>
+        <div class="difficulty-kicker">Common Ground Estimate</div>
+        <div class="difficulty-grid" id="daily-complete-difficulty-grid"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="daily-complete-archive">Browse Archive</button>
+        <button id="daily-complete-close">Close</button>
+      </div>
+      <a href="#" class="dc-submit-link" data-open-submit="daily_complete">Got a great trio? Submit your own puzzle</a>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="submit-modal" hidden>
+    <div class="modal-card submit-card" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+      <h2 id="submit-title">Submit a Puzzle</h2>
+      <div class="modal-copy">Pick three categories and one answer for each overlap. If we run it, we'll credit you on the board.</div>
+      <form id="submit-form" class="submit-form" novalidate>
+        <div class="submit-row3">
+          <label>Category A<input name="catA" maxlength="40" placeholder="e.g. Animal" /></label>
+          <label>Category B<input name="catB" maxlength="40" placeholder="e.g. Slow" /></label>
+          <label>Category C<input name="catC" maxlength="40" placeholder="e.g. Green" /></label>
+        </div>
+        <label>A + B only (not C)<input name="ab" maxlength="40" placeholder="e.g. Sloth" /></label>
+        <label>A + C only (not B)<input name="ac" maxlength="40" placeholder="e.g. Frog" /></label>
+        <label>B + C only (not A)<input name="bc" maxlength="40" placeholder="e.g. Grass" /></label>
+        <label>All three<input name="abc" maxlength="40" placeholder="e.g. Turtle" /></label>
+        <label>Credit me as <span class="submit-optional">(optional)</span><input name="credit" maxlength="40" placeholder="e.g. Dana from Hartford" /></label>
+        <label>Notes <span class="submit-optional">(optional)</span><textarea name="notes" rows="2" maxlength="300" placeholder="Why it's fun, sources, etc."></textarea></label>
+        <div class="submit-status" id="submit-status" aria-live="polite"></div>
+        <div class="modal-actions">
+          <button type="button" id="submit-close">Cancel</button>
+          <button type="submit" class="modal-primary">Send Puzzle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="hard-missed-modal" hidden>
+    <div class="modal-card">
+      <div class="miss-lights" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h2>Too Bad, You Missed Today's Hard Puzzle</h2>
+      <div class="modal-copy" id="hard-missed-copy">Today's Hard got away. Send it to a friend, or try again in Practice Mode just for fun.</div>
+      <div class="difficulty-panel hard" id="hard-missed-difficulty" hidden>
+        <div class="difficulty-kicker">Common Ground Estimate</div>
+        <div class="difficulty-grid" id="hard-missed-difficulty-grid"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="hard-missed-stats">View Stats</button>
+        <button id="hard-missed-share" class="modal-primary">Challenge a Friend</button>
+      </div>
+      <div class="modal-actions">
+        <button id="hard-missed-archive">Browse Archive</button>
+        <button id="hard-missed-retry">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/daily-sets-reviewed.js"></script>
+  <script src="app.js?v=20261015b"></script>
+  </body>
+  </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
