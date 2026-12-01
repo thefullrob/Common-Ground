@@ -1,0 +1,49 @@
+name: Past Puzzle Pages
+
+# Builds a static page for each finished day's puzzle (puzzles/<date>/index.html),
+# plus the index and sitemap. Runs shortly after midnight Eastern so the page for
+# the day that just ended appears. It never changes the game's own files.
+on:
+  schedule:
+    - cron: "17 6 * * *"   # 1:17 AM Eastern (2:17 AM during daylight time)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build-puzzle-pages.js"
+      - ".github/workflows/puzzle-pages.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: puzzle-pages
+  cancel-in-progress: false
+
+jobs:
+  build-puzzle-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Build past-puzzle pages
+        run: node scripts/build-puzzle-pages.js daily-sets-reviewed.js .
+
+      - name: Commit new pages
+        run: |
+          git add puzzles sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Puzzle pages already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add past-puzzle pages"
+          git pull --rebase origin main
+          git push
