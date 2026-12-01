@@ -92,7 +92,7 @@ const head = ({ title, description, canonical }) => `<!DOCTYPE html>
   <a class="brand" href="/">COMMON GROUND</a>
 `;
 const foot = `
-  <p class="foot">Common Ground is a free daily Venn diagram puzzle. <a href="/">Play today's puzzle</a> · <a href="/puzzles/">All past puzzles</a></p>
+  <p class="foot">Common Ground is a free daily Venn diagram word game. <a href="/">Play today's puzzle</a> · <a href="/puzzles/">All past puzzles</a></p>
 </div>
 </body>
 </html>
@@ -134,11 +134,11 @@ ${answers}
 function dayPage(set, i) {
   const newer = days[i - 1]; const older = days[i + 1];
   const title = `Common Ground Venn Diagram Puzzle for ${longDate(set.date)}: Answers and Explanations`;
-  const description = `Common Ground daily Venn diagram puzzle, ${weekday(set.date)}, ${longDate(set.date)}. Categories: ${set.hard.title}. See all three boards with answers and why each tile fits.`.slice(0, 300);
+  const description = `Common Ground, the daily Venn diagram word game, for ${weekday(set.date)}, ${longDate(set.date)}. Categories: ${set.hard.title}. See all three boards with answers and why each tile fits.`.slice(0, 300);
   const canonical = `${SITE}/puzzles/${set.date}/`;
   const tags = [set.theme ? `<span class="tag">${esc(set.theme)}</span>` : '', isSunday(set.date) ? '<span class="tag sunday">Sunday Stumper</span>' : ''].filter(Boolean).join('');
   return head({ title, description, canonical }) + `  <h1>Common Ground Venn Diagram Puzzle: ${weekday(set.date)}, ${longDate(set.date)}</h1>
-  <p class="sub">Three boards from the daily puzzle where you sort tiles into a three-circle Venn diagram. Try them first, then open the solutions.</p>
+  <p class="sub">Three boards from the daily word game where you sort tiles into a three-circle Venn diagram. Try them first, then open the solutions.</p>
 ${tags ? `  <div class="tags">${tags}</div>\n` : ''}  <a class="cta" href="/">Play today's puzzle</a>
   <div class="how"><p><strong>How it works:</strong> each board has three categories and eight tiles. Four tiles belong in the overlaps of the Venn diagram: one for each pair of categories, and one in the center that fits all three. The other four are decoys.</p></div>
 ${STAGES.map(([k, name]) => boardHtml(name, set[k], k === 'hard' && isSunday(set.date))).join('')}  <div class="nav"><span>${older ? `<a href="/puzzles/${older.date}/">&larr; ${longDate(older.date)}</a>` : ''}</span><span class="next">${newer ? `<a href="/puzzles/${newer.date}/">${longDate(newer.date)} &rarr;</a>` : ''}</span></div>
@@ -146,10 +146,10 @@ ${STAGES.map(([k, name]) => boardHtml(name, set[k], k === 'hard' && isSunday(set
 }
 
 function indexPage() {
-  const title = 'Past Common Ground Puzzles: Daily Venn Diagram Puzzle Archive with Answers';
-  const description = 'Every past Common Ground daily Venn diagram puzzle with its categories, answers and explanations. Browse by date, then play today\'s puzzle free.';
+  const title = 'Past Common Ground Puzzles: Daily Venn Diagram Word Game Archive with Answers';
+  const description = 'Every past puzzle from Common Ground, the daily Venn diagram word game, with categories, answers and explanations. Browse by date, then play today\'s puzzle free.';
   let body = head({ title, description, canonical: `${SITE}/puzzles/` }) + `  <h1>Past Common Ground puzzles</h1>
-  <p class="sub">Every day's categories, answers and explanations from the daily Venn diagram puzzle. Today's puzzle is never listed here until the day is over.</p>
+  <p class="sub">Every day's categories, answers and explanations from the daily Venn diagram word game. Today's puzzle is never listed here until the day is over.</p>
   <a class="cta" href="/">Play today's puzzle</a>
 `;
   let month = '';
