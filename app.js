@@ -1833,7 +1833,7 @@ if (DAILY_SETS.length) loadDay(activeDayIndex, getBestStageForDay(DAILY_SETS[act
     if (index === -1) return;
     const liveDay = getLiveDayStamp();
     if (requested > liveDay) return;
-    if (requested < liveDay) { loadDay(index, "easy", "archive"); trackEvent("archive_deep_link", { day: requested }); }
+    if (requested < liveDay) { loadDay(index, "easy", "archive"); closeLaunchScreen(); trackEvent("archive_deep_link", { day: requested }); }
     window.history.replaceState(null, "", window.location.pathname);
   } catch (err) {}
 })();
