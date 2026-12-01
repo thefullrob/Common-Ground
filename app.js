@@ -168,9 +168,39 @@ runtimeStyle.textContent = `
   .badge-item.locked { opacity: 0.6; }
   .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .mini-pill { border-radius: 999px; border: 1px solid #d8cfbe; background: #fffdf8; padding: 4px 8px; font-size: 0.72rem; font-weight: 900; color: #435066; }
-  .modal-overlay { position: fixed; inset: 0; background: rgba(22, 32, 51, 0.52); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 4000; }
+  .modal-overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; background: rgba(22, 32, 51, 0.52); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 4000; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .modal-overlay[hidden] { display: none; }
-  .modal-card { width: min(420px, 100%); background: #fffdf8; border: 1px solid #d8cfbe; border-radius: 22px; padding: 18px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18); display: grid; gap: 12px; }
+  .modal-card { width: min(420px, 100%); max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fffdf8; border: 1px solid #d8cfbe; border-radius: 22px; padding: 18px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18); display: grid; gap: 12px; }
+  .dc-streak { text-align: center; display: grid; gap: 2px; }
+  .dc-streak[hidden] { display: none; }
+  .dc-streak-count { font-size: 1.05rem; font-weight: 900; color: #b45309; letter-spacing: 0.02em; }
+  .dc-streak-note { font-size: 0.8rem; color: #64748b; font-weight: 700; }
+  .dc-streak-earned { color: #0f766e; }
+  .dc-panel { border: 1px solid #e8e0d3; border-radius: 16px; padding: 10px 12px; background: linear-gradient(180deg, #fffdf8 0%, #f7efe2 100%); display: grid; gap: 6px; text-align: center; }
+  .dc-panel[hidden] { display: none; }
+  .dc-kicker { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: #8a6a3d; }
+  .dc-teaser-line { font-size: 0.95rem; color: #162033; }
+  .dc-teaser-time { font-size: 0.78rem; color: #64748b; font-weight: 700; }
+  .dc-saveapp-copy, .dc-reminder-copy { font-size: 0.86rem; line-height: 1.4; color: #435066; }
+  .dc-saveapp-btn { justify-self: center; padding-inline: 18px; }
+  .dc-reminder-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .dc-reminder-row input { min-width: 0; font-size: 16px; padding: 9px 11px; border: 1px solid #cfc3ad; border-radius: 12px; background: #fff; color: #162033; }
+  .dc-reminder-status, .submit-status { font-size: 0.8rem; color: #435066; min-height: 1em; }
+  .dc-submit-link, .business-contact a[data-open-submit] { text-align: center; font-size: 0.82rem; color: #475569; text-decoration: underline; text-underline-offset: 3px; }
+  .feature-ribbon { display: grid; justify-items: center; gap: 4px; margin: -2px 0 2px; }
+  .feature-ribbon[hidden] { display: none; }
+  .ribbon-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .ribbon-tag { border-radius: 999px; padding: 3px 10px; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+  .ribbon-theme { background: #2f2118; color: #f1e7d2; }
+  .ribbon-sunday { background: #b45309; color: #fffbeb; }
+  .ribbon-credit { font-size: 0.74rem; font-style: italic; color: #64748b; }
+  .submit-card { text-align: left; }
+  .submit-form { display: grid; gap: 8px; }
+  .submit-form label { display: grid; gap: 3px; font-size: 0.74rem; font-weight: 800; color: #435066; }
+  .submit-form input, .submit-form textarea { font: inherit; font-size: 16px; font-weight: 500; padding: 8px 10px; border: 1px solid #cfc3ad; border-radius: 10px; background: #fff; color: #162033; min-width: 0; }
+  .submit-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .submit-optional { font-weight: 500; color: #94a3b8; }
+  @media (max-width: 380px) { .submit-row3 { grid-template-columns: 1fr; } }
   .modal-card h2 { margin: 0; font-size: 1.4rem; letter-spacing: 0.03em; text-align: center; }
   .modal-copy { color: #435066; font-size: 0.94rem; line-height: 1.45; text-align: center; }
   .modal-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -294,11 +324,19 @@ const BASE_LIVES = STAGE_TRIES.medium;
 const HARD_TIMER_MS = 0;
 const HARD_LIFELINE_BONUS_MS = 0;
 const TUTORIAL_KEY = "common-ground-tutorial-seen";
+const MAX_STREAK_FREEZES = 2;
+const SAVE_APP_PROMPT_KEY = "common-ground-save-app-prompts";
+const REMINDER_KEY = "common-ground-reminder-signed-up";
+// Paste the Mailchimp embedded-form action URL here to turn on the daily email signup
+// (Mailchimp > Audience > Signup forms > Embedded forms > the form's action="..." URL).
+// Leave empty to keep the signup box hidden.
+const REMINDER_SIGNUP_URL = "";
+const PUZZLE_SUBMIT_EMAIL = "robert@hartfordnoodles.com";
 const STATS_KEY = "common-ground-stats-v2";
 // Share metadata: update these three values if you ever refresh the public branding.
 const APP_URL = "https://commongroundpuzzle.com/";
 const SHARE_TITLE = "Common Ground: The Daily Connection Game";
-const SHARE_DESCRIPTION = "Find the hidden overlap between three categories. Play todayâ€™s puzzle in under 2 minutes.";
+const SHARE_DESCRIPTION = "Find the hidden overlap between three categories. Play today's puzzle in under 2 minutes.";
 const DAILY_SETS = [...(window.COMMON_GROUND_DAILY_SETS || [])].sort((a, b) => a.date.localeCompare(b.date));
 const BADGE_IMAGE_FILES = {
   "first-light": "badges-first-light.png",
@@ -488,7 +526,7 @@ function getLiveDayStamp() {
   if (!DAILY_SETS.length) return getLocalDayStamp();
   return DAILY_SETS[resolveLiveDayIndex()].date;
 }
-function createEmptyStats() { return { startedAt: new Date().toISOString(), firstLifelinePromptSeen: false, seenBadgeKeys: [], dayHistory: {} }; }
+function createEmptyStats() { return { startedAt: new Date().toISOString(), firstLifelinePromptSeen: false, seenBadgeKeys: [], dayHistory: {}, streakFreezes: 0, frozenDays: [], freezeAwards: [], starterFreezeGiven: false, freezeNotice: null }; }
 function safeGetStorage(key) { try { return localStorage.getItem(key); } catch (err) { return null; } }
 function safeSetStorage(key, value) { try { localStorage.setItem(key, value); } catch (err) {} }
 function normalizeDayRecord(day, value = {}) { return { date: day, easy: value.easy || null, medium: value.medium || null, hard: value.hard || null, usedHardLifeline: false, completedDailySet: Boolean(value.completedDailySet), completedWithoutLifeline: Boolean(value.completedWithoutLifeline), streakEligible: value.streakEligible ?? Boolean(value.completedDailySet && day === getLiveDayStamp()), lastPlayedAt: value.lastPlayedAt || null }; }
@@ -616,7 +654,16 @@ function getDerivedStats() {
   const completedDays = records.filter((entry) => entry.streakEligible).map((entry) => entry.date).sort();
   const runByDay = {};
   let best = 0; let previous = null; let run = 0;
-  completedDays.forEach((day) => { run = previous && shiftDayStamp(previous, 1) === day ? run + 1 : 1; runByDay[day] = run; best = Math.max(best, run); previous = day; });
+  // Streak freezes cover a missed day: they keep the chain alive but do not add to the count.
+  const completedSet = new Set(completedDays);
+  const frozenSet = new Set((Array.isArray(stats.frozenDays) ? stats.frozenDays : []).filter((day) => !completedSet.has(day)));
+  const chainDays = [...completedSet, ...frozenSet].sort();
+  chainDays.forEach((day) => {
+    const isFrozen = frozenSet.has(day);
+    const continues = previous && shiftDayStamp(previous, 1) === day;
+    run = continues ? run + (isFrozen ? 0 : 1) : (isFrozen ? 0 : 1);
+    runByDay[day] = run; best = Math.max(best, run); previous = day;
+  });
   const liveDay = getLiveDayStamp(); const yesterday = shiftDayStamp(liveDay, -1);
   const visibleDailyStreak = runByDay[liveDay] || runByDay[yesterday] || 0;
   const dailySetsCompleted = completedDays.length;
@@ -633,6 +680,9 @@ function getDerivedStats() {
   meta.unlockedBadges = BADGES.filter((badge) => badge.test(meta));
   meta.badgeCount = meta.unlockedBadges.length;
   meta.records = records;
+  meta.runByDay = runByDay;
+  meta.streakFreezes = Math.max(0, Math.min(MAX_STREAK_FREEZES, Number(stats.streakFreezes) || 0));
+  meta.sundayStumpersSolved = records.filter((entry) => entry.hard?.status === "solved" && isSundayStamp(entry.date)).length;
   return meta;
 }
 function formatSolveRate(solved, attempted) {
@@ -735,6 +785,7 @@ function queueNewBadges() {
   if (!queued.length) return;
   stats.seenBadgeKeys = [...new Set([...(stats.seenBadgeKeys || []), ...queued.map((badge) => badge.key)])];
   saveStats();
+  queued.forEach((badge) => trackEvent("badge_unlocked", { badge: badge.key, badge_count: meta.badgeCount }));
   badgeUnlockQueue.push(...queued);
   showNextBadgeUnlock();
 }
@@ -746,7 +797,9 @@ function renderStats() {
     { label: "Daily Sets", value: meta.dailySetsCompleted },
     { label: "Overall Solve", value: formatSolveRate(meta.lifetimePuzzlesSolved, meta.lifetimePuzzlesAttempted), note: meta.lifetimePuzzlesAttempted ? `${meta.lifetimePuzzlesSolved} of ${meta.lifetimePuzzlesAttempted} tried` : "No completed attempts yet" },
     { label: "Hard Solve", value: formatSolveRate(meta.hardPuzzlesCompleted, meta.hardPuzzlesAttempted), note: meta.hardPuzzlesAttempted ? `${meta.hardPuzzlesCompleted} of ${meta.hardPuzzlesAttempted} hard` : "No hard attempts yet" },
-    { label: "Badges", value: meta.badgeCount }
+    { label: "Badges", value: meta.badgeCount },
+    { label: "Streak Freezes", value: `${meta.streakFreezes}/${MAX_STREAK_FREEZES}`, note: "Earn one every 7 days in a row" },
+    { label: "Sunday Stumpers", value: meta.sundayStumpersSolved, note: "Sunday Hard puzzles solved" }
   ];
   statsGridEl.innerHTML = items.map(({ label, value, note = "" }) => `<div class="stats-item"><div class="stats-label">${label}</div><div class="stats-value">${value}</div>${note ? `<div class="stats-note">${note}</div>` : ""}</div>`).join("");
   statsPuzzleListEl.innerHTML = meta.records.sort((a, b) => b.date.localeCompare(a.date)).map((record) => {
@@ -842,6 +895,8 @@ function openDailyCompleteModal() {
     renderDifficultyGrid(dailyCompleteDifficultyGridEl, items);
     dailyCompleteDifficultyEl.hidden = items.every((item) => !Number.isFinite(item.percent));
   }
+  try { renderRetentionPanels({ freezeEarned: freezeEarnedThisSession }); } catch (error) {}
+  freezeEarnedThisSession = false;
   dailyCompleteModalEl.hidden = false;
 }
 function closeDailyCompleteModal() {
@@ -976,9 +1031,13 @@ function updateProgressRecord(date, stage, status) {
     });
   }
   saveStats();
+  if (status === "solved" && record.streakEligible && !wasCompletedDailySet) {
+    freezeEarnedThisSession = awardStreakFreezeIfEarned();
+  }
   updateLaunchUi();
   queueNewBadges();
 }
+let freezeEarnedThisSession = false;
 function formatTryCount(count) {
   return `${count} ${count === 1 ? "try" : "tries"}`;
 }
@@ -1148,6 +1207,7 @@ function syncHardTimer() {
 function updateHeaderUi() {
   const day = getActiveDate();
   if (subtitleEl) subtitleEl.textContent = `${activeSection === "today" ? "Today" : "Archive"} - ${formatLongDate(day)}`;
+  try { updateFeatureRibbon(); } catch (error) {}
   todayBtn?.classList.toggle("active", activeSection === "today");
   archiveBtn?.classList.toggle("active", activeSection === "archive");
   const stageButtons = { easy: easyBtn, medium: mediumBtn, hard: hardBtn };
@@ -1376,15 +1436,26 @@ function getPuzzleNumber(day = getLiveDayStamp()) {
 }
 function updateLaunchUi() {
   const liveDay = getLiveDayStamp();
-  const streak = getDerivedStats().visibleDailyStreak;
+  const meta = getDerivedStats();
+  const streak = meta.visibleDailyStreak;
   if (launchDateEl) launchDateEl.textContent = formatLongDate(liveDay);
   if (launchNumberEl) launchNumberEl.textContent = `No. ${getPuzzleNumber(liveDay)}`;
-  if (launchCopyEl) launchCopyEl.textContent = `Keep your ${streak}-day streak alive.`;
+  if (launchCopyEl) {
+    const notice = stats?.freezeNotice;
+    if (notice && notice.on === liveDay) {
+      launchCopyEl.textContent = `A streak freeze saved your ${notice.streak}-day streak. Play today to keep it going.`;
+    } else if (streak > 0) {
+      launchCopyEl.textContent = `Keep your ${streak}-day streak alive.${meta.streakFreezes ? ` ${formatFreezeCount(meta.streakFreezes)} ready.` : ""}`;
+    } else {
+      launchCopyEl.textContent = "Start a streak today.";
+    }
+  }
 }
 function handleCalendarDayChange() {
   const localDay = getLocalDayStamp();
   if (localDay === currentCalendarDay) return;
   currentCalendarDay = localDay;
+  try { applyStreakFreezes(); } catch (error) {}
   updateLaunchUi();
   trackReturnVisit();
   if (!DAILY_SETS.length) return;
@@ -1489,11 +1560,283 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+/* ===================== Retention features (Oct 2026) =====================
+   Streak freezes, Save App nudge, tomorrow teaser, theme/Sunday/credit ribbon,
+   daily email signup, and puzzle submissions. All optional fields in the puzzle
+   data (`theme` on a day, `credit` on a puzzle) are safe to omit. */
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function isSundayStamp(dayStamp) {
+  if (!dayStamp) return false;
+  const [y, m, d] = String(dayStamp).split("-").map(Number);
+  return new Date(y, m - 1, d).getDay() === 0;
+}
+function getDaySet(dayStamp) { return DAILY_SETS.find((entry) => entry.date === dayStamp) || null; }
+
+/* ---- Streak freezes ---- */
+function getCoveredDays() {
+  const completed = new Set(Object.values(stats.dayHistory || {}).filter((record) => record?.streakEligible).map((record) => record.date));
+  const frozen = new Set(Array.isArray(stats.frozenDays) ? stats.frozenDays : []);
+  return { completed, frozen, covered: (day) => completed.has(day) || frozen.has(day) };
+}
+// Runs on load and when the calendar day changes. If the player missed day(s)
+// and has enough freezes, the missed days are covered automatically.
+function applyStreakFreezes() {
+  if (!stats || !DAILY_SETS.length) return null;
+  stats.frozenDays = Array.isArray(stats.frozenDays) ? stats.frozenDays : [];
+  const available = Math.max(0, Math.min(MAX_STREAK_FREEZES, Number(stats.streakFreezes) || 0));
+  if (!available) return null;
+  const liveDay = getLiveDayStamp();
+  const yesterday = shiftDayStamp(liveDay, -1);
+  const { completed, covered } = getCoveredDays();
+  if (!completed.size || covered(liveDay) || covered(yesterday)) return null;
+  const gap = [];
+  let cursor = yesterday;
+  while (!covered(cursor) && gap.length <= MAX_STREAK_FREEZES) { gap.push(cursor); cursor = shiftDayStamp(cursor, -1); }
+  if (gap.length > available) return null; // too many missed days; streak is lost, keep the freezes
+  const streakBefore = getDerivedStats().runByDay[cursor] || 0;
+  if (streakBefore < 1) return null;
+  gap.forEach((day) => stats.frozenDays.push(day));
+  stats.streakFreezes = available - gap.length;
+  stats.freezeNotice = { streak: streakBefore, daysCovered: gap.length, on: liveDay };
+  saveStats();
+  trackEvent("streak_freeze_used", { puzzle_date: liveDay, days_covered: gap.length, daily_streak: streakBefore, freezes_left: stats.streakFreezes });
+  return stats.freezeNotice;
+}
+// Called when a daily set is completed. One starter freeze at the first 3-day
+// streak, then one for every 7 days. Holds at most MAX_STREAK_FREEZES.
+function awardStreakFreezeIfEarned() {
+  if (!stats) return false;
+  const liveDay = getLiveDayStamp();
+  stats.freezeAwards = Array.isArray(stats.freezeAwards) ? stats.freezeAwards : [];
+  if (stats.freezeAwards.includes(liveDay)) return false;
+  const streak = getDerivedStats().visibleDailyStreak;
+  const starter = streak >= 3 && !stats.starterFreezeGiven;
+  const milestone = streak > 0 && streak % 7 === 0;
+  if (!starter && !milestone) return false;
+  if (starter) stats.starterFreezeGiven = true;
+  const current = Math.max(0, Number(stats.streakFreezes) || 0);
+  if (current >= MAX_STREAK_FREEZES) { saveStats(); return false; }
+  stats.streakFreezes = current + 1;
+  stats.freezeAwards.push(liveDay);
+  stats.lastFreezeEarnedOn = liveDay;
+  saveStats();
+  trackEvent("streak_freeze_earned", { puzzle_date: liveDay, daily_streak: streak, freezes_held: stats.streakFreezes, reason: starter ? "starter" : "weekly" });
+  return true;
+}
+function formatFreezeCount(count) { return `${count} streak freeze${count === 1 ? "" : "s"}`; }
+
+/* ---- Save App (home screen) nudge ---- */
+function getSaveAppPromptCount() { return Number(safeGetStorage(SAVE_APP_PROMPT_KEY)) || 0; }
+function shouldOfferSaveApp(streak) { return streak >= 3 && !isStandaloneMode() && getSaveAppPromptCount() < 3; }
+
+/* ---- Tomorrow teaser ---- */
+function getTomorrowTeaser() {
+  if (activeSection !== "today") return null;
+  const next = getDaySet(shiftDayStamp(getActiveDate(), 1));
+  if (!next?.hard?.labels) return null;
+  return { date: next.date, theme: next.theme || "", sunday: isSundayStamp(next.date), category: next.hard.labels.A };
+}
+function formatTimeUntilMidnight() {
+  const now = new Date();
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const mins = Math.max(1, Math.round((midnight - now) / 60000));
+  const h = Math.floor(mins / 60); const m = mins % 60;
+  return h ? `${h}h ${m}m` : `${m}m`;
+}
+
+/* ---- Ribbon: theme week, Sunday Stumper, puzzle credit ---- */
+function updateFeatureRibbon() {
+  const ribbonEl = document.getElementById("feature-ribbon");
+  if (!ribbonEl) return;
+  const day = getActiveDate();
+  const set = getDaySet(day);
+  const puzzle = getActivePuzzle();
+  const tags = [];
+  if (set?.theme) tags.push(`<span class="ribbon-tag ribbon-theme">${escapeHtml(set.theme)}</span>`);
+  if (activeStage === "hard" && isSundayStamp(day)) tags.push(`<span class="ribbon-tag ribbon-sunday">Sunday Stumper</span>`);
+  const credit = puzzle?.credit ? `<div class="ribbon-credit">Puzzle by ${escapeHtml(puzzle.credit)}</div>` : "";
+  ribbonEl.innerHTML = (tags.length ? `<div class="ribbon-tags">${tags.join("")}</div>` : "") + credit;
+  ribbonEl.hidden = !tags.length && !credit;
+}
+
+/* ---- Daily email signup (Mailchimp JSONP) ---- */
+function submitReminderSignup(email) {
+  return new Promise((resolve, reject) => {
+    if (!REMINDER_SIGNUP_URL) { reject(new Error("not-configured")); return; }
+    const callbackName = `cgSignup${Date.now()}`;
+    const script = document.createElement("script");
+    const timer = window.setTimeout(() => { cleanup(); reject(new Error("timeout")); }, 10000);
+    function cleanup() { window.clearTimeout(timer); try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; } script.remove(); }
+    window[callbackName] = (data) => { cleanup(); resolve(data || {}); };
+    script.onerror = () => { cleanup(); reject(new Error("network")); };
+    const base = REMINDER_SIGNUP_URL.replace("/post?", "/post-json?");
+    script.src = `${base}${base.includes("?") ? "&" : "?"}EMAIL=${encodeURIComponent(email)}&c=${callbackName}`;
+    document.body.appendChild(script);
+  });
+}
+function wireReminderForm() {
+  const form = document.getElementById("reminder-panel");
+  if (!form) return;
+  const input = document.getElementById("reminder-email");
+  const status = document.getElementById("reminder-status");
+  const button = document.getElementById("reminder-submit");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const email = (input?.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (status) status.textContent = "Please enter a valid email address."; return; }
+    if (button) button.disabled = true;
+    if (status) status.textContent = "Signing you up…";
+    try {
+      const data = await submitReminderSignup(email);
+      const message = String(data.msg || "");
+      const ok = data.result === "success" || /already subscribed/i.test(message);
+      if (ok) {
+        safeSetStorage(REMINDER_KEY, "1");
+        if (status) status.textContent = /confirm/i.test(message) ? "Almost done — check your inbox to confirm." : "You're in! Tomorrow's puzzle will be in your inbox.";
+        trackEvent("reminder_signup", { result: "success" });
+        window.setTimeout(() => { const panel = document.getElementById("reminder-panel"); if (panel) panel.hidden = true; }, 3500);
+      } else {
+        if (status) status.textContent = "That didn't go through. Please check the address and try again.";
+        trackEvent("reminder_signup", { result: "error" });
+      }
+    } catch (error) {
+      if (status) status.textContent = "Couldn't reach the signup service. Please try again later.";
+      trackEvent("reminder_signup", { result: "network_error" });
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+}
+
+/* ---- Puzzle submissions ---- */
+function openSubmitModal(source = "unknown") {
+  const modal = document.getElementById("submit-modal");
+  if (!modal) return;
+  closeDailyCompleteModal();
+  modal.hidden = false;
+  trackEvent("submit_puzzle_open", { source });
+}
+function closeSubmitModal() { const modal = document.getElementById("submit-modal"); if (modal) modal.hidden = true; }
+function wireSubmitModal() {
+  const modal = document.getElementById("submit-modal");
+  const form = document.getElementById("submit-form");
+  if (!modal || !form) return;
+  document.querySelectorAll("[data-open-submit]").forEach((el) => el.addEventListener("click", (event) => { event.preventDefault(); openSubmitModal(el.dataset.openSubmit || "link"); }));
+  document.getElementById("submit-close")?.addEventListener("click", closeSubmitModal);
+  modal.addEventListener("click", (event) => { if (event.target === modal) closeSubmitModal(); });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const value = (name) => (form.elements[name]?.value || "").trim();
+    const status = document.getElementById("submit-status");
+    const required = ["catA", "catB", "catC", "ab", "ac", "bc", "abc"];
+    if (required.some((name) => !value(name))) { if (status) status.textContent = "Please fill in all three categories and all four overlap answers."; return; }
+    const body = [
+      "Common Ground puzzle submission",
+      "",
+      `Category A: ${value("catA")}`,
+      `Category B: ${value("catB")}`,
+      `Category C: ${value("catC")}`,
+      "",
+      `A + B only (not C): ${value("ab")}`,
+      `A + C only (not B): ${value("ac")}`,
+      `B + C only (not A): ${value("bc")}`,
+      `All three: ${value("abc")}`,
+      "",
+      `Credit as: ${value("credit") || "(no credit)"}`,
+      `Why it's fun / notes: ${value("notes") || "-"}`
+    ].join("\n");
+    const subject = `Common Ground puzzle idea: ${value("catA")} + ${value("catB")} + ${value("catC")}`;
+    trackEvent("submit_puzzle_send", { has_credit: Boolean(value("credit")) });
+    window.location.href = `mailto:${PUZZLE_SUBMIT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (status) status.textContent = "Your email app should open with the puzzle filled in — just hit send. Thank you!";
+  });
+}
+
+/* ---- Daily-complete modal extras ---- */
+function renderRetentionPanels({ freezeEarned = false } = {}) {
+  const meta = getDerivedStats();
+  const streak = meta.visibleDailyStreak;
+  const streakEl = document.getElementById("dc-streak");
+  if (streakEl) {
+    const freezeLine = freezeEarned
+      ? `<div class="dc-streak-note dc-streak-earned">You earned a streak freeze! It covers a missed day automatically.</div>`
+      : (meta.streakFreezes ? `<div class="dc-streak-note">${formatFreezeCount(meta.streakFreezes)} ready</div>` : `<div class="dc-streak-note">Earn a streak freeze every 7 days in a row.</div>`);
+    streakEl.innerHTML = streak > 0 ? `<div class="dc-streak-count">${streak}-day streak</div>${freezeLine}` : "";
+    streakEl.hidden = streak <= 0;
+  }
+  const teaserEl = document.getElementById("dc-teaser");
+  const teaser = getTomorrowTeaser();
+  if (teaserEl) {
+    if (teaser) {
+      const lead = teaser.theme ? `Tomorrow: ${escapeHtml(teaser.theme)}` : (teaser.sunday ? "Tomorrow: the Sunday Stumper" : "Tomorrow's Hard");
+      teaserEl.innerHTML = `<div class="dc-kicker">${lead}</div><div class="dc-teaser-line">One category is <strong>${escapeHtml(teaser.category)}</strong>.</div><div class="dc-teaser-time">New puzzle in ${formatTimeUntilMidnight()}</div>`;
+      teaserEl.hidden = false;
+      trackEvent("teaser_shown", { puzzle_date: getActiveDate(), teaser_date: teaser.date });
+    } else {
+      teaserEl.hidden = true;
+    }
+  }
+  const saveEl = document.getElementById("dc-saveapp");
+  let saveAppShown = false;
+  if (saveEl) {
+    if (shouldOfferSaveApp(streak)) {
+      saveAppShown = true;
+      const copy = isIosDevice()
+        ? `Your ${streak}-day streak lives in this browser, and Safari can erase it if you skip a week. Save Common Ground to your Home Screen to keep it safe.`
+        : `Save Common Ground as an app so your ${streak}-day streak is always one tap away.`;
+      const copyEl = document.getElementById("dc-saveapp-copy");
+      if (copyEl) copyEl.textContent = copy;
+      saveEl.hidden = false;
+      safeSetStorage(SAVE_APP_PROMPT_KEY, String(getSaveAppPromptCount() + 1));
+      trackEvent("save_app_prompt_shown", { daily_streak: streak, ios: isIosDevice() });
+    } else {
+      saveEl.hidden = true;
+    }
+  }
+  const reminderEl = document.getElementById("reminder-panel");
+  // One ask per day: protecting the streak (Save App) takes priority over the email signup.
+  if (reminderEl) reminderEl.hidden = saveAppShown || !REMINDER_SIGNUP_URL || safeGetStorage(REMINDER_KEY) === "1" || activeSection !== "today";
+}
+
+document.getElementById("dc-saveapp-btn")?.addEventListener("click", (event) => {
+  safeSetStorage(SAVE_APP_PROMPT_KEY, "99");
+  trackEvent("save_app_click", { source: "daily_complete" });
+  closeDailyCompleteModal();
+  triggerAddToHomeScreen(event);
+});
+wireReminderForm();
+wireSubmitModal();
+
+/* ---- Extra analytics for existing UI ---- */
+tutorialSkipBtn?.addEventListener("click", () => trackEvent("tutorial_dismiss", { method: "skip" }));
+tutorialStartBtn?.addEventListener("click", () => trackEvent("tutorial_dismiss", { method: "start_playing" }));
+launchHowBtn?.addEventListener("click", () => trackEvent("tutorial_open", { source: "launch" }));
+archiveBtn?.addEventListener("click", () => trackEvent("archive_open", {}));
+statsBtn?.addEventListener("click", () => trackEvent("stats_open", {}));
+badgesBtn?.addEventListener("click", () => trackEvent("badges_open", {}));
+homeScreenTriggerEls.forEach((button) => button?.addEventListener("click", () => trackEvent("save_app_click", { source: button?.id || "nav" })));
+
 stats = loadStats();
+applyStreakFreezes();
 trackReturnVisit();
 updateLaunchUi();
 tutorialEl.hidden = true;
 if (DAILY_SETS.length) loadDay(activeDayIndex, getBestStageForDay(DAILY_SETS[activeDayIndex].date), "today"); else setMessage("No daily sets are available yet.", "#991b1b");
+/* Deep link from the past-puzzles pages: /?day=YYYY-MM-DD opens that day like the in-app archive. */
+(function openDeepLinkedDay() {
+  try {
+    const requested = new URLSearchParams(window.location.search).get("day");
+    if (!requested || !DAILY_SETS.length) return;
+    const index = DAILY_SETS.findIndex((entry) => entry.date === requested);
+    if (index === -1) return;
+    const liveDay = getLiveDayStamp();
+    if (requested > liveDay) return;
+    if (requested < liveDay) { loadDay(index, "easy", "archive"); trackEvent("archive_deep_link", { day: requested }); }
+    window.history.replaceState(null, "", window.location.pathname);
+  } catch (err) {}
+})();
 document.body.classList.remove("app-loading");
 document.body.classList.add("app-ready");
 
