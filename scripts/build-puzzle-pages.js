@@ -64,9 +64,13 @@ summary{cursor:pointer;font-weight:800;color:var(--brown);padding:6px 0;min-heig
 .how p{margin:0}
 .month{margin:22px 0 8px;font-family:Georgia,serif;font-size:1.2rem}
 .list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0}
-.list a{display:flex;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:rgba(81,52,31,.15)}
-.list a:active{background:rgba(81,52,31,.06)}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;display:flex;align-items:stretch;overflow:hidden}
+.list a.play{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:rgba(81,52,31,.15)}
+.list a.play:active{background:rgba(81,52,31,.06)}
+.list a.ans{flex:none;display:flex;align-items:center;padding:0 14px;border-left:1px solid var(--line);font-size:.8rem;font-weight:700;color:var(--muted);text-decoration:none}
+.list a.ans:active{background:rgba(81,52,31,.06)}
+.alt{margin:-14px 0 22px;text-align:center;font-size:.9rem}
+.alt a{color:var(--muted)}
 .list .d{font-weight:800;color:var(--brown)}
 .list .th{color:var(--ink);font-weight:400}
 .list .t{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
@@ -144,7 +148,8 @@ function dayPage(set, i) {
   const tags = [set.theme ? `<span class="tag">${esc(set.theme)}</span>` : '', isSunday(set.date) ? '<span class="tag sunday">Sunday Stumper</span>' : ''].filter(Boolean).join('');
   return head({ title, description, canonical }) + `  <h1>Common Ground Venn Diagram Puzzle: ${weekday(set.date)}, ${longDate(set.date)}</h1>
   <p class="sub">Three boards from the daily word game where you sort tiles into a three-circle Venn diagram. Try them first, then open the solutions.</p>
-${tags ? `  <div class="tags">${tags}</div>\n` : ''}  <a class="cta" href="/">Play today's puzzle</a>
+${tags ? `  <div class="tags">${tags}</div>\n` : ''}  <a class="cta" href="/?day=${set.date}">Play this day's puzzle</a>
+  <p class="alt"><a href="/">Or play today's puzzle</a></p>
   <div class="how"><p><strong>How it works:</strong> each board has three categories and eight tiles. Four tiles belong in the overlaps of the Venn diagram: one for each pair of categories, and one in the center that fits all three. The other four are decoys.</p></div>
 ${STAGES.map(([k, name]) => boardHtml(name, set[k], k === 'hard' && isSunday(set.date))).join('')}  <div class="nav"><span>${older ? `<a href="/puzzles/${older.date}/">&larr; ${longDate(older.date)}</a>` : ''}</span><span class="next">${newer ? `<a href="/puzzles/${newer.date}/">${longDate(newer.date)} &rarr;</a>` : ''}</span></div>
 ` + foot;
@@ -161,7 +166,7 @@ function indexPage() {
   for (const set of days) {
     const x = parse(set.date); const m = `${MONTHS[x.getUTCMonth()]} ${x.getUTCFullYear()}`;
     if (m !== month) { if (month) body += '  </ul>\n'; body += `  <h2 class="month">${m}</h2>\n  <ul class="list">\n`; month = m; }
-    body += `    <li><a href="/puzzles/${set.date}/" aria-label="${weekday(set.date)}, ${longDate(set.date)}: ${esc(set.hard.title)}"><span class="body"><span class="d">${weekday(set.date)}, ${longDate(set.date)}</span>${set.theme ? `<span class="th"> · ${esc(set.theme)}</span>` : ''}<span class="t">${esc(set.hard.title)}</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></a></li>\n`;
+    body += `    <li><a class="play" href="/?day=${set.date}" aria-label="Play the puzzle from ${weekday(set.date)}, ${longDate(set.date)}: ${esc(set.hard.title)}"><span class="body"><span class="d">${weekday(set.date)}, ${longDate(set.date)}</span>${set.theme ? `<span class="th"> · ${esc(set.theme)}</span>` : ''}<span class="t">${esc(set.hard.title)}</span></span><span class="chev" aria-hidden="true">&rsaquo;</span></a><a class="ans" href="/puzzles/${set.date}/">Answers</a></li>\n`;
   }
   if (month) body += '  </ul>\n';
   return body + foot;
