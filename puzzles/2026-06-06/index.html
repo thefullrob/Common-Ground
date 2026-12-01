@@ -53,9 +53,13 @@ summary{cursor:pointer;font-weight:800;color:var(--brown);padding:6px 0;min-heig
 .how p{margin:0}
 .month{margin:22px 0 8px;font-family:Georgia,serif;font-size:1.2rem}
 .list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0}
-.list a{display:flex;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:rgba(81,52,31,.15)}
-.list a:active{background:rgba(81,52,31,.06)}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;display:flex;align-items:stretch;overflow:hidden}
+.list a.play{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:rgba(81,52,31,.15)}
+.list a.play:active{background:rgba(81,52,31,.06)}
+.list a.ans{flex:none;display:flex;align-items:center;padding:0 14px;border-left:1px solid var(--line);font-size:.8rem;font-weight:700;color:var(--muted);text-decoration:none}
+.list a.ans:active{background:rgba(81,52,31,.06)}
+.alt{margin:-14px 0 22px;text-align:center;font-size:.9rem}
+.alt a{color:var(--muted)}
 .list .d{font-weight:800;color:var(--brown)}
 .list .th{color:var(--ink);font-weight:400}
 .list .t{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
@@ -68,7 +72,8 @@ summary{cursor:pointer;font-weight:800;color:var(--brown);padding:6px 0;min-heig
   <a class="brand" href="/">COMMON GROUND</a>
   <h1>Common Ground Venn Diagram Puzzle: Saturday, June 6, 2026</h1>
   <p class="sub">Three boards from the daily word game where you sort tiles into a three-circle Venn diagram. Try them first, then open the solutions.</p>
-  <a class="cta" href="/">Play today's puzzle</a>
+  <a class="cta" href="/?day=2026-06-06">Play this day's puzzle</a>
+  <p class="alt"><a href="/">Or play today's puzzle</a></p>
   <div class="how"><p><strong>How it works:</strong> each board has three categories and eight tiles. Four tiles belong in the overlaps of the Venn diagram: one for each pair of categories, and one in the center that fits all three. The other four are decoys.</p></div>
   <section class="board">
     <span class="level">Easy</span>
