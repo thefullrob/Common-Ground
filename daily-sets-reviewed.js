@@ -20,6 +20,294 @@
 window.COMMON_GROUND_DAILY_SETS = [
 
   {
+  date: "2026-12-15",
+  easy: {
+    title: "A Musical Instrument + Has a Mouthpiece + Made of Wood",
+    difficultyEstimate: 81,
+    labels: { A: "A Musical Instrument", B: "Has a Mouthpiece", C: "Made of Wood" },
+    tiles: [
+      { label: "Trumpet", correctSlot: "S1", logicNote: "A trumpet is an instrument you buzz into through a mouthpiece, but it is made of brass.", fact: "Two trumpets found in King Tutankhamun's tomb were played on a BBC radio broadcast in 1939, more than 3,000 years after they were made." },
+      { label: "Violin", correctSlot: "S2", logicNote: "A violin is a wooden instrument, but you play it with a bow, not your mouth.", fact: "A violin is assembled from about 70 separate pieces of wood." },
+      { label: "Tobacco Pipe", correctSlot: "S3", logicNote: "A classic tobacco pipe is carved from wood and has a mouthpiece, but it makes no music.", fact: "Sherlock Holmes's famous curved pipe came from stage actor William Gillette, who found it easier to speak around, not from the original stories." },
+      { label: "Clarinet", correctSlot: "S4", logicNote: "A clarinet is a wooden instrument played through a mouthpiece fitted with a reed.", fact: "The famous wailing clarinet slide that opens Rhapsody in Blue started as a rehearsal joke by the clarinetist, and Gershwin liked it enough to keep it." },
+      { label: "Cymbal", correctSlot: null },
+      { label: "Hookah", correctSlot: null },
+      { label: "Baseball Bat", correctSlot: null },
+      { label: "Sunglasses", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A US State + Named After Royalty + In the Original 13 Colonies",
+    difficultyEstimate: 51,
+    labels: { A: "A US State", B: "Named After Royalty", C: "In the Original 13 Colonies" },
+    tiles: [
+      { label: "Louisiana", correctSlot: "S1", logicNote: "Louisiana is a state named for King Louis XIV, but it was French and Spanish territory, never one of the 13 colonies.", fact: "The explorer La Salle named Louisiana for Louis XIV in 1682 while claiming the whole Mississippi basin for France." },
+      { label: "Massachusetts", correctSlot: "S2", logicNote: "Massachusetts is a state and an original colony, but its name comes from the Massachusett people, not a royal.", fact: "Massachusetts is home to the oldest public park in the United States, Boston Common, set aside in 1634." },
+      { label: "Charleston", correctSlot: "S3", logicNote: "Charleston was founded in colonial South Carolina and named for King Charles II, but it is a city, not a state.", fact: "Charleston began in 1670 as Charles Town and was renamed Charleston after the American Revolution." },
+      { label: "Georgia", correctSlot: "S4", logicNote: "Georgia is a state, one of the 13 colonies, and named for King George II.", fact: "Georgia, founded in 1732, was the last of the 13 colonies to be established." },
+      { label: "Oregon", correctSlot: null },
+      { label: "Victoria Falls", correctSlot: null },
+      { label: "Boston", correctSlot: null },
+      { label: "Toothpaste", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Drop the S for a New Word + An Animal + Also a Verb",
+    difficultyEstimate: 37,
+    labels: { A: "Drop the S for a New Word", B: "An Animal", C: "Also a Verb" },
+    tiles: [
+      { label: "Stag", correctSlot: "S1", logicNote: "A stag is a male deer, and dropping the S leaves 'tag,' but stag is not a verb.", fact: "A stag sheds its antlers every winter and grows a brand-new, often larger set by the following autumn." },
+      { label: "Scream", correctSlot: "S2", logicNote: "Scream is a verb and loses its S to become 'cream,' but it is not an animal.", fact: "Edvard Munch painted several versions of The Scream, and two of them were stolen in separate heists in 1994 and 2004." },
+      { label: "Badger", correctSlot: "S3", logicNote: "A badger is an animal and to badger someone is to pester them, but 'adger' is not a word.", fact: "Wisconsin is called the Badger State after early lead miners who dug into hillsides to live, like badgers." },
+      { label: "Swallow", correctSlot: "S4", logicNote: "A swallow is a bird, to swallow is a verb, and dropping the S leaves 'wallow.'", fact: "Swallows famously return to Mission San Juan Capistrano in California each spring, by legend on March 19." },
+      { label: "Spine", correctSlot: null },
+      { label: "Hippo", correctSlot: null },
+      { label: "Run", correctSlot: null },
+      { label: "Teacup", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-14",
+  easy: {
+    title: "A Country + In Africa + On the Mediterranean",
+    difficultyEstimate: 81,
+    labels: { A: "A Country", B: "In Africa", C: "On the Mediterranean" },
+    tiles: [
+      { label: "Kenya", correctSlot: "S1", logicNote: "Kenya is an African country, but its coast is on the Indian Ocean, far from the Mediterranean.", fact: "Kenya takes its name from Mount Kenya, the second-highest peak in Africa after Kilimanjaro." },
+      { label: "Italy", correctSlot: "S2", logicNote: "Italy is a Mediterranean country, but it sits in Europe, not Africa.", fact: "Italy has more UNESCO World Heritage Sites than any other country in the world." },
+      { label: "Alexandria", correctSlot: "S3", logicNote: "Alexandria is an African city on the Mediterranean coast, but it is a city, not a country.", fact: "Alexander the Great founded Alexandria in 331 BC, and it later held the ancient world's most famous library." },
+      { label: "Egypt", correctSlot: "S4", logicNote: "Egypt is an African country with a long Mediterranean coastline.", fact: "The Suez Canal connects Egypt's Mediterranean coast to the Red Sea, saving ships a trip around the whole of Africa." },
+      { label: "Peru", correctSlot: null },
+      { label: "Mount Kilimanjaro", correctSlot: null },
+      { label: "Sicily", correctSlot: null },
+      { label: "Kangaroo", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A WWII Leader + British + Won a Nobel Prize",
+    difficultyEstimate: 50,
+    labels: { A: "A WWII Leader", B: "British", C: "Won a Nobel Prize" },
+    tiles: [
+      { label: "King George VI", correctSlot: "S1", logicNote: "George VI was Britain's king throughout World War II, but he never won a Nobel Prize.", fact: "George VI never expected to be king; he took the throne in 1936 only after his brother Edward VIII abdicated." },
+      { label: "George Marshall", correctSlot: "S2", logicNote: "Marshall ran the US Army in World War II and won the Nobel Peace Prize for the Marshall Plan, but he was American.", fact: "George Marshall is the only career soldier ever to win the Nobel Peace Prize." },
+      { label: "Rudyard Kipling", correctSlot: "S3", logicNote: "Kipling was a British writer who won the Nobel Prize in Literature, but he died in 1936, before the war began.", fact: "Kipling won the Nobel Prize in Literature in 1907 at age 41, and he is still the youngest winner in that category." },
+      { label: "Winston Churchill", correctSlot: "S4", logicNote: "Churchill led Britain through World War II and won the Nobel Prize in Literature in 1953.", fact: "Churchill's Nobel Prize was for literature, honoring his histories and speeches, not for peace." },
+      { label: "Eisenhower", correctSlot: null },
+      { label: "Charles Dickens", correctSlot: null },
+      { label: "Mother Teresa", correctSlot: null },
+      { label: "Bagpipes", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Ninja Turtle + A Famous Painter + A Sculptor",
+    difficultyEstimate: 37,
+    labels: { A: "A Ninja Turtle", B: "A Famous Painter", C: "A Sculptor" },
+    tiles: [
+      { label: "Leonardo", correctSlot: "S1", logicNote: "Leonardo is a Ninja Turtle and the painter of the Mona Lisa, but no finished sculpture of his survives.", fact: "Leonardo da Vinci wrote most of his notebooks in mirror writing, readable only with a mirror." },
+      { label: "Donatello", correctSlot: "S2", logicNote: "Donatello is a Ninja Turtle and a great Renaissance sculptor, but he was not a painter.", fact: "Donatello's bronze David was the first freestanding nude statue made in Europe since ancient times." },
+      { label: "Picasso", correctSlot: "S3", logicNote: "Picasso painted and sculpted, but there is no Ninja Turtle named Picasso.", fact: "Picasso's full baptismal name runs to more than 20 words." },
+      { label: "Michelangelo", correctSlot: "S4", logicNote: "Michelangelo is a Ninja Turtle who shares his name with the man who both painted the Sistine Chapel and carved David.", fact: "Michelangelo carved David from a giant marble block that two other sculptors had already abandoned." },
+      { label: "Splinter", correctSlot: null },
+      { label: "Monet", correctSlot: null },
+      { label: "Rodin", correctSlot: null },
+      { label: "Nunchucks", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-13",
+  easy: {
+    title: "Played on a Board + Uses Dice + Has Money",
+    difficultyEstimate: 80,
+    labels: { A: "Played on a Board", B: "Uses Dice", C: "Has Money" },
+    tiles: [
+      { label: "Backgammon", correctSlot: "S1", logicNote: "Backgammon is played on a board with two dice, but no money changes hands in the box.", fact: "Backgammon is one of the oldest games still played, with boards found in Persia dating back about 5,000 years." },
+      { label: "The Game of Life", correctSlot: "S2", logicNote: "The Game of Life is a board game full of paper money, but you move by flicking a spinner, not rolling dice.", fact: "Milton Bradley's first hit, in 1860, was The Checkered Game of Life, and the company is still named for him." },
+      { label: "Craps", correctSlot: "S3", logicNote: "Craps is a casino game of dice and money, but it is played on a felt table, not a game board.", fact: "Craps grew out of an old English dice game called hazard, which was a favorite in London gambling houses." },
+      { label: "Monopoly", correctSlot: "S4", logicNote: "Monopoly is a board game where you roll two dice and chase piles of colorful cash.", fact: "Parker Brothers first rejected Monopoly in 1934, citing 52 design errors, then bought it a year later." },
+      { label: "Chess", correctSlot: null },
+      { label: "Yahtzee", correctSlot: null },
+      { label: "Piggy Bank", correctSlot: null },
+      { label: "Flashlight", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Baseball Term + A Cooking Term + Also a Verb",
+    difficultyEstimate: 52,
+    labels: { A: "A Baseball Term", B: "A Cooking Term", C: "Also a Verb" },
+    tiles: [
+      { label: "Mitt", correctSlot: "S1", logicNote: "A catcher wears a mitt and a cook grabs an oven mitt, but mitt is not something you do.", fact: "A catcher's mitt has no separate fingers, which is what makes it a mitt rather than a glove." },
+      { label: "Pitch", correctSlot: "S2", logicNote: "A pitcher throws a pitch and you can pitch an idea, but pitch has no place in a recipe.", fact: "Nolan Ryan's fastball was clocked at 100.9 miles per hour in 1974, a Guinness record for its time." },
+      { label: "Whisk", correctSlot: "S3", logicNote: "You whisk eggs with a whisk, but there is no whisk in baseball.", fact: "Julia Child helped make the balloon whisk a standard American kitchen tool after bringing the French habit home in the 1960s." },
+      { label: "Batter", correctSlot: "S4", logicNote: "A batter steps to the plate, you pour pancake batter, and a storm can batter the coast.", fact: "Tempura batter was introduced to Japan by Portuguese missionaries in the 1500s." },
+      { label: "Dugout", correctSlot: null },
+      { label: "Spatula", correctSlot: null },
+      { label: "Jump", correctSlot: null },
+      { label: "Compass", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Place + A Hat + A Shoe",
+    difficultyEstimate: 33,
+    labels: { A: "A Place", B: "A Hat", C: "A Shoe" },
+    tiles: [
+      { label: "Panama", correctSlot: "S1", logicNote: "Panama is a country and a straw hat, but there is no Panama shoe.", fact: "Panama hats are actually woven in Ecuador; they got their name because they were shipped through Panama." },
+      { label: "Oxford", correctSlot: "S2", logicNote: "Oxford is an English city and a lace-up dress shoe, but nobody wears an Oxford on their head.", fact: "The Oxford shoe takes its name from a half-boot that was popular with Oxford University students in the 1800s." },
+      { label: "Ski", correctSlot: "S3", logicNote: "A ski hat and ski boots go together, but ski is not a place.", fact: "The word ski comes from an Old Norse word meaning a split piece of wood." },
+      { label: "Derby", correctSlot: "S4", logicNote: "Derby is an English city, a stiff round hat, and a lace-up shoe with open lacing.", fact: "The Kentucky Derby has been run every year since 1875, making it the longest continuously held sporting event in the United States." },
+      { label: "Tokyo", correctSlot: null },
+      { label: "Beret", correctSlot: null },
+      { label: "Sandal", correctSlot: null },
+      { label: "Ukulele", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-12",
+  easy: {
+    title: "A Reptile + Has a Shell + Lives in Water",
+    difficultyEstimate: 82,
+    labels: { A: "A Reptile", B: "Has a Shell", C: "Lives in Water" },
+    tiles: [
+      { label: "Tortoise", correctSlot: "S1", logicNote: "A tortoise is a shelled reptile, but it lives on dry land and is a poor swimmer.", fact: "Jonathan, a Seychelles giant tortoise living on the island of St. Helena, hatched around 1832 and is the oldest known land animal alive." },
+      { label: "Crocodile", correctSlot: "S2", logicNote: "A crocodile is a reptile that spends its days in rivers and swamps, but it has scales, not a shell.", fact: "A crocodile cannot stick out its tongue, because the tongue is attached to the roof of its mouth." },
+      { label: "Clam", correctSlot: "S3", logicNote: "A clam has a shell and lives underwater, but it is a mollusk, not a reptile.", fact: "A clam dredged up off Iceland in 2006 was found to be 507 years old, the longest-lived animal ever recorded." },
+      { label: "Sea Turtle", correctSlot: "S4", logicNote: "A sea turtle is a shelled reptile that spends nearly its whole life in the ocean.", fact: "Female sea turtles swim back to the very beach where they hatched, sometimes decades later, to lay their own eggs." },
+      { label: "Snake", correctSlot: null },
+      { label: "Walnut", correctSlot: null },
+      { label: "Jellyfish", correctSlot: null },
+      { label: "Umbrella", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Fruit + A Color + A Girl's Name",
+    difficultyEstimate: 51,
+    labels: { A: "A Fruit", B: "A Color", C: "A Girl's Name" },
+    tiles: [
+      { label: "Plum", correctSlot: "S1", logicNote: "Plum is a fruit and a deep purple shade, but it is not something you would name a daughter.", fact: "Prunes are simply dried plums, and in 2001 growers won approval to market them as 'dried plums' to shake the old-fashioned image." },
+      { label: "Clementine", correctSlot: "S2", logicNote: "Clementine is a citrus fruit and a girl's name, but it is not a color.", fact: "The clementine is traditionally credited to Brother Clement Rodier, a French missionary who grew the first ones in an Algerian orphanage garden around 1900." },
+      { label: "Violet", correctSlot: "S3", logicNote: "Violet is a color and a girl's name, but the violet itself is a flower, not a fruit.", fact: "Violet sits at the very end of the rainbow because it has the shortest wavelength of any light we can see." },
+      { label: "Olive", correctSlot: "S4", logicNote: "Olive is a fruit, a muted green color, and a girl's name all at once.", fact: "Some olive trees around the Mediterranean are more than 1,000 years old and still produce fruit." },
+      { label: "Kiwi", correctSlot: null },
+      { label: "Turquoise", correctSlot: null },
+      { label: "Daisy", correctSlot: null },
+      { label: "Lantern", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Broadway Musical + Based on a Book + Set in England",
+    difficultyEstimate: 38,
+    labels: { A: "A Broadway Musical", B: "Based on a Book", C: "Set in England" },
+    tiles: [
+      { label: "Wicked", correctSlot: "S1", logicNote: "Wicked is a Broadway musical adapted from Gregory Maguire's novel, but it takes place in the Land of Oz.", fact: "Wicked's novel source came out in 1995, and the musical opened on Broadway in 2003 with Idina Menzel and Kristin Chenoweth." },
+      { label: "Billy Elliot", correctSlot: "S2", logicNote: "Billy Elliot is a Broadway musical set in a northern English mining town, but it was adapted from a film, not a book.", fact: "Elton John wrote the music for Billy Elliot after seeing the 2000 film at the Cannes Film Festival." },
+      { label: "Pride and Prejudice", correctSlot: "S3", logicNote: "Pride and Prejudice is a novel set in the English countryside, but it has never been a Broadway musical.", fact: "Jane Austen's working title for Pride and Prejudice was First Impressions." },
+      { label: "Mary Poppins", correctSlot: "S4", logicNote: "Mary Poppins is a Broadway musical based on P.L. Travers's books and set in London.", fact: "P.L. Travers so disliked Disney's 1964 film that she refused to let the studio adapt any of her other Mary Poppins books." },
+      { label: "Grease", correctSlot: null },
+      { label: "Moby-Dick", correctSlot: null },
+      { label: "Downton Abbey", correctSlot: null },
+      { label: "Saxophone", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-11",
+  easy: {
+    title: "A Vegetable + Green + Leafy",
+    difficultyEstimate: 83,
+    labels: { A: "A Vegetable", B: "Green", C: "Leafy" },
+    tiles: [
+      { label: "Broccoli", correctSlot: "S1", logicNote: "Broccoli is a green vegetable, but you eat its florets and stalks, not leaves.", fact: "Broccoli was bred from wild cabbage in Italy, and its name comes from the Italian for 'little sprouts.'" },
+      { label: "Red Cabbage", correctSlot: "S2", logicNote: "Red cabbage is a leafy vegetable, but its leaves are purple, not green.", fact: "Red cabbage juice works as a natural pH indicator, turning pink in acids and blue-green in bases." },
+      { label: "Fern", correctSlot: "S3", logicNote: "A fern is green and leafy, but it is a houseplant, not something you eat as a vegetable.", fact: "Ferns reproduce with spores instead of seeds and have been around for more than 300 million years." },
+      { label: "Lettuce", correctSlot: "S4", logicNote: "Lettuce is a green, leafy vegetable through and through.", fact: "The ancient Egyptians grew lettuce more than 4,000 years ago, originally for the oil in its seeds." },
+      { label: "Cauliflower", correctSlot: null },
+      { label: "Lime", correctSlot: null },
+      { label: "Potato", correctSlot: null },
+      { label: "Bicycle", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Planet + Has Moons + Rocky",
+    difficultyEstimate: 52,
+    labels: { A: "A Planet", B: "Has Moons", C: "Rocky" },
+    tiles: [
+      { label: "Saturn", correctSlot: "S1", logicNote: "Saturn is a planet with well over a hundred moons, but it is a gas giant with no solid surface.", fact: "Saturn is so light for its size that it would float in a bathtub big enough to hold it." },
+      { label: "Venus", correctSlot: "S2", logicNote: "Venus is a rocky planet, but it has no moons at all.", fact: "A day on Venus lasts longer than its year, since it spins once every 243 Earth days but orbits the Sun in 225." },
+      { label: "Pluto", correctSlot: "S3", logicNote: "Pluto is a rocky, icy world with five moons, but it was demoted to dwarf planet in 2006.", fact: "Pluto's largest moon, Charon, is so big relative to Pluto that the two orbit a point in space between them." },
+      { label: "Earth", correctSlot: "S4", logicNote: "Earth is a rocky planet with one moon.", fact: "The Moon is drifting away from Earth by about an inch and a half every year." },
+      { label: "The Sun", correctSlot: null },
+      { label: "The Moon", correctSlot: null },
+      { label: "Halley's Comet", correctSlot: null },
+      { label: "Telescope", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Palindrome + A First Name + Also a Common Word",
+    difficultyEstimate: 37,
+    labels: { A: "A Palindrome", B: "A First Name", C: "Also a Common Word" },
+    tiles: [
+      { label: "Hannah", correctSlot: "S1", logicNote: "Hannah reads the same backward and is a first name, but it is not an everyday word.", fact: "Hannah comes from a Hebrew word meaning grace or favor." },
+      { label: "Kayak", correctSlot: "S2", logicNote: "Kayak is a palindrome and an ordinary word, but nobody is named Kayak.", fact: "Inuit hunters built the first kayaks from driftwood frames covered in stretched sealskin." },
+      { label: "Grace", correctSlot: "S3", logicNote: "Grace is both a first name and a common word, but spelled backward it is Ecarg.", fact: "The hymn Amazing Grace was written by John Newton, a former slave-ship captain who became an abolitionist." },
+      { label: "Eve", correctSlot: "S4", logicNote: "Eve is a palindrome, a first name, and a common word for the night before a holiday.", fact: "New Year's Eve in Times Square has featured a dropping ball since 1907, after fireworks were banned." },
+      { label: "Oliver", correctSlot: null },
+      { label: "Banana", correctSlot: null },
+      { label: "Abba", correctSlot: null },
+      { label: "Xylophone", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-10",
+  easy: {
+    title: "A Breakfast Food + Round + Sweet",
+    difficultyEstimate: 82,
+    labels: { A: "A Breakfast Food", B: "Round", C: "Sweet" },
+    tiles: [
+      { label: "Bagel", correctSlot: "S1", logicNote: "A bagel is a round breakfast staple, but a plain one is chewy and savory, not sweet.", fact: "Bagels are boiled before they are baked, which is what gives them their glossy crust and dense chew." },
+      { label: "French Toast", correctSlot: "S2", logicNote: "French toast is a sweet breakfast, but it comes as slices of bread, not rounds.", fact: "In France, French toast is called pain perdu, or lost bread, because it was a way to rescue stale loaves." },
+      { label: "Lollipop", correctSlot: "S3", logicNote: "A lollipop is round and sweet, but nobody calls it breakfast.", fact: "The Dum Dums lollipop company's Mystery Flavor is simply the spot where one flavor batch runs into the next." },
+      { label: "Donut", correctSlot: "S4", logicNote: "A donut is round, sweet, and a classic breakfast grab.", fact: "National Donut Day began in 1938 to honor the Salvation Army volunteers who served donuts to soldiers in World War I." },
+      { label: "Bacon", correctSlot: null },
+      { label: "Hula Hoop", correctSlot: null },
+      { label: "Fudge", correctSlot: null },
+      { label: "Paperclip", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Shakespeare Play + Has a Title Character + Set in Italy",
+    difficultyEstimate: 50,
+    labels: { A: "A Shakespeare Play", B: "Has a Title Character", C: "Set in Italy" },
+    tiles: [
+      { label: "Hamlet", correctSlot: "S1", logicNote: "Hamlet is a Shakespeare play named for its prince, but it takes place in Denmark, not Italy.", fact: "At roughly 4,000 lines, Hamlet is Shakespeare's longest play and can run four hours uncut." },
+      { label: "Much Ado About Nothing", correctSlot: "S2", logicNote: "Much Ado About Nothing is set in Messina, Sicily, but no character is named in its title.", fact: "In Shakespeare's day 'nothing' was pronounced like 'noting,' so the title also puns on all the eavesdropping in the play." },
+      { label: "Pinocchio", correctSlot: "S3", logicNote: "Pinocchio is a title character whose story is set in Italy, but Carlo Collodi wrote it, not Shakespeare.", fact: "Carlo Collodi originally ended the story with Pinocchio hanged by the Fox and Cat, and only revived him after readers protested." },
+      { label: "Romeo and Juliet", correctSlot: "S4", logicNote: "Romeo and Juliet is a Shakespeare play named for its two lovers and set in Verona, Italy.", fact: "Verona's so-called Juliet's House receives thousands of letters each year, answered by volunteers known as Juliet's secretaries." },
+      { label: "A Midsummer Night's Dream", correctSlot: null },
+      { label: "Oliver Twist", correctSlot: null },
+      { label: "Gladiator", correctSlot: null },
+      { label: "Trampoline", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Car Model + An Animal + An NFL Team, Singular",
+    difficultyEstimate: 38,
+    labels: { A: "A Car Model", B: "An Animal", C: "An NFL Team, Singular" },
+    tiles: [
+      { label: "Beetle", correctSlot: "S1", logicNote: "The Volkswagen Beetle shares its name with an insect, but no NFL team is called the Beetles.", fact: "More than 21 million original Volkswagen Beetles were built between 1938 and 2003, making it one of the best-selling cars ever." },
+      { label: "Charger", correctSlot: "S2", logicNote: "The Dodge Charger and the Los Angeles Chargers share a name, but a charger is not an animal.", fact: "The Chargers were named by the team's first owner, Barron Hilton, after fans in a naming contest suggested it." },
+      { label: "Lion", correctSlot: "S3", logicNote: "A lion is an animal and Detroit's NFL team, but no major automaker has sold a car called the Lion.", fact: "A lion's roar can be heard up to five miles away across open savanna." },
+      { label: "Ram", correctSlot: "S4", logicNote: "The Dodge Ram pickup, the horned animal, and the Los Angeles Rams all answer to the same name.", fact: "The Rams were the first NFL team to put a logo on their helmets, when halfback Fred Gehrke painted horns on them in 1948." },
+      { label: "Corvette", correctSlot: null },
+      { label: "Moose", correctSlot: null },
+      { label: "Giant", correctSlot: null },
+      { label: "Toaster", correctSlot: null }
+    ]
+  }
+},
+  {
   date: "2026-12-09",
   easy: {
     title: "In a Bathroom + Has Bristles + Plugs In",
