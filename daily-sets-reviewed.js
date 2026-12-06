@@ -20,6 +20,246 @@
 window.COMMON_GROUND_DAILY_SETS = [
 
   {
+  date: "2026-12-20",
+  easy: {
+    title: "A Job + Wears a Uniform + Carries a Badge",
+    difficultyEstimate: 80,
+    labels: { A: "A Job", B: "Wears a Uniform", C: "Carries a Badge" },
+    tiles: [
+      { label: "Mail Carrier", correctSlot: "S1", logicNote: "A mail carrier is a job with a uniform, but there is no badge to flash.", fact: "The unofficial postal motto about 'neither snow nor rain nor heat nor gloom of night' is carved on a New York post office and borrowed from the Greek historian Herodotus." },
+      { label: "Detective", correctSlot: "S2", logicNote: "A detective is a job that comes with a badge, but detectives usually work in plain clothes rather than a uniform.", fact: "Edgar Allan Poe's 1841 story The Murders in the Rue Morgue is widely considered the first modern detective story." },
+      { label: "Boy Scout", correctSlot: "S3", logicNote: "A Boy Scout wears a uniform covered in badges, but scouting is a pastime, not a job.", fact: "The first Scout camp was held in 1907 on Brownsea Island in England with just 20 boys." },
+      { label: "Police Officer", correctSlot: "S4", logicNote: "A police officer is a job that comes with both a uniform and a badge.", fact: "The slang term 'cop' most likely comes from the verb 'to cop,' meaning to grab or catch." },
+      { label: "Lawyer", correctSlot: null },
+      { label: "Marching Band", correctSlot: null },
+      { label: "Accountant", correctSlot: null },
+      { label: "Hourglass", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Classic Novel + Title Is a Name + Written by a Woman",
+    difficultyEstimate: 52,
+    labels: { A: "A Classic Novel", B: "Title Is a Name", C: "Written by a Woman" },
+    tiles: [
+      { label: "Don Quixote", correctSlot: "S1", logicNote: "Don Quixote is a classic novel named for its hero, but Miguel de Cervantes wrote it.", fact: "Don Quixote, published in 1605, is often called the first modern novel, and it gave English the word quixotic." },
+      { label: "To Kill a Mockingbird", correctSlot: "S2", logicNote: "To Kill a Mockingbird is a classic novel by Harper Lee, but its title is a phrase, not a name.", fact: "Harper Lee published To Kill a Mockingbird in 1960, won the Pulitzer Prize the next year, and did not publish another book for 55 years." },
+      { label: "Jolene", correctSlot: "S3", logicNote: "Jolene is named for a woman and written by Dolly Parton, but it is a song, not a novel.", fact: "Dolly Parton has said she wrote 'Jolene' and 'I Will Always Love You' on the same day." },
+      { label: "Jane Eyre", correctSlot: "S4", logicNote: "Jane Eyre is a classic novel, its title is its heroine's name, and Charlotte Brontë wrote it.", fact: "Charlotte Brontë first published Jane Eyre in 1847 under the pen name Currer Bell." },
+      { label: "War and Peace", correctSlot: null },
+      { label: "Mona Lisa", correctSlot: null },
+      { label: "Still I Rise", correctSlot: null },
+      { label: "Canoe", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Card Game Term + A Tool + A Boy's Name",
+    difficultyEstimate: 33,
+    labels: { A: "A Card Game Term", B: "A Tool", C: "A Boy's Name" },
+    tiles: [
+      { label: "Spade", correctSlot: "S1", logicNote: "Spades are a card suit and a spade is a digging tool, but it is not a boy's name.", fact: "The ace of spades is traditionally the most ornate card in a deck because English tax authorities once stamped it to prove the duty had been paid." },
+      { label: "Chip", correctSlot: "S2", logicNote: "Chips are what you bet in a card game and Chip is a boy's name, but a chip is not a tool.", fact: "High-value casino chips often carry hidden RFID tags so the house can track them and spot counterfeits." },
+      { label: "Allen", correctSlot: "S3", logicNote: "Allen is a boy's name and an Allen key is the hexagonal wrench in every furniture kit, but it means nothing at the card table.", fact: "The Allen wrench is named for the Allen Manufacturing Company of Hartford, Connecticut, which trademarked the name in 1943." },
+      { label: "Jack", correctSlot: "S4", logicNote: "A jack is a face card, a tool for lifting a car, and a boy's name.", fact: "The jack in a deck of cards was called the knave until the 1800s, when the letter J replaced Kn to avoid confusion with the K for king." },
+      { label: "Joker", correctSlot: null },
+      { label: "Chisel", correctSlot: null },
+      { label: "Henry", correctSlot: null },
+      { label: "Pillow", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-19",
+  easy: {
+    title: "A US Coin + Silver-Colored + Worth Less Than a Dime",
+    difficultyEstimate: 82,
+    labels: { A: "A US Coin", B: "Silver-Colored", C: "Worth Less Than a Dime" },
+    tiles: [
+      { label: "Quarter", correctSlot: "S1", logicNote: "A quarter is a silver-colored US coin, but at 25 cents it is worth more than a dime.", fact: "The 50 State Quarters program from 1999 to 2008 put a different state design on the back of the quarter every ten weeks." },
+      { label: "Penny", correctSlot: "S2", logicNote: "A penny is a US coin worth less than a dime, but it is copper-colored, not silver.", fact: "Since 1982 the penny has been mostly zinc with only a thin copper coating." },
+      { label: "Safety Pin", correctSlot: "S3", logicNote: "A safety pin is silver-colored and costs less than a dime, but it is not a coin.", fact: "Walter Hunt invented the safety pin in 1849 and sold the patent for about $400 to pay off a debt." },
+      { label: "Nickel", correctSlot: "S4", logicNote: "A nickel is a silver-colored US coin worth five cents, which is less than a dime.", fact: "Despite its name, a nickel is 75 percent copper and only 25 percent nickel." },
+      { label: "Dollar Bill", correctSlot: null },
+      { label: "Fork", correctSlot: null },
+      { label: "Gumball", correctSlot: null },
+      { label: "Rubber Band", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Monument + In Washington, DC + Named After a President",
+    difficultyEstimate: 50,
+    labels: { A: "A Monument", B: "In Washington, DC", C: "Named After a President" },
+    tiles: [
+      { label: "Vietnam Veterans Memorial", correctSlot: "S1", logicNote: "The Vietnam Veterans Memorial is a monument on the National Mall, but it honors soldiers, not a president.", fact: "Maya Lin designed the memorial's black granite wall in 1981 as a 21-year-old architecture student at Yale." },
+      { label: "Grant's Tomb", correctSlot: "S2", logicNote: "Grant's Tomb is a monument to President Ulysses S. Grant, but it stands in New York City, not Washington.", fact: "Grant's Tomb is the largest mausoleum in North America, and the old riddle 'Who's buried in Grant's Tomb?' has a trick answer: he is entombed, not buried." },
+      { label: "Kennedy Center", correctSlot: "S3", logicNote: "The Kennedy Center is in Washington and named for President Kennedy, but it is a performing arts venue, not a monument.", fact: "The Kennedy Center opened in 1971 with the premiere of Leonard Bernstein's Mass, written for the occasion." },
+      { label: "Lincoln Memorial", correctSlot: "S4", logicNote: "The Lincoln Memorial is a monument in Washington, DC, named for President Abraham Lincoln.", fact: "Martin Luther King Jr. delivered his 'I Have a Dream' speech from the steps of the Lincoln Memorial in 1963." },
+      { label: "Statue of Liberty", correctSlot: null },
+      { label: "Smithsonian", correctSlot: null },
+      { label: "Hoover Dam", correctSlot: null },
+      { label: "Eiffel Tower", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Spelled Backward Is a Word + Used for Cooking + Has Three Letters",
+    difficultyEstimate: 37,
+    labels: { A: "Spelled Backward Is a Word", B: "Used for Cooking", C: "Has Three Letters" },
+    tiles: [
+      { label: "Timer", correctSlot: "S1", logicNote: "A kitchen timer is a cooking tool and timer spelled backward is 'remit,' but it has five letters.", fact: "The classic wind-up kitchen timer uses the same spring-and-gear escapement that powers a mechanical clock." },
+      { label: "Bus", correctSlot: "S2", logicNote: "Bus has three letters and reads 'sub' backward, but nobody cooks with one.", fact: "The word bus is a shortening of the Latin omnibus, meaning 'for all,' from the first horse-drawn public coaches in 1820s Paris." },
+      { label: "Wok", correctSlot: "S3", logicNote: "A wok is a three-letter cooking pan, but 'kow' is not a word.", fact: "A wok's round bottom lets a cook push food up the cooler sides while the center stays searing hot." },
+      { label: "Pan", correctSlot: "S4", logicNote: "A pan is a three-letter cooking tool, and backward it spells 'nap.'", fact: "The phrase 'pan out,' meaning to succeed, comes from Gold Rush prospectors swirling gravel in a pan to find flecks of gold." },
+      { label: "Stressed", correctSlot: null },
+      { label: "Skillet", correctSlot: null },
+      { label: "Ink", correctSlot: null },
+      { label: "Igloo", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-18",
+  easy: {
+    title: "A Bird + Cannot Fly + Black and White",
+    difficultyEstimate: 80,
+    labels: { A: "A Bird", B: "Cannot Fly", C: "Black and White" },
+    tiles: [
+      { label: "Emu", correctSlot: "S1", logicNote: "An emu is a flightless bird, but its shaggy feathers are brown, not black and white.", fact: "Australia fought a real 'Emu War' in 1932, sending soldiers with machine guns after the birds, and the emus won." },
+      { label: "Magpie", correctSlot: "S2", logicNote: "A magpie is a black-and-white bird, but it flies perfectly well.", fact: "Magpies are among the few animals that can recognize themselves in a mirror." },
+      { label: "Zebra", correctSlot: "S3", logicNote: "A zebra is black and white and certainly cannot fly, but it is a mammal, not a bird.", fact: "Every zebra's stripe pattern is unique, like a fingerprint." },
+      { label: "Penguin", correctSlot: "S4", logicNote: "A penguin is a black-and-white bird that swims instead of flying.", fact: "Emperor penguins can dive deeper than 1,500 feet and hold their breath for more than 20 minutes." },
+      { label: "Sparrow", correctSlot: null },
+      { label: "Parrot", correctSlot: null },
+      { label: "Butterfly", correctSlot: null },
+      { label: "Mosquito", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Rock Band + Named After an Animal + Formed in the 1960s",
+    difficultyEstimate: 51,
+    labels: { A: "A Rock Band", B: "Named After an Animal", C: "Formed in the 1960s" },
+    tiles: [
+      { label: "Eagles", correctSlot: "S1", logicNote: "The Eagles are a rock band named for a bird, but they formed in Los Angeles in 1971.", fact: "The Eagles' greatest hits album from 1976 is one of the best-selling albums in US history, trading the top spot with Thriller." },
+      { label: "Pink Floyd", correctSlot: "S2", logicNote: "Pink Floyd is a rock band formed in 1965, but the name comes from two blues musicians, not an animal.", fact: "Pink Floyd took its name from bluesmen Pink Anderson and Floyd Council." },
+      { label: "Mustang", correctSlot: "S3", logicNote: "The Ford Mustang debuted in 1964 and is named for a wild horse, but it is a car, not a band.", fact: "Ford expected to sell about 100,000 Mustangs in the first year and sold more than 400,000." },
+      { label: "The Beatles", correctSlot: "S4", logicNote: "The Beatles formed in Liverpool in 1960, and their name is a pun on beetles with 'beat' spelled in.", fact: "The Beatles never performed live again after a 1966 concert at Candlestick Park in San Francisco, except for a 1969 rooftop show." },
+      { label: "Nirvana", correctSlot: null },
+      { label: "Puma", correctSlot: null },
+      { label: "Woodstock", correctSlot: null },
+      { label: "Teaspoon", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "An Ivy League School + Named After a Person + In New York State",
+    difficultyEstimate: 38,
+    labels: { A: "An Ivy League School", B: "Named After a Person", C: "In New York State" },
+    tiles: [
+      { label: "Harvard", correctSlot: "S1", logicNote: "Harvard is an Ivy named for benefactor John Harvard, but it sits in Cambridge, Massachusetts.", fact: "Harvard was founded in 1636, making it older than the United States by 140 years." },
+      { label: "Columbia", correctSlot: "S2", logicNote: "Columbia is an Ivy in Manhattan, but its name is a poetic word for America, not a person.", fact: "Columbia began in 1754 as King's College and dropped the royal name after the American Revolution." },
+      { label: "Carnegie Hall", correctSlot: "S3", logicNote: "Carnegie Hall is in New York and named for Andrew Carnegie, but it is a concert hall, not a university.", fact: "Tchaikovsky conducted at Carnegie Hall's opening night concert in 1891." },
+      { label: "Cornell", correctSlot: "S4", logicNote: "Cornell is an Ivy League school in Ithaca, New York, named for its founder Ezra Cornell.", fact: "Ezra Cornell made his fortune from Western Union telegraph lines before founding the university in 1865." },
+      { label: "Duke", correctSlot: null },
+      { label: "Stanford", correctSlot: null },
+      { label: "Niagara Falls", correctSlot: null },
+      { label: "Trombone", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-17",
+  easy: {
+    title: "A Kitchen Appliance + Gets Hot + Has a Door",
+    difficultyEstimate: 81,
+    labels: { A: "A Kitchen Appliance", B: "Gets Hot", C: "Has a Door" },
+    tiles: [
+      { label: "Coffee Maker", correctSlot: "S1", logicNote: "A coffee maker is a kitchen appliance that heats water, but it has no door, just a lid and a carafe.", fact: "Melitta Bentz invented the paper coffee filter in 1908 using blotting paper torn from her son's school notebook." },
+      { label: "Refrigerator", correctSlot: "S2", logicNote: "A refrigerator is a kitchen appliance with a door, but its job is to stay cold.", fact: "Albert Einstein co-invented a refrigerator in 1930 that had no moving parts and ran on heat instead of electricity." },
+      { label: "Sauna", correctSlot: "S3", logicNote: "A sauna gets hot and you enter it through a door, but it is a room, not a kitchen appliance.", fact: "Finland has around three million saunas for a population of about five and a half million people." },
+      { label: "Oven", correctSlot: "S4", logicNote: "An oven is a kitchen appliance that gets hot and closes with a door.", fact: "The self-cleaning oven heats to about 900 degrees Fahrenheit, turning leftover spills into ash." },
+      { label: "Blender", correctSlot: null },
+      { label: "Radiator", correctSlot: null },
+      { label: "Garage", correctSlot: null },
+      { label: "Surfboard", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Sitcom + Set in New York + Ran 10+ Seasons",
+    difficultyEstimate: 52,
+    labels: { A: "A Sitcom", B: "Set in New York", C: "Ran 10+ Seasons" },
+    tiles: [
+      { label: "Seinfeld", correctSlot: "S1", logicNote: "Seinfeld is a sitcom set in Manhattan, but it ended after nine seasons.", fact: "The Seinfeld finale in 1998 drew about 76 million viewers, one of the largest audiences ever for a scripted episode." },
+      { label: "Cheers", correctSlot: "S2", logicNote: "Cheers is a sitcom that ran 11 seasons, but its bar is in Boston.", fact: "The Boston bar used for exterior shots on Cheers was called the Bull & Finch Pub and later renamed itself Cheers." },
+      { label: "Law & Order", correctSlot: "S3", logicNote: "Law & Order is set in New York and ran 20 seasons, but it is a crime drama, not a sitcom.", fact: "The famous two-note 'dun dun' sound on Law & Order was built by composer Mike Post from a jail door slamming and other sounds." },
+      { label: "Friends", correctSlot: "S4", logicNote: "Friends is a sitcom set in Manhattan that ran for exactly 10 seasons.", fact: "The orange couch in Central Perk on Friends was found in the basement of the Warner Bros. studio." },
+      { label: "The Office", correctSlot: null },
+      { label: "Mad Men", correctSlot: null },
+      { label: "Grey's Anatomy", correctSlot: null },
+      { label: "Teapot", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Famous Mountain + A Volcano + In the US",
+    difficultyEstimate: 37,
+    labels: { A: "A Famous Mountain", B: "A Volcano", C: "In the US" },
+    tiles: [
+      { label: "Mount Fuji", correctSlot: "S1", logicNote: "Mount Fuji is a famous mountain and an active volcano, but it rises in Japan.", fact: "Mount Fuji last erupted in 1707, and the ash fell on Tokyo, then called Edo, about 60 miles away." },
+      { label: "Denali", correctSlot: "S2", logicNote: "Denali is a famous American mountain, but it was built by colliding rock, not by eruptions, so it is not a volcano.", fact: "Denali means 'the high one' in the Koyukon Athabascan language, and at 20,310 feet it is the highest peak in North America." },
+      { label: "Yellowstone", correctSlot: "S3", logicNote: "Yellowstone sits on a supervolcano in the US, but it is a broad plateau and park, not a mountain.", fact: "The Yellowstone caldera is roughly 30 by 45 miles across, and its last major eruption was about 640,000 years ago." },
+      { label: "Mount St. Helens", correctSlot: "S4", logicNote: "Mount St. Helens is a famous mountain, an active volcano, and it stands in Washington State.", fact: "The 1980 eruption of Mount St. Helens blew about 1,300 feet off the top of the mountain." },
+      { label: "Mount Everest", correctSlot: null },
+      { label: "Matterhorn", correctSlot: null },
+      { label: "Grand Canyon", correctSlot: null },
+      { label: "Snowshoe", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-16",
+  easy: {
+    title: "A Piece of Furniture + You Sit On It + Has Four Legs",
+    difficultyEstimate: 82,
+    labels: { A: "A Piece of Furniture", B: "You Sit On It", C: "Has Four Legs" },
+    tiles: [
+      { label: "Beanbag Chair", correctSlot: "S1", logicNote: "A beanbag chair is furniture made for sitting, but it is a shapeless sack with no legs at all.", fact: "The beanbag chair was designed in Italy in 1968 and was originally called the Sacco." },
+      { label: "Coffee Table", correctSlot: "S2", logicNote: "A coffee table is a four-legged piece of furniture, but it is for setting things down, not sitting.", fact: "Coffee tables are low because they were designed to sit in front of a sofa, where early 1900s hosts set out coffee for guests." },
+      { label: "Horse", correctSlot: "S3", logicNote: "A horse has four legs and people sit on it to ride, but it is an animal, not furniture.", fact: "Horses can sleep standing up thanks to a system of tendons and ligaments that locks their legs in place." },
+      { label: "Stool", correctSlot: "S4", logicNote: "A stool is furniture, it is made for sitting, and the classic version stands on four legs.", fact: "Three-legged milking stools were popular on farms because three legs never wobble on an uneven barn floor." },
+      { label: "Dresser", correctSlot: null },
+      { label: "Saddle", correctSlot: null },
+      { label: "Cat", correctSlot: null },
+      { label: "Kite", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Card Game + Played in a Casino + Also a Common Word",
+    difficultyEstimate: 50,
+    labels: { A: "A Card Game", B: "Played in a Casino", C: "Also a Common Word" },
+    tiles: [
+      { label: "War", correctSlot: "S1", logicNote: "War is a simple card game and an everyday word, but no casino deals it.", fact: "A game of War can in theory go on forever, and mathematicians have studied how often it never ends." },
+      { label: "Baccarat", correctSlot: "S2", logicNote: "Baccarat is a card game played in casinos, but the word has no everyday meaning outside the game.", fact: "Baccarat is James Bond's game of choice in Ian Fleming's first novel, Casino Royale." },
+      { label: "Slots", correctSlot: "S3", logicNote: "Slots are a casino game and a common word, but they are machines, not a card game.", fact: "The first slot machine, the Liberty Bell, was built in San Francisco in the 1890s by a mechanic named Charles Fey." },
+      { label: "Poker", correctSlot: "S4", logicNote: "Poker is a card game, a casino staple, and a common word for the metal rod used to stir a fire.", fact: "The World Series of Poker began in 1970 with only seven players, chosen by the casino owner." },
+      { label: "Solitaire", correctSlot: null },
+      { label: "Keno", correctSlot: null },
+      { label: "Ladder", correctSlot: null },
+      { label: "Volcano", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Rhymes With 'Hat' + An Animal + Used in Baseball",
+    difficultyEstimate: 38,
+    labels: { A: "Rhymes With 'Hat'", B: "An Animal", C: "Used in Baseball" },
+    tiles: [
+      { label: "Gnat", correctSlot: "S1", logicNote: "A gnat is a tiny animal whose name rhymes with hat, but it has no place in baseball.", fact: "The silent G in gnat was once pronounced; English speakers dropped the sound centuries ago but kept the spelling." },
+      { label: "Stat", correctSlot: "S2", logicNote: "Stat rhymes with hat and baseball runs on stats, but it is not an animal.", fact: "Baseball box scores were invented in the 1850s by sportswriter Henry Chadwick, who also helped create the batting average." },
+      { label: "Cub", correctSlot: "S3", logicNote: "A cub is a young animal and the Chicago Cubs play baseball, but cub does not rhyme with hat.", fact: "The Chicago Cubs waited 108 years between World Series titles, from 1908 to 2016, the longest drought in the sport." },
+      { label: "Bat", correctSlot: "S4", logicNote: "A bat is a flying animal, the tool every baseball hitter swings, and it rhymes with hat.", fact: "Bats are the only mammals capable of true powered flight." },
+      { label: "Flat", correctSlot: null },
+      { label: "Giraffe", correctSlot: null },
+      { label: "Glove", correctSlot: null },
+      { label: "Harmonica", correctSlot: null }
+    ]
+  }
+},
+  {
   date: "2026-12-15",
   easy: {
     title: "A Musical Instrument + Has a Mouthpiece + Made of Wood",
