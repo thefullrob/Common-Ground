@@ -20,6 +20,251 @@
 window.COMMON_GROUND_DAILY_SETS = [
 
   {
+  date: "2026-12-25",
+  theme: "Holiday Week",
+  easy: {
+    title: "Round + Edible + Red",
+    difficultyEstimate: 82,
+    labels: { A: "Round", B: "Edible", C: "Red" },
+    tiles: [
+      { label: "Meatball", correctSlot: "S1", logicNote: "A meatball is round and edible, but it is brown, not red.", fact: "Spaghetti and meatballs is an American invention; in Italy, meatballs are usually served on their own." },
+      { label: "Ladybug", correctSlot: "S2", logicNote: "A ladybug is round and red, but it is a beetle, not something you eat.", fact: "A single ladybug can eat as many as 5,000 aphids in its lifetime, which is why gardeners love them." },
+      { label: "Strawberry", correctSlot: "S3", logicNote: "A strawberry is edible and red, but it is cone-shaped rather than round.", fact: "Strawberries are the only common fruit with their seeds on the outside, about 200 per berry." },
+      { label: "Tomato", correctSlot: "S4", logicNote: "A tomato is round, edible, and red.", fact: "In 1893 the US Supreme Court ruled that tomatoes count as vegetables for tariff purposes, even though botanically they are fruit." },
+      { label: "Fire Truck", correctSlot: null },
+      { label: "Tennis Ball", correctSlot: null },
+      { label: "Toast", correctSlot: null },
+      { label: "Snowflake", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Fictional Elf + From a Book Series + Works for Someone",
+    difficultyEstimate: 49,
+    labels: { A: "A Fictional Elf", B: "From a Book Series", C: "Works for Someone" },
+    tiles: [
+      { label: "Legolas", correctSlot: "S1", logicNote: "Legolas is an elf from The Lord of the Rings books, but he is a prince who joins the Fellowship freely and works for no one.", fact: "Orlando Bloom was 22 and fresh out of drama school when he was cast as Legolas." },
+      { label: "Hermey", correctSlot: "S2", logicNote: "Hermey is the elf from the Rudolph TV special who works in Santa's workshop, but he comes from television, not a book series.", fact: "Hermey first appeared in the 1964 stop-motion special Rudolph the Red-Nosed Reindeer, which has aired on television every holiday season since." },
+      { label: "Samwise", correctSlot: "S3", logicNote: "Samwise is from The Lord of the Rings books and works as Frodo's gardener, but he is a hobbit, not an elf.", fact: "Tolkien said Sam was modeled on the ordinary English soldiers he served alongside in World War I." },
+      { label: "Dobby", correctSlot: "S4", logicNote: "Dobby is a house-elf from the Harry Potter book series who works for the Malfoy family.", fact: "Dobby's grave is a real spot on Freshwater West beach in Wales, where fans still leave painted stones and socks." },
+      { label: "Gandalf", correctSlot: null },
+      { label: "Mario", correctSlot: null },
+      { label: "Dopey", correctSlot: null },
+      { label: "Nutcracker", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A College Football Game + Flower or Fruit in the Name + Found in California",
+    difficultyEstimate: 36,
+    labels: { A: "A College Football Game", B: "Flower or Fruit in the Name", C: "Found in California" },
+    tiles: [
+      { label: "Orange Bowl", correctSlot: "S1", logicNote: "The Orange Bowl is a college football game with a fruit in its name, but it is played in Miami, not California.", fact: "The Orange Bowl was first played in 1935, and the stadium that later carried its name hosted five Super Bowls." },
+      { label: "Holiday Bowl", correctSlot: "S2", logicNote: "The Holiday Bowl is a college football game played in San Diego, but there is no flower or fruit in its name.", fact: "The Holiday Bowl has been played in San Diego every year since 1978 and earned a reputation for wild, high-scoring finishes." },
+      { label: "Orange County", correctSlot: "S3", logicNote: "Orange County is in Southern California and has a fruit in its name, but it is a place, not a football game.", fact: "Orange County was carved out of Los Angeles County in 1889 and is home to Disneyland." },
+      { label: "Rose Bowl", correctSlot: "S4", logicNote: "The Rose Bowl is a college football game with a flower in its name, played in Pasadena, California.", fact: "The first Rose Bowl game in 1902 was such a blowout that organizers replaced football with chariot races for the next several years." },
+      { label: "Fiesta Bowl", correctSlot: null },
+      { label: "Super Bowl", correctSlot: null },
+      { label: "Golden Gate", correctSlot: null },
+      { label: "Big Apple", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-24",
+  theme: "Holiday Week",
+  easy: {
+    title: "One of Santa's Reindeer + An Everyday Word + Starts With D",
+    difficultyEstimate: 81,
+    labels: { A: "One of Santa's Reindeer", B: "An Everyday Word", C: "Starts With D" },
+    tiles: [
+      { label: "Comet", correctSlot: "S1", logicNote: "Comet is one of Santa's reindeer and an everyday word, but it starts with C, not D.", fact: "Halley's Comet returns about every 76 years and is next expected to swing past Earth in 2061." },
+      { label: "Donner", correctSlot: "S2", logicNote: "Donner is one of Santa's reindeer and starts with D, but it is a German word for thunder, not an everyday English word.", fact: "The 1823 poem that named the reindeer originally called this one Dunder, and Donner came along in later printings." },
+      { label: "Dinner", correctSlot: "S3", logicNote: "Dinner is an everyday word that starts with D, but it is not one of Santa's reindeer.", fact: "The word dinner comes from an Old French word meaning to break one's fast, so it originally referred to the first meal of the day." },
+      { label: "Dancer", correctSlot: "S4", logicNote: "Dancer is one of Santa's reindeer, an everyday word, and it starts with D.", fact: "The poem that introduced Santa's reindeer, 'A Visit from St. Nicholas,' was first published anonymously in a Troy, New York newspaper in 1823." },
+      { label: "Rudolph", correctSlot: null },
+      { label: "Blitzen", correctSlot: null },
+      { label: "Dracula", correctSlot: null },
+      { label: "Sleigh", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "Big Moment on Christmas Day + A King or Emperor + Lived in England",
+    difficultyEstimate: 50,
+    labels: { A: "Big Moment on Christmas Day", B: "A King or Emperor", C: "Lived in England" },
+    tiles: [
+      { label: "Charlemagne", correctSlot: "S1", logicNote: "Charlemagne was crowned emperor on Christmas Day in the year 800, but his realm was in continental Europe, not England.", fact: "Charlemagne was crowned by Pope Leo III in St. Peter's Basilica in Rome, and some accounts say the coronation took him by surprise." },
+      { label: "Isaac Newton", correctSlot: "S2", logicNote: "Isaac Newton was born on Christmas Day and lived in England, but he was a scientist, not a king or emperor.", fact: "Newton's Christmas birthday is by the old Julian calendar; by the modern calendar it falls on January 4." },
+      { label: "Henry VIII", correctSlot: "S3", logicNote: "Henry VIII was a king who lived in England, but no famous moment of his life fell on Christmas Day.", fact: "Henry VIII was an accomplished composer, though the popular claim that he wrote 'Greensleeves' is almost certainly a myth." },
+      { label: "William the Conqueror", correctSlot: "S4", logicNote: "William the Conqueror was crowned King of England on Christmas Day 1066 and ruled from there.", fact: "William's Christmas coronation at Westminster Abbey set a precedent: every coronation of an English or British monarch since then has taken place there." },
+      { label: "George Washington", correctSlot: null },
+      { label: "Napoleon", correctSlot: null },
+      { label: "Jane Austen", correctSlot: null },
+      { label: "Santa Claus", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Yuletide Song + A Movie Title + A Bing Crosby Classic",
+    difficultyEstimate: 36,
+    labels: { A: "A Yuletide Song", B: "A Movie Title", C: "A Bing Crosby Classic" },
+    tiles: [
+      { label: "Last Christmas", correctSlot: "S1", logicNote: "'Last Christmas' is a holiday song by Wham! and the title of a 2019 movie, but it came decades after Bing Crosby's time.", fact: "George Michael wrote 'Last Christmas' in 1984, and it finally reached number one in the UK in 2021, 36 years after its release." },
+      { label: "Silver Bells", correctSlot: "S2", logicNote: "'Silver Bells' is a holiday song that Bing Crosby made famous, but no movie carries that title.", fact: "'Silver Bells' was written for the 1951 Bob Hope film The Lemon Drop Kid, and it was almost called 'Tinkle Bells' before the songwriter's wife objected." },
+      { label: "Holiday Inn", correctSlot: "S3", logicNote: "Holiday Inn is a classic Bing Crosby movie, but it is a film title, not a song.", fact: "The Holiday Inn hotel chain was named after the 1942 Bing Crosby movie." },
+      { label: "White Christmas", correctSlot: "S4", logicNote: "'White Christmas' is a holiday song, the title of a 1954 movie, and Bing Crosby's signature classic.", fact: "Bing Crosby first performed 'White Christmas' on his radio show on Christmas Day 1941, less than three weeks after Pearl Harbor." },
+      { label: "Love Actually", correctSlot: null },
+      { label: "Feliz Navidad", correctSlot: null },
+      { label: "Jingle Bell Rock", correctSlot: null },
+      { label: "Gingerbread", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-23",
+  theme: "Holiday Week",
+  easy: {
+    title: "A Holiday Food + Made From Pork + Served Sliced",
+    difficultyEstimate: 80,
+    labels: { A: "A Holiday Food", B: "Made From Pork", C: "Served Sliced" },
+    tiles: [
+      { label: "Pigs in a Blanket", correctSlot: "S1", logicNote: "Pigs in a blanket are a holiday party staple made with little pork sausages, but they are served whole, not sliced.", fact: "In Britain, pigs in blankets are sausages wrapped in bacon and are a traditional side dish at Christmas dinner." },
+      { label: "Turkey", correctSlot: "S2", logicNote: "Turkey is a holiday food that is carved into slices, but it is poultry, not pork.", fact: "Benjamin Franklin never actually proposed the turkey as the national bird; he only praised it in a private letter to his daughter." },
+      { label: "Prosciutto", correctSlot: "S3", logicNote: "Prosciutto is pork served in paper-thin slices, but it is an everyday deli ham rather than a holiday dish.", fact: "Prosciutto di Parma is cured with nothing but sea salt and air, and a single leg takes at least a year to make." },
+      { label: "Ham", correctSlot: "S4", logicNote: "Ham is a classic holiday food, it is made from pork, and it is served in slices.", fact: "Harry Hoenselaar invented the spiral ham slicer and founded the HoneyBaked Ham Company in Detroit in 1957." },
+      { label: "Candy Cane", correctSlot: null },
+      { label: "Bread", correctSlot: null },
+      { label: "Cucumber", correctSlot: null },
+      { label: "Toboggan", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Country + Christmas Falls in Summer + Mostly English-Speaking",
+    difficultyEstimate: 52,
+    labels: { A: "A Country", B: "Christmas Falls in Summer", C: "Mostly English-Speaking" },
+    tiles: [
+      { label: "Brazil", correctSlot: "S1", logicNote: "Brazil is a country in the Southern Hemisphere, so Christmas comes in summer, but its language is Portuguese, not English.", fact: "Brazil is the only country in the Americas where Portuguese is the official language." },
+      { label: "Canada", correctSlot: "S2", logicNote: "Canada is a mostly English-speaking country, but it sits in the Northern Hemisphere, so Christmas arrives in the dead of winter.", fact: "Canada Post gives Santa Claus his own postal code, H0H 0H0, and volunteers answer letters sent to it." },
+      { label: "Sydney", correctSlot: "S3", logicNote: "Sydney is English-speaking and celebrates Christmas in summer, but it is a city, not a country.", fact: "Thousands of people spend Christmas Day on Sydney's Bondi Beach, and the city's official New Year's fireworks over the harbor follow a week later." },
+      { label: "Australia", correctSlot: "S4", logicNote: "Australia is a mostly English-speaking country where Christmas falls in the middle of summer.", fact: "Australia's Christmas carols are often sung outdoors at Carols by Candlelight events, a tradition that began in Melbourne in 1938." },
+      { label: "Mexico", correctSlot: null },
+      { label: "Japan", correctSlot: null },
+      { label: "Antarctica", correctSlot: null },
+      { label: "Boomerang", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Can Follow 'Snow' + Can Follow 'Fire' + Can Follow 'Foot'",
+    difficultyEstimate: 38,
+    labels: { A: "Can Follow 'Snow'", B: "Can Follow 'Fire'", C: "Can Follow 'Foot'" },
+    tiles: [
+      { label: "Storm", correctSlot: "S1", logicNote: "Snowstorm and firestorm are both words, but there is no such thing as a footstorm.", fact: "The Great Blizzard of 1888 dumped up to 50 inches of snow on parts of the Northeast and helped convince New York City to move its utility lines underground." },
+      { label: "Board", correctSlot: "S2", logicNote: "A snowboard and a footboard are both things, but a fireboard is not.", fact: "Snowboarding made its Olympic debut at the 1998 Nagano Winter Games." },
+      { label: "Light", correctSlot: "S3", logicNote: "Firelight and footlights are both words, but there is no such thing as snowlight.", fact: "Footlights got their name from the row of lamps at the front edge of a stage, at the actors' feet, that lit theaters before overhead lighting." },
+      { label: "Ball", correctSlot: "S4", logicNote: "Snowball, fireball, and football are all words.", fact: "The world's largest snowball fight on record involved more than 7,000 people in Saskatoon, Canada, in 2016." },
+      { label: "Flake", correctSlot: null },
+      { label: "Cracker", correctSlot: null },
+      { label: "Note", correctSlot: null },
+      { label: "Reindeer", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-22",
+  theme: "Holiday Week",
+  easy: {
+    title: "A Toy + Has Wheels + You Ride It",
+    difficultyEstimate: 82,
+    labels: { A: "A Toy", B: "Has Wheels", C: "You Ride It" },
+    tiles: [
+      { label: "Remote-Control Car", correctSlot: "S1", logicNote: "A remote-control car is a toy with wheels, but you drive it from the sidelines rather than ride it.", fact: "The first radio-controlled model cars went on sale in the 1960s, and early hobby kits were built by the buyer from parts." },
+      { label: "Rocking Horse", correctSlot: "S2", logicNote: "A rocking horse is a toy you climb on and ride, but it rocks on curved runners and has no wheels.", fact: "Rocking horses became popular in the 1600s, and Charles I of England is said to have owned one as a child." },
+      { label: "Taxi", correctSlot: "S3", logicNote: "A taxi has wheels and you ride in it, but it is a working vehicle, not a toy.", fact: "New York City's taxis have been yellow since 1967, when the city required all licensed cabs to use the color so riders could spot them easily." },
+      { label: "Tricycle", correctSlot: "S4", logicNote: "A tricycle is a toy with wheels that you ride.", fact: "The three-wheeled Big Wheel, with its oversized plastic front wheel, was introduced by Marx Toys in 1969." },
+      { label: "Yo-Yo", correctSlot: null },
+      { label: "Wheelbarrow", correctSlot: null },
+      { label: "Camel", correctSlot: null },
+      { label: "Lamp", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Christmas Movie + Set in New York City + Stars a Kid",
+    difficultyEstimate: 50,
+    labels: { A: "A Christmas Movie", B: "Set in New York City", C: "Stars a Kid" },
+    tiles: [
+      { label: "Elf", correctSlot: "S1", logicNote: "Elf is a Christmas movie set in New York City, but its star Buddy is a grown man, not a kid.", fact: "Will Ferrell ate so much real sugar during the spaghetti-and-syrup scene in Elf that he reportedly suffered headaches afterward." },
+      { label: "Home Alone", correctSlot: "S2", logicNote: "Home Alone is a Christmas movie starring a kid, but it takes place in the Chicago suburbs, not New York City.", fact: "Macaulay Culkin was 10 when Home Alone was released in 1990, and it became the highest-grossing live-action comedy of its time." },
+      { label: "Annie", correctSlot: "S3", logicNote: "Annie is set in New York City and stars a kid, but it is not a Christmas movie.", fact: "Annie began as the comic strip Little Orphan Annie in 1924 before becoming a Broadway musical in 1977." },
+      { label: "Home Alone 2", correctSlot: "S4", logicNote: "Home Alone 2 is a Christmas movie starring a kid, and it follows Kevin to New York City.", fact: "The Plaza Hotel, where Kevin stays, opened in 1907 and is also the fictional home of the storybook character Eloise." },
+      { label: "Ghostbusters", correctSlot: null },
+      { label: "Matilda", correctSlot: null },
+      { label: "The Grinch", correctSlot: null },
+      { label: "Eggnog", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Color + In a Christmas Song Title + A Famous Singer's Last Name",
+    difficultyEstimate: 37,
+    labels: { A: "A Color", B: "In a Christmas Song Title", C: "A Famous Singer's Last Name" },
+    tiles: [
+      { label: "Blue", correctSlot: "S1", logicNote: "Blue is a color and appears in the title of 'Blue Christmas,' but no famous singer goes by the last name Blue.", fact: "Elvis Presley's 1957 recording of 'Blue Christmas' turned a 1948 country song into a holiday standard." },
+      { label: "Green", correctSlot: "S2", logicNote: "Green is a color and the last name of soul singer Al Green, but it is not in a well-known Christmas song title.", fact: "Al Green became a pastor in Memphis in 1976 and has led his own church there for decades." },
+      { label: "King", correctSlot: "S3", logicNote: "King is in the title of 'Good King Wenceslas' and is Carole King's last name, but it is not a color.", fact: "The real Wenceslas was a tenth-century Duke of Bohemia who was later declared a king and a saint." },
+      { label: "White", correctSlot: "S4", logicNote: "White is a color, it is in the title of 'White Christmas,' and it is the last name of singers like Barry White and Jack White.", fact: "Bing Crosby's 'White Christmas' is often cited as the best-selling single of all time, with estimated sales of more than 50 million copies." },
+      { label: "Orange", correctSlot: null },
+      { label: "Cash", correctSlot: null },
+      { label: "Jolly", correctSlot: null },
+      { label: "Tinsel", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-21",
+  theme: "Holiday Week",
+  easy: {
+    title: "Worn Outside in Winter + Keeps You Warm + Goes on Your Feet",
+    difficultyEstimate: 82,
+    labels: { A: "Worn Outside in Winter", B: "Keeps You Warm", C: "Goes on Your Feet" },
+    tiles: [
+      { label: "Scarf", correctSlot: "S1", logicNote: "A scarf is worn outside in winter and keeps you warm, but it wraps around your neck, not your feet.", fact: "Ancient Roman soldiers wore a cloth called a sudarium around the neck, which was used to wipe away sweat rather than to keep warm." },
+      { label: "Snowshoes", correctSlot: "S2", logicNote: "Snowshoes are worn outside in winter and strap onto your feet, but they are for floating on snow, not for warmth.", fact: "Snowshoes were in use in Central Asia thousands of years ago, long before skis caught on in most of the world." },
+      { label: "Slippers", correctSlot: "S3", logicNote: "Slippers keep your feet warm, but they are indoor shoes, not something you wear outside in winter.", fact: "In the original French versions of Cinderella, scholars still argue whether her slipper was glass or squirrel fur." },
+      { label: "Snow Boots", correctSlot: "S4", logicNote: "Snow boots are worn outside in winter, keep you warm, and go on your feet.", fact: "The classic rubber-bottomed duck boot was invented in 1912 by L.L. Bean after he got tired of wet feet while hunting in Maine." },
+      { label: "Flip-Flops", correctSlot: null },
+      { label: "Space Heater", correctSlot: null },
+      { label: "Beach Ball", correctSlot: null },
+      { label: "Swimsuit", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Tree + An Evergreen + A Girl's Name",
+    difficultyEstimate: 50,
+    labels: { A: "A Tree", B: "An Evergreen", C: "A Girl's Name" },
+    tiles: [
+      { label: "Spruce", correctSlot: "S1", logicNote: "A spruce is an evergreen tree, but Spruce is not a girl's name.", fact: "The spruce is the traditional Christmas tree in much of Europe, and Norway sends a giant one to London's Trafalgar Square every year as thanks for support in World War II." },
+      { label: "Willow", correctSlot: "S2", logicNote: "Willow is a tree and a girl's name, but willows drop their leaves every fall, so they are not evergreens.", fact: "Willow bark contains salicin, the natural compound that inspired the development of aspirin." },
+      { label: "Ivy", correctSlot: "S3", logicNote: "Ivy is an evergreen and a girl's name, but it is a climbing vine, not a tree.", fact: "The Ivy League got its name from sportswriters in the 1930s, decades before the eight schools formed an official athletic conference in 1954." },
+      { label: "Holly", correctSlot: "S4", logicNote: "Holly is an evergreen tree whose name is also a girl's name.", fact: "Holly's red berries are poisonous to people, but birds eat them happily and spread the seeds." },
+      { label: "Rose", correctSlot: null },
+      { label: "Oak", correctSlot: null },
+      { label: "Moss", correctSlot: null },
+      { label: "Stapler", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Rhymes With 'Sleigh' + A Verb + A Horse Term",
+    difficultyEstimate: 38,
+    labels: { A: "Rhymes With 'Sleigh'", B: "A Verb", C: "A Horse Term" },
+    tiles: [
+      { label: "Weigh", correctSlot: "S1", logicNote: "Weigh rhymes with sleigh and is a verb, but it has nothing to do with horses.", fact: "The word 'weigh' and the sailing phrase 'anchors aweigh' share a root meaning to lift or carry." },
+      { label: "Hay", correctSlot: "S2", logicNote: "Hay rhymes with sleigh and is what horses eat, but it is a noun, not a verb.", fact: "Hay is dried grass or legumes, while straw is the leftover stalks of grain crops, which is why straw is used for bedding and hay for feed." },
+      { label: "Gallop", correctSlot: "S3", logicNote: "Gallop is a verb and a horse term, but it does not rhyme with sleigh.", fact: "Eadweard Muybridge's 1878 photo series of a galloping horse proved that all four hooves leave the ground at once, settling a long-running debate." },
+      { label: "Neigh", correctSlot: "S4", logicNote: "Neigh rhymes with sleigh, it is a verb, and it is the sound a horse makes.", fact: "In many languages a horse's sound is written very differently: in Japanese it is 'hihiin' and in Russian it is 'igogo'." },
+      { label: "Ballet", correctSlot: null },
+      { label: "Mare", correctSlot: null },
+      { label: "Tray", correctSlot: null },
+      { label: "Sing", correctSlot: null }
+    ]
+  }
+},
+  {
   date: "2026-12-20",
   easy: {
     title: "A Job + Wears a Uniform + Carries a Badge",
@@ -233,8 +478,8 @@ window.COMMON_GROUND_DAILY_SETS = [
     difficultyEstimate: 50,
     labels: { A: "A Card Game", B: "Played in a Casino", C: "Also a Common Word" },
     tiles: [
-      { label: "War", correctSlot: "S1", logicNote: "War is a simple card game and an everyday word, but no casino deals it.", fact: "A game of War can in theory go on forever, and mathematicians have studied how often it never ends." },
-      { label: "Baccarat", correctSlot: "S2", logicNote: "Baccarat is a card game played in casinos, but the word has no everyday meaning outside the game.", fact: "Baccarat is James Bond's game of choice in Ian Fleming's first novel, Casino Royale." },
+      { label: "Bridge", correctSlot: "S2", logicNote: "Bridge is a card game and an everyday word for a span over water, but casinos do not deal it.", fact: "Modern contract bridge scoring was worked out by Harold Vanderbilt during a cruise in 1925." },
+      { label: "Baccarat", correctSlot: "S1", logicNote: "Baccarat is a card game played in casinos, but the word has no everyday meaning outside the game.", fact: "Baccarat is James Bond's game of choice in Ian Fleming's first novel, Casino Royale." },
       { label: "Slots", correctSlot: "S3", logicNote: "Slots are a casino game and a common word, but they are machines, not a card game.", fact: "The first slot machine, the Liberty Bell, was built in San Francisco in the 1890s by a mechanic named Charles Fey." },
       { label: "Poker", correctSlot: "S4", logicNote: "Poker is a card game, a casino staple, and a common word for the metal rod used to stir a fire.", fact: "The World Series of Poker began in 1970 with only seven players, chosen by the casino owner." },
       { label: "Solitaire", correctSlot: null },
@@ -1147,11 +1392,11 @@ window.COMMON_GROUND_DAILY_SETS = [
     difficultyEstimate: 51,
     labels: { A: "A Mall Store", B: "Named After a Person", C: "Sells Clothes" },
     tiles: [
-      { label: "Gap", correctSlot: "S1", logicNote: "Gap is a mall clothing staple, but it is named for the generation gap, not a founder.", fact: "The first Gap opened in San Francisco in 1969 and sold only Levi's jeans and records." },
-      { label: "Auntie Anne's", correctSlot: "S2", logicNote: "Auntie Anne's is a mall fixture named after founder Anne Beiler, but it sells pretzels, not clothes.", fact: "Auntie Anne's started in 1988 as a single stand at a Pennsylvania farmers market." },
+      { label: "Gap", correctSlot: "S2", logicNote: "Gap is a mall clothing staple, but it is named for the generation gap, not a founder.", fact: "The first Gap opened in San Francisco in 1969 and sold only Levi's jeans and records." },
+      { label: "Auntie Anne's", correctSlot: "S1", logicNote: "Auntie Anne's is a mall fixture named after founder Anne Beiler, but it sells pretzels, not clothes.", fact: "Auntie Anne's started in 1988 as a single stand at a Pennsylvania farmers market." },
       { label: "Hanes", correctSlot: "S3", logicNote: "Hanes is a clothing brand named after founder Pleasant Hanes, but it has no stores at the mall; it sells through other retailers.", fact: "Hanes was founded in Winston-Salem, North Carolina, in 1901, and Michael Jordan has appeared in its ads since 1989." },
       { label: "Macy's", correctSlot: "S4", logicNote: "Macy's anchors malls across the country, sells clothes, and is named after founder Rowland Hussey Macy.", fact: "The Macy's Thanksgiving Day Parade began in 1924, and its first giant balloon, Felix the Cat, floated in 1927." },
-      { label: "Wendy's", correctSlot: null },
+      { label: "Ford", correctSlot: null },
       { label: "Cinnabon", correctSlot: null },
       { label: "Fruit of the Loom", correctSlot: null },
       { label: "Lego", correctSlot: null }
