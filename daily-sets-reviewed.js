@@ -303,7 +303,7 @@ window.COMMON_GROUND_DAILY_SETS = [
     tiles: [
       { label: "Spade", correctSlot: "S1", logicNote: "Spades are a card suit and a spade is a digging tool, but it is not a boy's name.", fact: "The ace of spades is traditionally the most ornate card in a deck because English tax authorities once stamped it to prove the duty had been paid." },
       { label: "Chip", correctSlot: "S2", logicNote: "Chips are what you bet in a card game and Chip is a boy's name, but a chip is not a tool.", fact: "High-value casino chips often carry hidden RFID tags so the house can track them and spot counterfeits." },
-      { label: "Allen", correctSlot: "S3", logicNote: "Allen is a boy's name and an Allen key is the hexagonal wrench in every furniture kit, but it means nothing at the card table.", fact: "The Allen wrench is named for the Allen Manufacturing Company of Hartford, Connecticut, which trademarked the name in 1943." },
+      { label: "Jimmy", correctSlot: "S3", logicNote: "A jimmy is a short crowbar and Jimmy is a boy's name, but it means nothing at the card table.", fact: "Jimmy Carter was the first US president to be born in a hospital." },
       { label: "Jack", correctSlot: "S4", logicNote: "A jack is a face card, a tool for lifting a car, and a boy's name.", fact: "The jack in a deck of cards was called the knave until the 1800s, when the letter J replaced Kn to avoid confusion with the K for king." },
       { label: "Joker", correctSlot: null },
       { label: "Chisel", correctSlot: null },
@@ -384,7 +384,7 @@ window.COMMON_GROUND_DAILY_SETS = [
     tiles: [
       { label: "Eagles", correctSlot: "S1", logicNote: "The Eagles are a rock band named for a bird, but they formed in Los Angeles in 1971.", fact: "The Eagles' greatest hits album from 1976 is one of the best-selling albums in US history, trading the top spot with Thriller." },
       { label: "Pink Floyd", correctSlot: "S2", logicNote: "Pink Floyd is a rock band formed in 1965, but the name comes from two blues musicians, not an animal.", fact: "Pink Floyd took its name from bluesmen Pink Anderson and Floyd Council." },
-      { label: "Mustang", correctSlot: "S3", logicNote: "The Ford Mustang debuted in 1964 and is named for a wild horse, but it is a car, not a band.", fact: "Ford expected to sell about 100,000 Mustangs in the first year and sold more than 400,000." },
+      { label: "Miami Dolphins", correctSlot: "S3", logicNote: "The Miami Dolphins are named for an animal and were founded in 1966, but they are a football team, not a rock band.", fact: "The 1972 Miami Dolphins are the only NFL team to finish a full season undefeated, Super Bowl included." },
       { label: "The Beatles", correctSlot: "S4", logicNote: "The Beatles formed in Liverpool in 1960, and their name is a pun on beetles with 'beat' spelled in.", fact: "The Beatles never performed live again after a 1966 concert at Candlestick Park in San Francisco, except for a 1969 rooftop show." },
       { label: "Nirvana", correctSlot: null },
       { label: "Puma", correctSlot: null },
@@ -393,18 +393,18 @@ window.COMMON_GROUND_DAILY_SETS = [
     ]
   },
   hard: {
-    title: "An Ivy League School + Named After a Person + In New York State",
+    title: "A Best Picture Winner + Title Is a Place + Filmed in Black and White",
     difficultyEstimate: 38,
-    labels: { A: "An Ivy League School", B: "Named After a Person", C: "In New York State" },
+    labels: { A: "A Best Picture Winner", B: "Title Is a Place", C: "Filmed in Black and White" },
     tiles: [
-      { label: "Harvard", correctSlot: "S1", logicNote: "Harvard is an Ivy named for benefactor John Harvard, but it sits in Cambridge, Massachusetts.", fact: "Harvard was founded in 1636, making it older than the United States by 140 years." },
-      { label: "Columbia", correctSlot: "S2", logicNote: "Columbia is an Ivy in Manhattan, but its name is a poetic word for America, not a person.", fact: "Columbia began in 1754 as King's College and dropped the royal name after the American Revolution." },
-      { label: "Carnegie Hall", correctSlot: "S3", logicNote: "Carnegie Hall is in New York and named for Andrew Carnegie, but it is a concert hall, not a university.", fact: "Tchaikovsky conducted at Carnegie Hall's opening night concert in 1891." },
-      { label: "Cornell", correctSlot: "S4", logicNote: "Cornell is an Ivy League school in Ithaca, New York, named for its founder Ezra Cornell.", fact: "Ezra Cornell made his fortune from Western Union telegraph lines before founding the university in 1865." },
-      { label: "Duke", correctSlot: null },
-      { label: "Stanford", correctSlot: null },
-      { label: "Niagara Falls", correctSlot: null },
-      { label: "Trombone", correctSlot: null }
+      { label: "Chicago", correctSlot: "S1", logicNote: "Chicago won Best Picture for 2002 and is named for a city, but it was filmed in color.", fact: "Chicago was the first musical to win Best Picture since Oliver!, the 1968 winner." },
+      { label: "The Artist", correctSlot: "S2", logicNote: "The Artist won Best Picture and is a black and white silent film, but its title names a person, not a place.", fact: "The Artist, released in 2011, was the first silent film to win Best Picture since Wings at the very first Oscars." },
+      { label: "Manhattan", correctSlot: "S3", logicNote: "Manhattan is named for a New York borough and was shot in black and white, but it did not win Best Picture.", fact: "Manhattan opens with a montage of New York City set to George Gershwin's Rhapsody in Blue." },
+      { label: "Casablanca", correctSlot: "S4", logicNote: "Casablanca is a Moroccan city, a black and white classic, and the Best Picture winner for 1943.", fact: "Nobody in Casablanca ever says 'Play it again, Sam'; the real line is 'Play it, Sam.'" },
+      { label: "Titanic", correctSlot: null },
+      { label: "Fargo", correctSlot: null },
+      { label: "Psycho", correctSlot: null },
+      { label: "Popcorn", correctSlot: null }
     ]
   }
 },
@@ -466,7 +466,7 @@ window.COMMON_GROUND_DAILY_SETS = [
       { label: "Beanbag Chair", correctSlot: "S1", logicNote: "A beanbag chair is furniture made for sitting, but it is a shapeless sack with no legs at all.", fact: "The beanbag chair was designed in Italy in 1968 and was originally called the Sacco." },
       { label: "Coffee Table", correctSlot: "S2", logicNote: "A coffee table is a four-legged piece of furniture, but it is for setting things down, not sitting.", fact: "Coffee tables are low because they were designed to sit in front of a sofa, where early 1900s hosts set out coffee for guests." },
       { label: "Horse", correctSlot: "S3", logicNote: "A horse has four legs and people sit on it to ride, but it is an animal, not furniture.", fact: "Horses can sleep standing up thanks to a system of tendons and ligaments that locks their legs in place." },
-      { label: "Stool", correctSlot: "S4", logicNote: "A stool is furniture, it is made for sitting, and the classic version stands on four legs.", fact: "Three-legged milking stools were popular on farms because three legs never wobble on an uneven barn floor." },
+      { label: "Dining Chair", correctSlot: "S4", logicNote: "A dining chair is furniture, it is made for sitting, and it stands on four legs.", fact: "For centuries chairs were a status symbol, and most people sat on benches or stools instead." },
       { label: "Dresser", correctSlot: null },
       { label: "Saddle", correctSlot: null },
       { label: "Cat", correctSlot: null },
@@ -482,20 +482,20 @@ window.COMMON_GROUND_DAILY_SETS = [
       { label: "Baccarat", correctSlot: "S1", logicNote: "Baccarat is a card game played in casinos, but the word has no everyday meaning outside the game.", fact: "Baccarat is James Bond's game of choice in Ian Fleming's first novel, Casino Royale." },
       { label: "Slots", correctSlot: "S3", logicNote: "Slots are a casino game and a common word, but they are machines, not a card game.", fact: "The first slot machine, the Liberty Bell, was built in San Francisco in the 1890s by a mechanic named Charles Fey." },
       { label: "Poker", correctSlot: "S4", logicNote: "Poker is a card game, a casino staple, and a common word for the metal rod used to stir a fire.", fact: "The World Series of Poker began in 1970 with only seven players, chosen by the casino owner." },
-      { label: "Solitaire", correctSlot: null },
+      { label: "Gin Rummy", correctSlot: null },
       { label: "Keno", correctSlot: null },
       { label: "Ladder", correctSlot: null },
       { label: "Volcano", correctSlot: null }
     ]
   },
   hard: {
-    title: "Rhymes With 'Hat' + An Animal + Used in Baseball",
+    title: "Rhymes With 'Hat' + An Animal + A Baseball Term",
     difficultyEstimate: 38,
-    labels: { A: "Rhymes With 'Hat'", B: "An Animal", C: "Used in Baseball" },
+    labels: { A: "Rhymes With 'Hat'", B: "An Animal", C: "A Baseball Term" },
     tiles: [
       { label: "Gnat", correctSlot: "S1", logicNote: "A gnat is a tiny animal whose name rhymes with hat, but it has no place in baseball.", fact: "The silent G in gnat was once pronounced; English speakers dropped the sound centuries ago but kept the spelling." },
       { label: "Stat", correctSlot: "S2", logicNote: "Stat rhymes with hat and baseball runs on stats, but it is not an animal.", fact: "Baseball box scores were invented in the 1850s by sportswriter Henry Chadwick, who also helped create the batting average." },
-      { label: "Cub", correctSlot: "S3", logicNote: "A cub is a young animal and the Chicago Cubs play baseball, but cub does not rhyme with hat.", fact: "The Chicago Cubs waited 108 years between World Series titles, from 1908 to 2016, the longest drought in the sport." },
+      { label: "Fly", correctSlot: "S3", logicNote: "A fly is an insect and a fly is a ball hit high into the outfield, but fly does not rhyme with hat.", fact: "A housefly beats its wings about 200 times a second, which is what makes the buzzing sound." },
       { label: "Bat", correctSlot: "S4", logicNote: "A bat is a flying animal, the tool every baseball hitter swings, and it rhymes with hat.", fact: "Bats are the only mammals capable of true powered flight." },
       { label: "Flat", correctSlot: null },
       { label: "Giraffe", correctSlot: null },
@@ -589,7 +589,7 @@ window.COMMON_GROUND_DAILY_SETS = [
     difficultyEstimate: 37,
     labels: { A: "A Ninja Turtle", B: "A Famous Painter", C: "A Sculptor" },
     tiles: [
-      { label: "Leonardo", correctSlot: "S1", logicNote: "Leonardo is a Ninja Turtle and the painter of the Mona Lisa, but no finished sculpture of his survives.", fact: "Leonardo da Vinci wrote most of his notebooks in mirror writing, readable only with a mirror." },
+      { label: "Raphael", correctSlot: "S1", logicNote: "Raphael is a Ninja Turtle and a great Renaissance painter, but he is not known as a sculptor.", fact: "Raphael painted The School of Athens in the Vatican while Michelangelo was painting the Sistine Chapel ceiling nearby." },
       { label: "Donatello", correctSlot: "S2", logicNote: "Donatello is a Ninja Turtle and a great Renaissance sculptor, but he was not a painter.", fact: "Donatello's bronze David was the first freestanding nude statue made in Europe since ancient times." },
       { label: "Picasso", correctSlot: "S3", logicNote: "Picasso painted and sculpted, but there is no Ninja Turtle named Picasso.", fact: "Picasso's full baptismal name runs to more than 20 words." },
       { label: "Michelangelo", correctSlot: "S4", logicNote: "Michelangelo is a Ninja Turtle who shares his name with the man who both painted the Sistine Chapel and carved David.", fact: "Michelangelo carved David from a giant marble block that two other sculptors had already abandoned." },
@@ -633,17 +633,17 @@ window.COMMON_GROUND_DAILY_SETS = [
     ]
   },
   hard: {
-    title: "A Place + A Hat + A Shoe",
+    title: "A Place + ___ Hat + ___ Shoe",
     difficultyEstimate: 33,
-    labels: { A: "A Place", B: "A Hat", C: "A Shoe" },
+    labels: { A: "A Place", B: "___ Hat", C: "___ Shoe" },
     tiles: [
       { label: "Panama", correctSlot: "S1", logicNote: "Panama is a country and a straw hat, but there is no Panama shoe.", fact: "Panama hats are actually woven in Ecuador; they got their name because they were shipped through Panama." },
-      { label: "Oxford", correctSlot: "S2", logicNote: "Oxford is an English city and a lace-up dress shoe, but nobody wears an Oxford on their head.", fact: "The Oxford shoe takes its name from a half-boot that was popular with Oxford University students in the 1800s." },
-      { label: "Ski", correctSlot: "S3", logicNote: "A ski hat and ski boots go together, but ski is not a place.", fact: "The word ski comes from an Old Norse word meaning a split piece of wood." },
-      { label: "Derby", correctSlot: "S4", logicNote: "Derby is an English city, a stiff round hat, and a lace-up shoe with open lacing.", fact: "The Kentucky Derby has been run every year since 1875, making it the longest continuously held sporting event in the United States." },
+      { label: "Oxford", correctSlot: "S2", logicNote: "Oxford is an English city and an Oxford shoe is a lace-up dress shoe, but there is no Oxford hat.", fact: "The Oxford shoe takes its name from a half-boot that was popular with Oxford University students in the 1800s." },
+      { label: "Clown", correctSlot: "S3", logicNote: "A clown hat and clown shoes are both part of the costume, but Clown is not a place.", fact: "Ringling Bros. and Barnum & Bailey opened a Clown College in 1968 to train new circus clowns." },
+      { label: "Derby", correctSlot: "S4", logicNote: "Derby is an English city, a derby hat is a stiff round hat, and a derby shoe is a lace-up with open lacing.", fact: "In Britain the derby hat is called a bowler, after the London hatmakers who created it in 1849." },
       { label: "Tokyo", correctSlot: null },
-      { label: "Beret", correctSlot: null },
-      { label: "Sandal", correctSlot: null },
+      { label: "Ten-Gallon", correctSlot: null },
+      { label: "Tap", correctSlot: null },
       { label: "Ukulele", correctSlot: null }
     ]
   }
