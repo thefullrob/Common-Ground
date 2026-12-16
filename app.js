@@ -1339,41 +1339,41 @@ function makeTile(tileId) {
 }
 function getDropTarget(clientX, clientY) { const hit = document.elementFromPoint(clientX, clientY); if (!hit) return null; const slot = hit.closest(".slot"); if (slot) return slot; if (hit.closest("#bank")) return bankEl; const boardRect = boardEl.getBoundingClientRect(); const insideBoard = clientX >= boardRect.left && clientX <= boardRect.right && clientY >= boardRect.top && clientY <= boardRect.bottom; if (!insideBoard) return null; let nearestSlot = null; let nearestDistance = Infinity; slots.forEach((slotEl) => { if (slotEl.classList.contains("has-tile") || slotEl.classList.contains("revealed")) return; const rect = slotEl.getBoundingClientRect(); const centerX = rect.left + (rect.width / 2); const centerY = rect.top + (rect.height / 2); const distance = Math.hypot(clientX - centerX, clientY - centerY); if (distance < nearestDistance) { nearestDistance = distance; nearestSlot = slotEl; } }); const isTouchViewport = window.matchMedia?.("(max-width: 768px)")?.matches; const snapRadius = isTouchViewport ? Math.max(60, Math.min(boardRect.width, boardRect.height) * 0.16) : Math.max(42, Math.min(boardRect.width, boardRect.height) * 0.12); return nearestDistance <= snapRadius ? nearestSlot : null; }
 function createGhost(tileId) { const ghost = document.createElement("div"); ghost.className = "drag-ghost"; ghost.textContent = tileById[tileId].label; document.body.appendChild(ghost); return ghost; }
-function positionGhost(ghost, clientX, clientY) {
-  // Place the ghost, then measure where it really landed. When the page is pinch-zoomed some
-  // browsers anchor position:fixed to a different viewport than pointer coordinates, so correct for it.
-  const gx = touchDrag?.ghostDx || 0; const gy = touchDrag?.ghostDy || 0;
-  ghost.style.left = `${clientX - ghost.offsetWidth / 2 + gx}px`; ghost.style.top = `${clientY - ghost.offsetHeight / 2 + gy}px`;
-  if (touchDrag && !touchDrag.ghostCalibrated) {
-    touchDrag.ghostCalibrated = true;
-    const rect = ghost.getBoundingClientRect();
-    const errX = clientX - (rect.left + rect.width / 2); const errY = clientY - (rect.top + rect.height / 2);
-    if (Math.abs(errX) > 1 || Math.abs(errY) > 1) { touchDrag.ghostDx = errX; touchDrag.ghostDy = errY; ghost.style.left = `${clientX - ghost.offsetWidth / 2 + errX}px`; ghost.style.top = `${clientY - ghost.offsetHeight / 2 + errY}px`; }
-  }
-}
+function positionGhost(ghost, clientX, clientY) { ghost.style.left = `${clientX - ghost.offsetWidth / 2}px`; ghost.style.top = `${clientY - ghost.offsetHeight / 2}px`; }
 function maybeAutoSubmitAfterPlacement() {
   if (!allPlaced() || state.solved || state.failed || state.livesUsed >= getActiveMaxLives()) return;
   window.setTimeout(() => {
     if (allPlaced() && !state.solved && !state.failed && state.livesUsed < getActiveMaxLives()) submitAnswers();
   }, 90);
 }
-// Pinch-zoom safe touch drag. Pointer coordinates and element rectangles must be in the same
-// coordinate space; when the page is zoomed some mobile browsers report them in different viewports.
-// We calibrate once per drag from the tile under the finger and use corrected coordinates throughout.
-function getTouchCalibration(e, el) {
-  const rect = el.getBoundingClientRect();
-  const inside = (x, y) => x >= rect.left - 2 && x <= rect.right + 2 && y >= rect.top - 2 && y <= rect.bottom + 2;
-  if (inside(e.clientX, e.clientY)) return { dx: 0, dy: 0 };
-  const vv = window.visualViewport;
-  if (vv) { for (const sign of [1, -1]) { const dx = sign * vv.offsetLeft; const dy = sign * vv.offsetTop; if (inside(e.clientX + dx, e.clientY + dy)) return { dx, dy }; } }
-  return { dx: 0, dy: 0 };
+// Pinch-zoom safe touch drag. When the page is zoomed, mobile browsers disagree about which viewport
+// clientX/clientY, getBoundingClientRect, elementFromPoint and position:fixed are measured from.
+// So the touch path uses document (page) coordinates only: pageX/pageY for the finger, and element
+// positions computed from the offsetParent chain. Neither depends on zoom or on which viewport is used.
+function pageRect(el) { let x = 0; let y = 0; let node = el; while (node) { x += node.offsetLeft; y += node.offsetTop; const parent = node.offsetParent; if (parent) { x += parent.clientLeft; y += parent.clientTop; } node = parent; } return { left: x, top: y, right: x + el.offsetWidth, bottom: y + el.offsetHeight, width: el.offsetWidth, height: el.offsetHeight }; }
+function getDropTargetAtPagePoint(px, py) {
+  const contains = (r, pad = 0) => px >= r.left - pad && px <= r.right + pad && py >= r.top - pad && py <= r.bottom + pad;
+  let direct = null; slots.forEach((slotEl) => { if (!direct && contains(pageRect(slotEl))) direct = slotEl; }); if (direct) return direct;
+  if (contains(pageRect(bankEl))) return bankEl;
+  const boardRect = pageRect(boardEl); if (!contains(boardRect)) return null;
+  let nearestSlot = null; let nearestDistance = Infinity;
+  slots.forEach((slotEl) => { if (slotEl.classList.contains("has-tile") || slotEl.classList.contains("revealed")) return; const r = pageRect(slotEl); const distance = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2)); if (distance < nearestDistance) { nearestDistance = distance; nearestSlot = slotEl; } });
+  const isTouchViewport = window.matchMedia?.("(max-width: 768px)")?.matches;
+  const snapRadius = isTouchViewport ? Math.max(60, Math.min(boardRect.width, boardRect.height) * 0.16) : Math.max(42, Math.min(boardRect.width, boardRect.height) * 0.12);
+  return nearestDistance <= snapRadius ? nearestSlot : null;
+}
+function positionTouchGhost(ghost, px, py) {
+  // Absolute (document) positioning, self-corrected once in case <body> is offset or positioned.
+  const place = () => { ghost.style.left = `${px - ghost.offsetWidth / 2 + touchDrag.ghostDx}px`; ghost.style.top = `${py - ghost.offsetHeight / 2 + touchDrag.ghostDy}px`; };
+  place();
+  if (!touchDrag.ghostCalibrated) { touchDrag.ghostCalibrated = true; const r = pageRect(ghost); const errX = px - (r.left + r.width / 2); const errY = py - (r.top + r.height / 2); if (Math.abs(errX) > 1 || Math.abs(errY) > 1) { touchDrag.ghostDx = errX; touchDrag.ghostDy = errY; place(); } }
 }
 function blockTouchScroll(e) { if (touchDrag && e.cancelable) e.preventDefault(); }
 function stopTouchDrag() { window.removeEventListener("pointermove", onTouchDragMove); window.removeEventListener("pointerup", onTouchDragEnd); window.removeEventListener("pointercancel", onTouchDragEnd); window.removeEventListener("pointerdown", onTouchDragExtraPointer, true); document.removeEventListener("touchmove", blockTouchScroll); slots.forEach((slotEl) => slotEl.classList.remove("drag-target")); if (touchDrag?.ghost) touchDrag.ghost.remove(); touchDrag = null; }
 function onTouchDragExtraPointer(e) { if (touchDrag && e.pointerType === "touch" && e.pointerId !== touchDrag.pointerId) stopTouchDrag(); }
-function startTouchDrag(e, tileId) { if (e.pointerType !== "touch" || state.solved || state.failed || state.lockedTiles.has(tileId)) return; if (touchDrag) stopTouchDrag(); const cal = getTouchCalibration(e, e.currentTarget || e.target); const x = e.clientX + cal.dx; const y = e.clientY + cal.dy; touchDrag = { tileId, pointerId: e.pointerId, dx: cal.dx, dy: cal.dy, startX: x, startY: y, lastX: x, lastY: y, moved: false, ghost: null, ghostDx: 0, ghostDy: 0, ghostCalibrated: false }; window.addEventListener("pointermove", onTouchDragMove); window.addEventListener("pointerup", onTouchDragEnd); window.addEventListener("pointercancel", onTouchDragEnd); window.addEventListener("pointerdown", onTouchDragExtraPointer, true); document.addEventListener("touchmove", blockTouchScroll, { passive: false }); }
-function onTouchDragMove(e) { if (!touchDrag || e.pointerType !== "touch" || e.pointerId !== touchDrag.pointerId) return; const x = e.clientX + touchDrag.dx; const y = e.clientY + touchDrag.dy; touchDrag.lastX = x; touchDrag.lastY = y; const distance = Math.hypot(x - touchDrag.startX, y - touchDrag.startY); if (!touchDrag.moved && distance > 6) { touchDrag.moved = true; touchDrag.ghost = createGhost(touchDrag.tileId); } if (touchDrag.moved && touchDrag.ghost) { positionGhost(touchDrag.ghost, x, y); const target = getDropTarget(x, y); slots.forEach((slotEl) => slotEl.classList.toggle("drag-target", slotEl === target)); } }
-function onTouchDragEnd(e) { if (!touchDrag || e.pointerType !== "touch" || e.pointerId !== touchDrag.pointerId) return; const drag = touchDrag; const cancelled = e.type === "pointercancel"; const x = cancelled ? drag.lastX : e.clientX + drag.dx; const y = cancelled ? drag.lastY : e.clientY + drag.dy; if (drag.ghost) drag.ghost.style.display = "none"; const target = drag.moved && !cancelled ? getDropTarget(x, y) : null; stopTouchDrag(); if (drag.moved) { suppressClickUntil = Date.now() + 350; let moved = false; if (target?.classList.contains("slot")) { pushUndo(); moved = moveTileToSlot(drag.tileId, target.dataset.slot); } else if (target === bankEl) { pushUndo(); moved = moveTileToPool(drag.tileId); } if (moved) { state.selectedTileId = null; setMessage(); render(); if (target?.classList.contains("slot")) maybeAutoSubmitAfterPlacement(); } } }
+function startTouchDrag(e, tileId) { if (e.pointerType !== "touch" || state.solved || state.failed || state.lockedTiles.has(tileId)) return; if (touchDrag) stopTouchDrag(); touchDrag = { tileId, pointerId: e.pointerId, startX: e.pageX, startY: e.pageY, lastX: e.pageX, lastY: e.pageY, moved: false, ghost: null, ghostDx: 0, ghostDy: 0, ghostCalibrated: false }; window.addEventListener("pointermove", onTouchDragMove); window.addEventListener("pointerup", onTouchDragEnd); window.addEventListener("pointercancel", onTouchDragEnd); window.addEventListener("pointerdown", onTouchDragExtraPointer, true); document.addEventListener("touchmove", blockTouchScroll, { passive: false }); }
+function onTouchDragMove(e) { if (!touchDrag || e.pointerType !== "touch" || e.pointerId !== touchDrag.pointerId) return; const x = e.pageX; const y = e.pageY; touchDrag.lastX = x; touchDrag.lastY = y; const scale = window.visualViewport?.scale || 1; const distance = Math.hypot(x - touchDrag.startX, y - touchDrag.startY) * scale; if (!touchDrag.moved && distance > 6) { touchDrag.moved = true; touchDrag.ghost = createGhost(touchDrag.tileId); touchDrag.ghost.style.position = "absolute"; } if (touchDrag.moved && touchDrag.ghost) { positionTouchGhost(touchDrag.ghost, x, y); const target = getDropTargetAtPagePoint(x, y); slots.forEach((slotEl) => slotEl.classList.toggle("drag-target", slotEl === target)); } }
+function onTouchDragEnd(e) { if (!touchDrag || e.pointerType !== "touch" || e.pointerId !== touchDrag.pointerId) return; const drag = touchDrag; const cancelled = e.type === "pointercancel"; const target = drag.moved && !cancelled ? getDropTargetAtPagePoint(drag.lastX, drag.lastY) : null; stopTouchDrag(); if (drag.moved) { suppressClickUntil = Date.now() + 350; let moved = false; if (target?.classList.contains("slot")) { pushUndo(); moved = moveTileToSlot(drag.tileId, target.dataset.slot); } else if (target === bankEl) { pushUndo(); moved = moveTileToPool(drag.tileId); } if (moved) { state.selectedTileId = null; setMessage(); render(); if (target?.classList.contains("slot")) maybeAutoSubmitAfterPlacement(); } } }
 function moveTileToSlot(tileId, slot) { if (!tileById[tileId] || !SLOTS.includes(slot) || state.solved || state.failed || state.lockedTiles.has(tileId)) return false; const from = state.tileLocation[tileId]; if (from === slot) return true; const occupant = state.placements[slot]; if (occupant && state.lockedTiles.has(occupant)) return false; state.placements[slot] = tileId; state.tileLocation[tileId] = slot; if (from) { state.placements[from] = occupant || null; if (occupant) state.tileLocation[occupant] = from; } else if (occupant) { state.tileLocation[occupant] = null; } saveCurrentStageState(); return true; }
 function moveTileToPool(tileId) { if (!tileById[tileId] || state.solved || state.failed || state.lockedTiles.has(tileId)) return false; const slot = state.tileLocation[tileId]; if (!slot) return true; state.placements[slot] = null; state.tileLocation[tileId] = null; saveCurrentStageState(); return true; }
 function shakeBoard() { boardEl.classList.remove("shake"); void boardEl.offsetWidth; boardEl.classList.add("shake"); }
