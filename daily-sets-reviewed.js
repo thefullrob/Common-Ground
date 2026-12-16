@@ -20,6 +20,251 @@
 window.COMMON_GROUND_DAILY_SETS = [
 
   {
+  date: "2026-12-30",
+  theme: "New Year's Week",
+  easy: {
+    title: "Thrown at Celebrations + Made of Paper + Comes in Many Colors",
+    difficultyEstimate: 80,
+    labels: { A: "Thrown at Celebrations", B: "Made of Paper", C: "Comes in Many Colors" },
+    tiles: [
+      { label: "Ticker Tape", correctSlot: "S1", logicNote: "Ticker tape is paper thrown at parades, but it came in one color, white.", fact: "Ticker-tape parades got their name from the paper strips of stock tickers that office workers tossed from windows along Broadway." },
+      { label: "Bouquet", correctSlot: "S2", logicNote: "A bouquet is thrown at weddings and comes in every color, but it is made of flowers, not paper.", fact: "Queen Victoria carried myrtle in her 1840 wedding bouquet, and British royal brides have carried sprigs from the same plant ever since." },
+      { label: "Origami", correctSlot: "S3", logicNote: "Origami is made of paper in every color, but it is folded and displayed, not thrown.", fact: "The word origami combines the Japanese words for folding and paper, and a traditional crane is folded from a single uncut square." },
+      { label: "Confetti", correctSlot: "S4", logicNote: "Confetti is thrown at celebrations, made of paper, and comes in many colors.", fact: "Times Square drops about 3,000 pounds of confetti at midnight, and some pieces carry wishes the public wrote earlier in the year." },
+      { label: "Rice", correctSlot: null },
+      { label: "Envelope", correctSlot: null },
+      { label: "Crayons", correctSlot: null },
+      { label: "Pogo Stick", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "Has a Beard + Carries a Weapon + Greek",
+    difficultyEstimate: 52,
+    labels: { A: "Has a Beard", B: "Carries a Weapon", C: "Greek" },
+    tiles: [
+      { label: "Genghis Khan", correctSlot: "S1", logicNote: "Genghis Khan is pictured with a beard and carried a sword into battle, but he was Mongol, not Greek.", fact: "Genghis Khan's burial site was kept so secret that it has never been found, despite centuries of searching in Mongolia." },
+      { label: "Socrates", correctSlot: "S2", logicNote: "Socrates was Greek and famously bearded, but he carried arguments, not weapons.", fact: "Socrates wrote nothing down; everything we know about him comes from students like Plato and Xenophon." },
+      { label: "Athena", correctSlot: "S3", logicNote: "Athena is Greek and carries a spear, but as a goddess she has no beard.", fact: "Athens is named for Athena, who in myth won the city by giving its people the olive tree." },
+      { label: "Zeus", correctSlot: "S4", logicNote: "Zeus is Greek, bearded, and carries his thunderbolt as a weapon.", fact: "The ancient Olympic Games were held at Olympia every four years in honor of Zeus." },
+      { label: "Medusa", correctSlot: null },
+      { label: "Abraham Lincoln", correctSlot: null },
+      { label: "Katniss", correctSlot: null },
+      { label: "Tuba", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Golf Term + A Music Term + A Sales Term",
+    difficultyEstimate: 38,
+    labels: { A: "A Golf Term", B: "A Music Term", C: "A Sales Term" },
+    tiles: [
+      { label: "Score", correctSlot: "S1", logicNote: "Golfers keep a score and orchestras read a score, but score is not a sales term.", fact: "The lowest round in PGA Tour history is a 58, shot by Jim Furyk at the 2016 Travelers Championship." },
+      { label: "Drive", correctSlot: "S2", logicNote: "A drive is a golf shot off the tee and a sales drive is a push to sell, but drive is not a music term.", fact: "The average PGA Tour pro now drives the ball about 300 yards, roughly 40 yards farther than in the early 1980s." },
+      { label: "Volume", correctSlot: "S3", logicNote: "Volume is how loud the music is and sales volume is how much gets sold, but golf has no volume.", fact: "The Who's 1976 concert in London was measured at 126 decibels, which earned it a Guinness record as the loudest concert." },
+      { label: "Hook", correctSlot: "S4", logicNote: "A hook is a golf shot that curves hard left, the catchy part of a song, and the angle a salesperson leads with.", fact: "In songwriting, the hook is the part built to grab a listener in the first few seconds, often the chorus or a repeated riff." },
+      { label: "Bogey", correctSlot: null },
+      { label: "Chord", correctSlot: null },
+      { label: "Quota", correctSlot: null },
+      { label: "Walrus", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-29",
+  theme: "New Year's Week",
+  easy: {
+    title: "Happens on New Year's Eve + Loud + Lights Up",
+    difficultyEstimate: 81,
+    labels: { A: "Happens on New Year's Eve", B: "Loud", C: "Lights Up" },
+    tiles: [
+      { label: "Noisemaker", correctSlot: "S1", logicNote: "Noisemakers come out on New Year's Eve and they are loud, but they do not light up.", fact: "Making noise at midnight comes from an old belief that loud sounds scare off evil spirits before the new year begins." },
+      { label: "Ball Drop", correctSlot: "S2", logicNote: "The ball drop happens on New Year's Eve and the ball is lit up, but the ball itself makes no sound.", fact: "The Times Square ball is covered in more than 2,600 Waterford crystal triangles and lit by over 32,000 LEDs." },
+      { label: "Ambulance", correctSlot: "S3", logicNote: "An ambulance is loud and its lights flash, but it has nothing to do with New Year's Eve.", fact: "The word ambulance is printed backward on the hood so drivers ahead can read it in their rearview mirrors." },
+      { label: "Fireworks", correctSlot: "S4", logicNote: "Fireworks go off on New Year's Eve, they are loud, and they light up.", fact: "Firework colors come from metal salts: strontium burns red, copper burns blue, and sodium burns bright yellow." },
+      { label: "Midnight Kiss", correctSlot: null },
+      { label: "Jet Engine", correctSlot: null },
+      { label: "Firefly", correctSlot: null },
+      { label: "Scarecrow", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Fitness Term + An Electrical Term + A Racing Term",
+    difficultyEstimate: 50,
+    labels: { A: "A Fitness Term", B: "An Electrical Term", C: "A Racing Term" },
+    tiles: [
+      { label: "Resistance", correctSlot: "S1", logicNote: "Resistance is a fitness term (resistance bands, adding resistance) and an electrical term measured in ohms, but it is not a racing term.", fact: "Georg Ohm published the law linking voltage, current, and resistance in 1827, and the unit of resistance is now named after him." },
+      { label: "Lap", correctSlot: "S2", logicNote: "You swim laps at the gym and drive laps on a racetrack, but a lap has nothing to do with electricity.", fact: "The Indianapolis 500 is 200 laps around a 2.5-mile oval, and the winner traditionally celebrates with a bottle of milk." },
+      { label: "Grid", correctSlot: "S3", logicNote: "The electrical grid and the starting grid are both real terms, but grid is not a fitness term.", fact: "In Formula 1, drivers line up on the starting grid in the order they qualified, with the fastest car in pole position." },
+      { label: "Circuit", correctSlot: "S4", logicNote: "A circuit at the gym, an electrical circuit, and a racing circuit make this one fit all three.", fact: "Circuit comes from the Latin for going around, which is why it fits a loop of wire, a round of exercises, and a racetrack equally well." },
+      { label: "Dumbbell", correctSlot: null },
+      { label: "Volt", correctSlot: null },
+      { label: "Pit Stop", correctSlot: null },
+      { label: "Harp", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Contains a Number Word + A Sport + Has Double Letters",
+    difficultyEstimate: 37,
+    labels: { A: "Contains a Number Word", B: "A Sport", C: "Has Double Letters" },
+    tiles: [
+      { label: "Weightlifting", correctSlot: "S1", logicNote: "Weightlifting hides the word eight and is a sport, but none of its letters appear twice in a row.", fact: "Olympic weightlifting has only two lifts, the snatch and the clean and jerk, and the heaviest clean and jerk on record is over 260 kilograms." },
+      { label: "Kitten", correctSlot: "S2", logicNote: "Kitten hides the word ten and has a double T, but a kitten is not a sport.", fact: "Kittens are born with blue eyes, and their adult eye color only settles in at around six to eight weeks old." },
+      { label: "Football", correctSlot: "S3", logicNote: "Football is a sport with a double O and a double L, but no number word hides inside it.", fact: "An NFL football is nicknamed a pigskin, but it has been made of cowhide for more than a century." },
+      { label: "Tennis", correctSlot: "S4", logicNote: "Tennis hides the word ten, is a sport, and has a double N.", fact: "Tennis may call zero love because of the French word l'oeuf, meaning egg, for the shape of a zero on the scoreboard." },
+      { label: "Golf", correctSlot: null },
+      { label: "Coffee", correctSlot: null },
+      { label: "Freight", correctSlot: null },
+      { label: "Yeti", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-28",
+  theme: "New Year's Week",
+  easy: {
+    title: "Used at a Party + Makes Noise + You Blow Into It",
+    difficultyEstimate: 82,
+    labels: { A: "Used at a Party", B: "Makes Noise", C: "You Blow Into It" },
+    tiles: [
+      { label: "Karaoke Machine", correctSlot: "S1", logicNote: "A karaoke machine is party equipment that makes plenty of noise, but you sing into a microphone rather than blow into it.", fact: "Karaoke is Japanese for empty orchestra, and the first machines appeared in Kobe bars in the early 1970s." },
+      { label: "Balloon", correctSlot: "S2", logicNote: "A balloon is a party staple that you blow into, but it stays quiet unless it pops.", fact: "Michael Faraday made the first rubber balloons in 1824, not for parties but for his experiments with hydrogen." },
+      { label: "Bugle", correctSlot: "S3", logicNote: "A bugle makes noise and you blow into it, but it belongs to the military, not to parties.", fact: "A bugle has no valves, so every call from Reveille to Taps is played by changing lip tension alone." },
+      { label: "Kazoo", correctSlot: "S4", logicNote: "A kazoo is a party favor that makes noise when you blow into it.", fact: "A kazoo has no reeds or valves; its buzz comes from a thin membrane inside that vibrates along with your voice." },
+      { label: "Streamers", correctSlot: null },
+      { label: "Siren", correctSlot: null },
+      { label: "Breathalyzer", correctSlot: null },
+      { label: "Snow Globe", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Famous Ancient Structure + Still Standing + Built in Egypt",
+    difficultyEstimate: 51,
+    labels: { A: "A Famous Ancient Structure", B: "Still Standing", C: "Built in Egypt" },
+    tiles: [
+      { label: "Lighthouse of Alexandria", correctSlot: "S2", logicNote: "The Lighthouse of Alexandria was an ancient wonder built in Egypt, but earthquakes toppled it centuries ago.", fact: "The Lighthouse of Alexandria stood for about 1,500 years before earthquakes finally brought it down in the 1300s." },
+      { label: "Colosseum", correctSlot: "S1", logicNote: "The Colosseum is an ancient structure still standing, but it was built in Rome, not Egypt.", fact: "The Colosseum opened in AD 80 after less than ten years of construction and could hold around 50,000 spectators." },
+      { label: "Aswan Dam", correctSlot: "S3", logicNote: "The Aswan Dam was built in Egypt and still stands, but it dates from the 1960s, so it is not ancient.", fact: "Building the Aswan High Dam meant cutting the temples of Abu Simbel into blocks and moving them to higher ground." },
+      { label: "Great Pyramid", correctSlot: "S4", logicNote: "The Great Pyramid is an ancient structure, still standing, and built in Egypt.", fact: "The Great Pyramid was the tallest human-made structure on Earth for nearly 4,000 years, until Lincoln Cathedral passed it around 1311." },
+      { label: "Colossus of Rhodes", correctSlot: null },
+      { label: "Empire State Building", correctSlot: null },
+      { label: "Snow Fort", correctSlot: null },
+      { label: "Sled", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "An NHL Team, Singular + Something in the Sky + Burning Hot",
+    difficultyEstimate: 37,
+    labels: { A: "An NHL Team, Singular", B: "Something in the Sky", C: "Burning Hot" },
+    tiles: [
+      { label: "Jet", correctSlot: "S1", logicNote: "A Jet plays for Winnipeg and a jet flies in the sky, but a jet is a machine, not something burning hot.", fact: "Winnipeg lost its Jets to Phoenix in 1996 and got the name back in 2011 when the Atlanta Thrashers moved north." },
+      { label: "Flame", correctSlot: "S2", logicNote: "A Flame plays for Calgary and a flame is burning hot, but a flame is not something in the sky.", fact: "The Flames started in Atlanta, named for the burning of the city during the Civil War, and kept the name when they moved to Calgary in 1980." },
+      { label: "Sun", correctSlot: "S3", logicNote: "The sun is in the sky and burning hot, but the Suns are an NBA team, not an NHL team.", fact: "Light from the sun takes about eight minutes to reach Earth, so you always see the sun as it looked eight minutes ago." },
+      { label: "Lightning", correctSlot: "S4", logicNote: "A Lightning plays for Tampa Bay, lightning flashes in the sky, and a bolt is hotter than the surface of the sun.", fact: "A lightning bolt heats the air around it to roughly 50,000 degrees Fahrenheit, about five times hotter than the sun's surface." },
+      { label: "Ranger", correctSlot: null },
+      { label: "Rainbow", correctSlot: null },
+      { label: "Lava", correctSlot: null },
+      { label: "Zamboni", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-27",
+  theme: "Holiday Week",
+  easy: {
+    title: "A Winter Treat + Served Hot + Made With Chocolate",
+    difficultyEstimate: 80,
+    labels: { A: "A Winter Treat", B: "Served Hot", C: "Made With Chocolate" },
+    tiles: [
+      { label: "Mulled Wine", correctSlot: "S1", logicNote: "Mulled wine is a winter treat served hot, but it is made with wine and spices, not chocolate.", fact: "Mulled wine goes back to the Romans, who heated and spiced their wine to get through cold winters." },
+      { label: "Peppermint Bark", correctSlot: "S2", logicNote: "Peppermint bark is a winter treat made with chocolate, but it is served cold and crisp, not hot.", fact: "Peppermint bark gets its name from the way the chocolate slab is snapped into rough, irregular pieces like tree bark." },
+      { label: "S'mores", correctSlot: "S3", logicNote: "S'mores are served hot off the campfire and made with chocolate, but they are a summer treat, not a winter one.", fact: "The first published s'mores recipe appeared in a 1927 Girl Scout handbook under the name Some Mores." },
+      { label: "Peppermint Mocha", correctSlot: "S4", logicNote: "A peppermint mocha is a winter treat, it is served hot, and a mocha is made with chocolate.", fact: "Starbucks first poured the Peppermint Mocha in 2002, and it has returned every holiday season since." },
+      { label: "Fruitcake", correctSlot: null },
+      { label: "Baked Potato", correctSlot: null },
+      { label: "Kit Kat", correctSlot: null },
+      { label: "Popsicle", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A City + Has a Saint in Its Name + In California",
+    difficultyEstimate: 52,
+    labels: { A: "A City", B: "Has a Saint in Its Name", C: "In California" },
+    tiles: [
+      { label: "San Antonio", correctSlot: "S1", logicNote: "San Antonio is a city with Saint Anthony in its name, but it is in Texas, not California.", fact: "Spanish explorers named San Antonio after reaching the site on June 13, 1691, the feast day of Saint Anthony of Padua." },
+      { label: "Sacramento", correctSlot: "S2", logicNote: "Sacramento is a city in California, but its name means sacrament; there is no saint in it.", fact: "Sacramento became California's permanent capital in 1854 after San Jose, Vallejo, and Benicia each took a turn." },
+      { label: "San Andreas Fault", correctSlot: "S3", logicNote: "The San Andreas Fault has Saint Andrew in its name and runs through California, but it is a fault line, not a city.", fact: "The San Andreas Fault moves about two inches a year, so Los Angeles is slowly creeping north toward San Francisco." },
+      { label: "Santa Barbara", correctSlot: "S4", logicNote: "Santa Barbara is a city, it has Saint Barbara in its name, and it is in California.", fact: "Santa Barbara's matching red-tile roofs date to a 1925 earthquake, after which the city rebuilt in a unified Spanish Colonial style." },
+      { label: "Saint Bernard", correctSlot: null },
+      { label: "Denver", correctSlot: null },
+      { label: "Yosemite", correctSlot: null },
+      { label: "Earmuffs", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Body Part + Hardware + Something People Bite",
+    difficultyEstimate: 33,
+    labels: { A: "A Body Part", B: "Hardware", C: "Something People Bite" },
+    tiles: [
+      { label: "Elbow", correctSlot: "S1", logicNote: "An elbow is a body part and also a pipe fitting sold as hardware, but nobody bites an elbow.", fact: "The funny bone is not a bone at all; the jolt comes from hitting the ulnar nerve where it passes over the elbow." },
+      { label: "Lip", correctSlot: "S2", logicNote: "A lip is a body part and people bite their lips, but a lip is not hardware.", fact: "Lips look red because the skin there is extremely thin and has no sweat or oil glands, so the blood vessels show through." },
+      { label: "Nut", correctSlot: "S3", logicNote: "A nut is hardware and something people bite into, but it is not a body part.", fact: "The first standardized screw threads were proposed by Joseph Whitworth in 1841, which finally let a nut from one factory fit a bolt from another." },
+      { label: "Nail", correctSlot: "S4", logicNote: "A nail is a body part, a piece of hardware, and something nervous people bite.", fact: "Fingernails grow about three times faster than toenails, and the nail on your middle finger grows fastest of all." },
+      { label: "Screw", correctSlot: null },
+      { label: "Skull", correctSlot: null },
+      { label: "Sandwich", correctSlot: null },
+      { label: "Mitten", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-26",
+  theme: "Holiday Week",
+  easy: {
+    title: "Comes in a Box + A Gift Idea + You Can Eat It",
+    difficultyEstimate: 81,
+    labels: { A: "Comes in a Box", B: "A Gift Idea", C: "You Can Eat It" },
+    tiles: [
+      { label: "Board Game", correctSlot: "S1", logicNote: "A board game comes in a box and makes a classic gift, but you cannot eat it.", fact: "Monopoly grew out of The Landlord's Game, which Lizzie Magie patented in 1904 to teach the dangers of land monopolies." },
+      { label: "Cereal", correctSlot: "S2", logicNote: "Cereal comes in a box and you can eat it, but nobody puts it on a gift list.", fact: "Corn flakes were invented by accident in 1894 when the Kellogg brothers left a batch of cooked wheat sitting out and rolled it flat anyway." },
+      { label: "Homemade Jam", correctSlot: "S3", logicNote: "Homemade jam is a gift you can eat, but it comes in a jar, not a box.", fact: "Jam sets because the pectin in fruit forms a gel when cooked with sugar and acid, which is why low-pectin fruits like strawberries often need pectin added." },
+      { label: "Chocolates", correctSlot: "S4", logicNote: "Chocolates come in a box, make a popular gift, and are meant to be eaten.", fact: "The Whitman's Sampler, introduced in 1912, was the first box of chocolates to print a map on the lid showing which piece was which." },
+      { label: "Tissues", correctSlot: null },
+      { label: "Watermelon", correctSlot: null },
+      { label: "Concert Tickets", correctSlot: null },
+      { label: "Snowman", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A 'Twelve Days' Gift + A Bird + Also a Verb",
+    difficultyEstimate: 50,
+    labels: { A: "A 'Twelve Days' Gift", B: "A Bird", C: "Also a Verb" },
+    tiles: [
+      { label: "Partridge", correctSlot: "S1", logicNote: "The partridge in a pear tree is the song's first gift and it is a bird, but partridge is not a verb.", fact: "Real partridges are ground-nesting birds that almost never perch in trees, pear or otherwise." },
+      { label: "Ring", correctSlot: "S2", logicNote: "The five gold rings are a gift in the song and ring is a verb, but a ring is not a bird.", fact: "Because the verses repeat, a true love who followed the song literally would hand over 40 gold rings by the twelfth day." },
+      { label: "Duck", correctSlot: "S3", logicNote: "A duck is a bird and to duck is a verb, but ducks never appear in the song.", fact: "A duck's quack really does echo; the old claim that it does not was tested and debunked by acoustics researchers in 2003." },
+      { label: "Goose", correctSlot: "S4", logicNote: "The six geese a-laying are a gift in the song, a goose is a bird, and to goose someone is a verb.", fact: "Geese fly in a V because each bird rides the updraft from the wingtips of the one ahead, which saves energy on long migrations." },
+      { label: "Drummer", correctSlot: null },
+      { label: "Robin", correctSlot: null },
+      { label: "Sprint", correctSlot: null },
+      { label: "Stocking", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Can Precede 'Day' + Can Precede 'Ring' + Can Precede 'Club'",
+    difficultyEstimate: 37,
+    labels: { A: "Can Precede 'Day'", B: "Can Precede 'Ring'", C: "Can Precede 'Club'" },
+    tiles: [
+      { label: "Wedding", correctSlot: "S1", logicNote: "Wedding day and wedding ring are both phrases, but there is no such thing as a wedding club.", fact: "Wedding rings are worn on the fourth finger because of an ancient belief that a vein ran from that finger straight to the heart." },
+      { label: "Beach", correctSlot: "S2", logicNote: "Beach day and beach club are both phrases, but beach ring is not.", fact: "Much of the white sand on Caribbean beaches was made by parrotfish, which grind up coral with their teeth and pass it out as sand." },
+      { label: "Wrestling", correctSlot: "S3", logicNote: "Wrestling ring and wrestling club are both phrases, but wrestling day is not.", fact: "Wrestling was part of the ancient Olympic Games as early as 708 BC, making it one of the oldest sports still contested today." },
+      { label: "Boxing", correctSlot: "S4", logicNote: "Boxing Day, boxing ring, and boxing club are all phrases, which is why this board runs on December 26.", fact: "Boxing Day, December 26, gets its name from the old British custom of giving boxed gifts to servants and tradespeople the day after Christmas." },
+      { label: "Pay", correctSlot: null },
+      { label: "Onion", correctSlot: null },
+      { label: "Glee", correctSlot: null },
+      { label: "Chimney", correctSlot: null }
+    ]
+  }
+},
+  {
   date: "2026-12-25",
   theme: "Holiday Week",
   easy: {
