@@ -20,6 +20,250 @@
 window.COMMON_GROUND_DAILY_SETS = [
 
   {
+  date: "2027-01-04",
+  easy: {
+    title: "A Body of Water + Salty + Named After a Color",
+    difficultyEstimate: 80,
+    labels: { A: "A Body of Water", B: "Salty", C: "Named After a Color" },
+    tiles: [
+      { label: "Dead Sea", correctSlot: "S1", logicNote: "The Dead Sea is a famously salty body of water, but its name comes from its lifelessness, not a color.", fact: "The Dead Sea is nearly ten times saltier than the ocean, so swimmers float on the surface without trying." },
+      { label: "Yellow River", correctSlot: "S2", logicNote: "The Yellow River is a body of water named after a color, but it is fresh water, not salty.", fact: "The Yellow River takes its name and color from the fine yellow silt it carries, and it has changed course so often it was nicknamed China's Sorrow." },
+      { label: "Blue Cheese", correctSlot: "S3", logicNote: "Blue cheese is salty and named after a color, but it is not a body of water.", fact: "The blue veins in blue cheese are mold, and traditional Roquefort is aged in limestone caves in the south of France." },
+      { label: "Red Sea", correctSlot: "S4", logicNote: "The Red Sea is a salty body of water named after a color.", fact: "The Red Sea is one of the saltiest seas in the world, partly because no major river flows into it and the desert heat evaporates its water quickly." },
+      { label: "Lake Michigan", correctSlot: null },
+      { label: "Pickle", correctSlot: null },
+      { label: "Pink Panther", correctSlot: null },
+      { label: "Greenland", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A US President + A Car Brand + Also a Verb",
+    difficultyEstimate: 50,
+    labels: { A: "A US President", B: "A Car Brand", C: "Also a Verb" },
+    tiles: [
+      { label: "Lincoln", correctSlot: "S1", logicNote: "Lincoln was a president and is a car brand, but lincoln is not a verb.", fact: "The Lincoln car company was founded in 1917 by Henry Leland, who named it after the president he had voted for in 1864." },
+      { label: "Grant", correctSlot: "S2", logicNote: "Grant was a president and you can grant a wish, but Grant is not a car brand.", fact: "Ulysses S. Grant was born Hiram Ulysses Grant; a congressman's paperwork error at West Point renamed him Ulysses S., and he kept it for life." },
+      { label: "Dodge", correctSlot: "S3", logicNote: "Dodge is a car brand and you can dodge a question, but no president was named Dodge.", fact: "The Dodge brothers built parts for Henry Ford before launching their own car in 1914, and the ram hood ornament arrived in the 1930s." },
+      { label: "Ford", correctSlot: "S4", logicNote: "Ford was a president, is a car brand, and you can ford a stream.", fact: "Gerald Ford is the only person to serve as both vice president and president without being elected to either office." },
+      { label: "Carter", correctSlot: null },
+      { label: "Toyota", correctSlot: null },
+      { label: "Whistle", correctSlot: null },
+      { label: "Spoon", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Dance + A NATO Alphabet Word + Latin American",
+    difficultyEstimate: 37,
+    labels: { A: "A Dance", B: "A NATO Alphabet Word", C: "Latin American" },
+    tiles: [
+      { label: "Foxtrot", correctSlot: "S1", logicNote: "The foxtrot is a dance and the NATO word for F, but it comes from New York ballrooms, not Latin America.", fact: "The foxtrot is said to be named for vaudeville performer Harry Fox, who trotted to ragtime music in a 1914 New York show." },
+      { label: "Salsa", correctSlot: "S2", logicNote: "Salsa is a Latin American dance, but it is not a word in the NATO alphabet.", fact: "Salsa music and dance took their modern shape among Cuban and Puerto Rican musicians in New York City in the 1960s and 70s." },
+      { label: "Lima", correctSlot: "S3", logicNote: "Lima is the NATO word for L and the capital of Peru in Latin America, but it is not a dance.", fact: "Lima was founded by Francisco Pizarro in 1535 and named the City of Kings because its site was chosen around the feast of Epiphany." },
+      { label: "Tango", correctSlot: "S4", logicNote: "Tango is a dance, the NATO word for T, and Latin American through and through.", fact: "The tango was born in the port neighborhoods of Buenos Aires and Montevideo in the late 1800s and joined UNESCO's cultural heritage list in 2009." },
+      { label: "Waltz", correctSlot: null },
+      { label: "Hotel", correctSlot: null },
+      { label: "Argentina", correctSlot: null },
+      { label: "Zulu", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2027-01-03",
+  theme: "New Year's Week",
+  easy: {
+    title: "A Superhero + Wears a Cape + Can Fly",
+    difficultyEstimate: 82,
+    labels: { A: "A Superhero", B: "Wears a Cape", C: "Can Fly" },
+    tiles: [
+      { label: "Batman", correctSlot: "S1", logicNote: "Batman is a superhero who wears a cape, but he glides and climbs rather than flies.", fact: "Batman first appeared in Detective Comics in 1939, a year after Superman, and his creators deliberately gave him no superpowers." },
+      { label: "Iron Man", correctSlot: "S2", logicNote: "Iron Man is a superhero who flies on his suit's thrusters, but he wears armor, not a cape.", fact: "Stan Lee said he made Tony Stark a wealthy weapons maker in 1963 as a challenge, to see if he could get readers to like a character they should dislike." },
+      { label: "Vampire", correctSlot: "S3", logicNote: "A vampire wears a cape and can fly as a bat, but a vampire is a monster, not a superhero.", fact: "The vampire's cape is a stage invention: it came from 1920s theater productions of Dracula, where a high collar hid the actor slipping through a trapdoor." },
+      { label: "Superman", correctSlot: "S4", logicNote: "Superman is a superhero who wears a cape and can fly.", fact: "Superman could not fly in his earliest comics; he could only leap tall buildings, and flight was added for the animated cartoons of the 1940s." },
+      { label: "Spider-Man", correctSlot: null },
+      { label: "Magician", correctSlot: null },
+      { label: "Airplane", correctSlot: null },
+      { label: "Lawn Mower", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "Can Be Toasted + Can Be Buttered + Served at Breakfast",
+    difficultyEstimate: 52,
+    labels: { A: "Can Be Toasted", B: "Can Be Buttered", C: "Served at Breakfast" },
+    tiles: [
+      { label: "Hamburger Bun", correctSlot: "S1", logicNote: "A hamburger bun gets toasted and buttered, but it is not a breakfast food.", fact: "The first hamburger served on a bun is often credited to Oscar Weber Bilby of Tulsa, who used homemade yeast buns at a Fourth of July cookout in 1891." },
+      { label: "Pop-Tart", correctSlot: "S2", logicNote: "A Pop-Tart goes in the toaster and is eaten at breakfast, but nobody butters one.", fact: "Pop-Tarts arrived in 1964 and were originally unfrosted, because Kellogg's worried that frosting would melt in a toaster." },
+      { label: "Pancake", correctSlot: "S3", logicNote: "A pancake is buttered and served at breakfast, but it is not toasted.", fact: "The town of Olney, England has run a Shrove Tuesday pancake race since 1445, with contestants flipping pancakes in a pan as they run." },
+      { label: "Raisin Bread", correctSlot: "S4", logicNote: "Raisin bread is toasted, buttered, and served at breakfast.", fact: "Raisins are roughly 60 percent sugar by weight, which is why raisin bread browns so quickly in the toaster." },
+      { label: "Marshmallow", correctSlot: null },
+      { label: "Corn on the Cob", correctSlot: null },
+      { label: "Yogurt", correctSlot: null },
+      { label: "Coconut", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Can Be Broken + Can Be Kept + Can Be Set",
+    difficultyEstimate: 32,
+    labels: { A: "Can Be Broken", B: "Can Be Kept", C: "Can Be Set" },
+    tiles: [
+      { label: "Promise", correctSlot: "S1", logicNote: "A promise can be broken or kept, but nobody sets a promise.", fact: "The pinky promise traces to Japan, where the old yubikiri custom warned that whoever broke the promise would owe a finger." },
+      { label: "Bone", correctSlot: "S2", logicNote: "A bone can be broken and a doctor can set it, but a bone is not something you keep the way you keep a promise.", fact: "A broken bone that is set properly heals so completely, especially in children, that after a few years an X-ray often cannot show where the break was." },
+      { label: "Pace", correctSlot: "S3", logicNote: "You can set the pace and keep pace, but you do not break a pace.", fact: "In distance running, the hired pacesetters who set a fast pace for the leaders and then drop out are called rabbits." },
+      { label: "Record", correctSlot: "S4", logicNote: "A record can be broken, kept, and set.", fact: "The Guinness World Records book began in 1955 after the Guinness brewery's managing director got into an argument over which was Europe's fastest game bird." },
+      { label: "Ice", correctSlot: null },
+      { label: "Secret", correctSlot: null },
+      { label: "Sail", correctSlot: null },
+      { label: "Trap", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2027-01-02",
+  theme: "New Year's Week",
+  easy: {
+    title: "Represents a Zodiac Sign + Lives in Water + Has Claws",
+    difficultyEstimate: 79,
+    labels: { A: "Represents a Zodiac Sign", B: "Lives in Water", C: "Has Claws" },
+    tiles: [
+      { label: "Fish", correctSlot: "S1", logicNote: "A fish stands for Pisces and lives in water, but it has fins, not claws.", fact: "Pisces is drawn as two fish tied together by a cord and swimming in opposite directions." },
+      { label: "Scorpion", correctSlot: "S2", logicNote: "A scorpion stands for Scorpio and has claws, but it lives in deserts, not water.", fact: "Scorpions glow blue-green under ultraviolet light, which is how researchers find them in the desert at night." },
+      { label: "Lobster", correctSlot: "S3", logicNote: "A lobster lives in water and has claws, but no zodiac sign is a lobster.", fact: "Lobsters were once so plentiful in New England that they were fed to prisoners and servants, who complained about getting them too often." },
+      { label: "Crab", correctSlot: "S4", logicNote: "A crab stands for Cancer, lives in water, and has claws.", fact: "Cancer is the faintest of the twelve zodiac constellations, with no star brighter than fourth magnitude." },
+      { label: "Scales", correctSlot: null },
+      { label: "Archer", correctSlot: null },
+      { label: "Bear", correctSlot: null },
+      { label: "Dolphin", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "Served at Brunch + Named After a Place + Contains Eggs",
+    difficultyEstimate: 50,
+    labels: { A: "Served at Brunch", B: "Named After a Place", C: "Contains Eggs" },
+    tiles: [
+      { label: "English Muffin", correctSlot: "S1", logicNote: "An English muffin is served at brunch and named after England, but it is made without eggs.", fact: "English muffins were invented in New York in the 1880s by an English immigrant named Samuel Bath Thomas, so they are not actually an English food." },
+      { label: "Frittata", correctSlot: "S2", logicNote: "A frittata is served at brunch and full of eggs, but its name comes from the Italian word for fried, not a place.", fact: "Unlike a French omelet, a frittata is cooked slowly, often finished in the oven, and is never folded." },
+      { label: "Baked Alaska", correctSlot: "S3", logicNote: "Baked Alaska is named after Alaska and its meringue is made of egg whites, but it is a dessert, not something served at brunch.", fact: "Baked Alaska is said to have been named at Delmonico's in New York in 1867 to celebrate the purchase of Alaska, and its meringue shields the ice cream from the oven's heat." },
+      { label: "Denver Omelet", correctSlot: "S4", logicNote: "A Denver omelet is served at brunch, named after Denver, and made of eggs.", fact: "The Denver omelet, ham, onion and green pepper folded into eggs, was long served between two slices of toast as the Denver sandwich." },
+      { label: "Hash Browns", correctSlot: null },
+      { label: "Buffalo Wings", correctSlot: null },
+      { label: "Custard", correctSlot: null },
+      { label: "Hammock", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Baby Animal + Also a Verb + Means a Young or New Person",
+    difficultyEstimate: 37,
+    labels: { A: "A Baby Animal", B: "Also a Verb", C: "Means a Young or New Person" },
+    tiles: [
+      { label: "Fawn", correctSlot: "S1", logicNote: "A fawn is a baby deer and to fawn is to flatter, but fawn does not mean a young or new person.", fact: "Fawn as a verb comes from an Old English word for rejoicing and originally described a dog wagging its tail, not a deer." },
+      { label: "Fledgling", correctSlot: "S2", logicNote: "A fledgling is a baby bird just learning to fly and also a newcomer who is just starting out, but fledgling is not a verb.", fact: "A fledgling bird often spends several days hopping around on the ground while its parents keep feeding it, which is why wildlife rescuers say to leave them alone." },
+      { label: "Squirt", correctSlot: "S3", logicNote: "You can squirt water and call a small kid a little squirt, but a squirt is not a baby animal.", fact: "Squirt entered English in the 1400s as a word for a thin jet of liquid, and the nickname for a pint-sized upstart came along about 400 years later." },
+      { label: "Kid", correctSlot: "S4", logicNote: "A kid is a baby goat, to kid is to joke, and a kid is a young person.", fact: "Kid has meant a young goat since the 1200s and was only slang for a child until around 1900, when it became standard English." },
+      { label: "Piglet", correctSlot: null },
+      { label: "Hound", correctSlot: null },
+      { label: "Junior", correctSlot: null },
+      { label: "Wrench", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2027-01-01",
+  theme: "New Year's Week",
+  easy: {
+    title: "A Hot Beverage + Helps You Wake Up + Comes From a Bean",
+    difficultyEstimate: 80,
+    labels: { A: "A Hot Beverage", B: "Helps You Wake Up", C: "Comes From a Bean" },
+    tiles: [
+      { label: "Green Tea", correctSlot: "S1", logicNote: "Green tea is a hot drink with enough caffeine to wake you up, but it comes from leaves, not a bean.", fact: "Tea is the most consumed drink in the world after water, and green and black tea come from the very same plant." },
+      { label: "Cocoa", correctSlot: "S2", logicNote: "Cocoa is a hot drink made from cocoa beans, but it is a bedtime comfort, not a wake-up call.", fact: "The Aztecs drank chocolate as a bitter, spiced beverage, and sugar was only added after it reached Europe." },
+      { label: "Cold Brew", correctSlot: "S3", logicNote: "Cold brew comes from coffee beans and delivers a caffeine jolt, but it is served cold.", fact: "Cold brew steeps grounds in cold water for 12 to 24 hours, which pulls out less acid than hot brewing and gives a smoother cup." },
+      { label: "Espresso", correctSlot: "S4", logicNote: "Espresso is hot, comes from coffee beans, and is the classic morning wake-up.", fact: "Espresso means pressed out in Italian, and a shot is made by forcing hot water through finely ground coffee in about 25 to 30 seconds." },
+      { label: "Warm Milk", correctSlot: null },
+      { label: "Alarm Clock", correctSlot: null },
+      { label: "Tofu", correctSlot: null },
+      { label: "Snowball", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Yoga Pose + An Animal + Also a Verb",
+    difficultyEstimate: 50,
+    labels: { A: "A Yoga Pose", B: "An Animal", C: "Also a Verb" },
+    tiles: [
+      { label: "Cobra", correctSlot: "S1", logicNote: "Cobra is a classic yoga pose and a snake, but cobra is not a verb.", fact: "In the traditional twelve-step sun salutation, cobra is the backbend that comes right after the low push-up position." },
+      { label: "Chair", correctSlot: "S2", logicNote: "Chair is a yoga pose and you can chair a meeting, but a chair is not an animal.", fact: "Chair pose is called utkatasana in Sanskrit, which translates roughly as fierce or powerful pose, with no chair in the name at all." },
+      { label: "Wolf", correctSlot: "S3", logicNote: "A wolf is an animal and you can wolf down a meal, but there is no wolf pose in yoga.", fact: "A wolf can eat around 20 pounds of meat in a single sitting, which is where wolfing down a meal comes from." },
+      { label: "Cow", correctSlot: "S4", logicNote: "Cow is the arching half of the cat-cow yoga sequence, a farm animal, and a verb meaning to intimidate.", fact: "In the cat-cow warm-up, cow is the half where the belly drops and the chest lifts on an inhale, and it is often the first backbend a beginner learns." },
+      { label: "Warrior", correctSlot: null },
+      { label: "Panda", correctSlot: null },
+      { label: "Whisper", correctSlot: null },
+      { label: "Suitcase", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Describes Wine + Describes Humor + Describes Weather",
+    difficultyEstimate: 37,
+    labels: { A: "Describes Wine", B: "Describes Humor", C: "Describes Weather" },
+    tiles: [
+      { label: "Sparkling", correctSlot: "S1", logicNote: "Wine can be sparkling and so can wit, but nobody calls the weather sparkling.", fact: "Sparkling wine gets its fizz from a second fermentation inside the bottle, and one bottle of champagne holds roughly 49 million bubbles." },
+      { label: "Crisp", correctSlot: "S2", logicNote: "A white wine can be crisp and so can an autumn day, but humor is not called crisp.", fact: "When wine lovers call a white crisp they mean it has bright acidity, the same quality that makes a cold glass taste refreshing." },
+      { label: "Biting", correctSlot: "S3", logicNote: "Humor can be biting and so can a cold wind, but wine is not described as biting.", fact: "Wind chill, the measure of how biting the cold feels on skin, was first worked out by two explorers in Antarctica in the 1940s." },
+      { label: "Dry", correctSlot: "S4", logicNote: "Dry describes a wine with little sugar, a deadpan sense of humor, and a day without rain.", fact: "Champagne labels are famously backward: a bottle marked brut is drier than one marked extra dry." },
+      { label: "Corny", correctSlot: null },
+      { label: "Muggy", correctSlot: null },
+      { label: "Fruity", correctSlot: null },
+      { label: "Red", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2026-12-31",
+  theme: "New Year's Week",
+  easy: {
+    title: "Hangs on a Wall + Has Numbers + Has Pictures",
+    difficultyEstimate: 80,
+    labels: { A: "Hangs on a Wall", B: "Has Numbers", C: "Has Pictures" },
+    tiles: [
+      { label: "Clock", correctSlot: "S1", logicNote: "A clock hangs on a wall and has numbers, but it has no pictures.", fact: "The first mechanical clocks in medieval Europe had no faces or hands at all and simply rang a bell to mark the hours." },
+      { label: "Family Photo", correctSlot: "S2", logicNote: "A family photo hangs on a wall and is a picture, but it has no numbers.", fact: "The first photograph to capture a person was taken in Paris in 1838, a man who stood still long enough to have his shoes shined." },
+      { label: "Postage Stamp", correctSlot: "S3", logicNote: "A postage stamp has a number for its value and a picture, but it does not hang on a wall.", fact: "The first adhesive postage stamp, Britain's Penny Black of 1840, carried a portrait of Queen Victoria but no country name, a tradition British stamps keep to this day." },
+      { label: "Calendar", correctSlot: "S4", logicNote: "A calendar hangs on a wall, has numbers for the dates, and has a picture for every month.", fact: "The calendar we hang today was introduced in 1582, and the switch skipped ten days so that October 4 was followed by October 15." },
+      { label: "Mirror", correctSlot: null },
+      { label: "Ruler", correctSlot: null },
+      { label: "Cartoon", correctSlot: null },
+      { label: "Bucket", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Famous Writer + From Scotland + A Common Word",
+    difficultyEstimate: 50,
+    labels: { A: "A Famous Writer", B: "From Scotland", C: "A Common Word" },
+    tiles: [
+      { label: "Walter Scott", correctSlot: "S1", logicNote: "Walter Scott was a famous writer from Scotland, but his name is not a common word.", fact: "Edinburgh's Waverley railway station is named after Walter Scott's novels, making it the only station in the world named for a work of fiction." },
+      { label: "Frost", correctSlot: "S2", logicNote: "Robert Frost was a famous writer and frost is a common word, but he was from New England, not Scotland.", fact: "Robert Frost recited a poem at John F. Kennedy's 1961 inauguration, the first poet ever to do so at a presidential swearing-in." },
+      { label: "Kilt", correctSlot: "S3", logicNote: "A kilt is from Scotland and kilt is a common word, but it is not a writer.", fact: "The word kilt comes from an old Scandinavian verb meaning to tuck up, describing how the pleated cloth was gathered at the waist." },
+      { label: "Burns", correctSlot: "S4", logicNote: "Robert Burns was a famous writer from Scotland, and burns is a common word.", fact: "Robert Burns sent Auld Lang Syne to a Scottish song collection in 1788, and it became the song the world sings at midnight on New Year's Eve." },
+      { label: "Shakespeare", correctSlot: null },
+      { label: "William Wallace", correctSlot: null },
+      { label: "Ocean", correctSlot: null },
+      { label: "Hemingway", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Can Follow 'Mid' + Can Follow 'Over' + Can Follow 'Week'",
+    difficultyEstimate: 38,
+    labels: { A: "Can Follow 'Mid'", B: "Can Follow 'Over'", C: "Can Follow 'Week'" },
+    tiles: [
+      { label: "Size", correctSlot: "S1", logicNote: "Size gives midsize and oversize, but weeksize is not a word.", fact: "The EPA sorts cars into size classes by interior volume, and a midsize car has between 110 and 119 cubic feet of passenger and cargo space." },
+      { label: "Day", correctSlot: "S2", logicNote: "Day gives midday and weekday, but there is no overday.", fact: "Midday, when the sun stands highest, is called solar noon, and it rarely lands at exactly 12:00 on the clock." },
+      { label: "Long", correctSlot: "S3", logicNote: "Long gives overlong and weeklong, but midlong is not a word.", fact: "The word long has barely changed since Old English, where it was spelled lang, the form that survives in Scots and in Auld Lang Syne." },
+      { label: "Night", correctSlot: "S4", logicNote: "Night works all three ways: midnight, overnight, and weeknight.", fact: "On the 24-hour clock midnight is written 00:00 and counts as the first moment of the new day, which is why the year turns over at that instant." },
+      { label: "Time", correctSlot: null },
+      { label: "End", correctSlot: null },
+      { label: "Town", correctSlot: null },
+      { label: "Coat", correctSlot: null }
+    ]
+  }
+},
+  {
   date: "2026-12-30",
   theme: "New Year's Week",
   easy: {
