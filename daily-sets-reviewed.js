@@ -576,18 +576,18 @@ window.COMMON_GROUND_DAILY_SETS = [
     ]
   },
   medium: {
-    title: "Named After a Real Person + A Food or Drink + Also a Last Name",
+    title: "Named After a Real Person + A Food or Drink + A Brand Name",
     difficultyEstimate: 50,
-    labels: { A: "Named After a Real Person", B: "A Food or Drink", C: "Also a Last Name" },
+    labels: { A: "Named After a Real Person", B: "A Food or Drink", C: "A Brand Name" },
     tiles: [
-      { label: "Caesar Salad", correctSlot: "S1", logicNote: "Caesar salad is named after restaurateur Caesar Cardini and it is a food, but Caesar Salad is not anybody's last name.", fact: "Caesar salad was invented in Tijuana, Mexico, in the 1920s by Caesar Cardini, an Italian immigrant restaurateur, and has nothing to do with Julius Caesar." },
-      { label: "Washington", correctSlot: "S2", logicNote: "Washington is named after George Washington and it is also a common last name, but it is not a food or drink.", fact: "Washington is the only US state named after a president, and the capital city was named for him while he was still in office." },
-      { label: "Curry", correctSlot: "S3", logicNote: "Curry is a food and Curry is a familiar last name, but the dish is not named after any person.", fact: "The word curry comes from the Tamil word kari, and the first known English recipe for it appeared in Hannah Glasse's 1747 cookbook The Art of Cookery." },
-      { label: "Guinness", correctSlot: "S4", logicNote: "Guinness is named after brewer Arthur Guinness, it is a drink, and Guinness is also a last name.", fact: "Arthur Guinness signed a 9,000-year lease on his Dublin brewery in 1759 for 45 pounds a year." },
+      { label: "Caesar Salad", correctSlot: "S1", logicNote: "Caesar salad is named after a real person and it is a food, but it is a dish anyone can make, not a brand.", fact: "Caesar salad is not named after Julius Caesar: it was invented in Tijuana, Mexico, in the 1920s by Caesar Cardini, an Italian immigrant restaurateur." },
+      { label: "Disney", correctSlot: "S2", logicNote: "Disney is named after Walt Disney and it is a brand name, but it is not a food or drink.", fact: "Walt Disney himself was the voice of Mickey Mouse for nearly two decades, from 1928 until 1947." },
+      { label: "Pepsi", correctSlot: "S3", logicNote: "Pepsi is a drink and a brand name, but it is not named after a person.", fact: "Pepsi takes its name from dyspepsia, the medical word for indigestion, which its inventor claimed the drink could relieve." },
+      { label: "Guinness", correctSlot: "S4", logicNote: "Guinness is named after brewer Arthur Guinness, it is a drink, and it is a brand name.", fact: "Arthur Guinness signed a 9,000-year lease on his Dublin brewery in 1759 for 45 pounds a year." },
       { label: "America", correctSlot: null },
-      { label: "Pennsylvania", correctSlot: null },
+      { label: "Braille", correctSlot: null },
       { label: "Taco", correctSlot: null },
-      { label: "Fox", correctSlot: null }
+      { label: "Nike", correctSlot: null }
     ]
   },
   hard: {
