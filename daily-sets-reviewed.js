@@ -576,18 +576,18 @@ window.COMMON_GROUND_DAILY_SETS = [
     ]
   },
   medium: {
-    title: "Big Moment on Christmas Day + A King or Emperor + Lived in England",
+    title: "Named After a Real Person + A Food or Drink + Also a Last Name",
     difficultyEstimate: 50,
-    labels: { A: "Big Moment on Christmas Day", B: "A King or Emperor", C: "Lived in England" },
+    labels: { A: "Named After a Real Person", B: "A Food or Drink", C: "Also a Last Name" },
     tiles: [
-      { label: "Charlemagne", correctSlot: "S1", logicNote: "Charlemagne was crowned emperor on Christmas Day in the year 800, but his realm was in continental Europe, not England.", fact: "Charlemagne was crowned by Pope Leo III in St. Peter's Basilica in Rome, and some accounts say the coronation took him by surprise." },
-      { label: "Isaac Newton", correctSlot: "S2", logicNote: "Isaac Newton was born on Christmas Day and lived in England, but he was a scientist, not a king or emperor.", fact: "Newton's Christmas birthday is by the old Julian calendar; by the modern calendar it falls on January 4." },
-      { label: "Henry VIII", correctSlot: "S3", logicNote: "Henry VIII was a king who lived in England, but no famous moment of his life fell on Christmas Day.", fact: "Henry VIII was an accomplished composer, though the popular claim that he wrote 'Greensleeves' is almost certainly a myth." },
-      { label: "William the Conqueror", correctSlot: "S4", logicNote: "William the Conqueror was crowned King of England on Christmas Day 1066 and ruled from there.", fact: "William's Christmas coronation at Westminster Abbey set a precedent: every coronation of an English or British monarch since then has taken place there." },
-      { label: "George Washington", correctSlot: null },
-      { label: "Napoleon", correctSlot: null },
-      { label: "Jane Austen", correctSlot: null },
-      { label: "Santa Claus", correctSlot: null }
+      { label: "Caesar Salad", correctSlot: "S1", logicNote: "Caesar salad is named after restaurateur Caesar Cardini and it is a food, but Caesar Salad is not anybody's last name.", fact: "Caesar salad was invented in Tijuana, Mexico, in the 1920s by Caesar Cardini, an Italian immigrant restaurateur, and has nothing to do with Julius Caesar." },
+      { label: "Washington", correctSlot: "S2", logicNote: "Washington is named after George Washington and it is also a common last name, but it is not a food or drink.", fact: "Washington is the only US state named after a president, and the capital city was named for him while he was still in office." },
+      { label: "Curry", correctSlot: "S3", logicNote: "Curry is a food and Curry is a familiar last name, but the dish is not named after any person.", fact: "The word curry comes from the Tamil word kari, and the first known English recipe for it appeared in Hannah Glasse's 1747 cookbook The Art of Cookery." },
+      { label: "Guinness", correctSlot: "S4", logicNote: "Guinness is named after brewer Arthur Guinness, it is a drink, and Guinness is also a last name.", fact: "Arthur Guinness signed a 9,000-year lease on his Dublin brewery in 1759 for 45 pounds a year." },
+      { label: "America", correctSlot: null },
+      { label: "Pennsylvania", correctSlot: null },
+      { label: "Taco", correctSlot: null },
+      { label: "Fox", correctSlot: null }
     ]
   },
   hard: {
