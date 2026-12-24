@@ -1296,6 +1296,15 @@
       .top-row { gap: 7px; }
       .top-action { min-width: 61px; padding: 7px 9px; font-size: 0.67rem; }
     }
+    .also-daily { text-align: center; margin: 18px 0 0; font-size: 0.84rem; line-height: 1.4; }
+    .also-daily a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 16px 6px 12px; color: #475569; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+    .also-daily a:hover { color: #162033; border-color: #b9ad97; }
+    .also-daily a:focus-visible { outline: 2px solid #475569; outline-offset: 3px; }
+    .also-daily svg { width: 24px; height: 24px; flex: none; }
+    .also-daily.quiet a { border-color: transparent; background: none; color: #6b4a2f; }
+    .also-daily.quiet a:hover { color: #4f311e; text-decoration: underline; text-underline-offset: 3px; }
+    .also-daily.quiet strong { color: #4f311e; }
+    .also-daily strong { color: #162033; font-weight: 700; }
     .business-contact { text-align: center; margin: 16px 0 8px; font-size: 0.8rem; line-height: 1.5; }
     .business-contact a { color: #475569; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 10px 8px; }
     .business-contact a:hover { color: #162033; }
@@ -1375,6 +1384,7 @@
     </section>
   </div>
 
+  <div class="also-daily"><a href="/regatta/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.2 3v12.6H3.6C6 8.700 8 5 11.200 3z" fill="#e5322d"/><path d="M12.700 5.400c4.200 3.600 5.700 6.500 6.700 10.200h-6.700z" fill="#f2b81f"/><path d="M2.800 17.200h18.400l-2.300 3.800H5.200z" fill="#162033"/></svg><span><strong>Ghost Regatta</strong>, a quick daily boat race</span></a></div>
   <footer class="business-contact"><a href="/puzzles/">Past puzzles &amp; answers</a> <span aria-hidden="true">·</span> <a href="mailto:robert@hartfordnoodles.com?subject=Common%20Ground%20Business%20Inquiry">Business &amp; acquisition inquiries</a></footer>
 
   <div class="modal-overlay" id="tile-info-modal" hidden>
@@ -1406,6 +1416,7 @@
         <button id="launch-play" class="launch-primary">Play</button>
         <button id="launch-how" class="launch-secondary">How To Play</button>
       </div>
+      <div class="also-daily quiet"><a href="/regatta/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.2 3v12.6H3.6C6 8.700 8 5 11.200 3z" fill="#e5322d"/><path d="M12.700 5.400c4.200 3.600 5.700 6.500 6.700 10.200h-6.700z" fill="#f2b81f"/><path d="M2.800 17.200h18.400l-2.300 3.800H5.200z" fill="#162033"/></svg><span>Also daily: <strong>Ghost Regatta</strong></span></a></div>
       <div class="business-contact"><a href="mailto:robert@hartfordnoodles.com?subject=Common%20Ground%20Business%20Inquiry">Business &amp; acquisition inquiries</a></div>
       <div class="launch-meta">
         <div class="launch-date" id="launch-date">March 13, 2026</div>
