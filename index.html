@@ -1296,6 +1296,21 @@
       .top-row { gap: 7px; }
       .top-action { min-width: 61px; padding: 7px 9px; font-size: 0.67rem; }
     }
+    .race-card { display: block; overflow: hidden; border: 2px solid #0d2536; border-radius: 18px; background: #0d2536; color: #fffdf6; text-decoration: none; text-align: left; box-shadow: 0 8px 20px rgba(13, 37, 54, 0.22); transition: transform 160ms ease, box-shadow 160ms ease; -webkit-tap-highlight-color: transparent; }
+    .race-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(13, 37, 54, 0.3); }
+    .race-card:active { transform: scale(0.985); }
+    .race-card:focus-visible { outline: 3px solid #e5322d; outline-offset: 3px; }
+    .race-pic { position: relative; display: block; aspect-ratio: 880 / 300; overflow: hidden; background: #2676a7; }
+    .race-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .race-words .race-tag { color: #ffd51f; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.02em; }
+    .race-body { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 13px 14px; }
+    .race-words { display: grid; gap: 2px; min-width: 0; }
+    .race-words strong { font-size: 1.1rem; line-height: 1.15; font-weight: 900; font-style: italic; }
+    .race-words span { font-size: 0.8rem; line-height: 1.3; color: #c9dae6; }
+    .race-go { flex: none; padding: 11px 17px; border-radius: 999px; background: #e5322d; color: #fff; font-size: 0.95rem; font-weight: 900; white-space: nowrap; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2); }
+    .race-card:hover .race-go { background: #f04540; }
+    @media (prefers-reduced-motion: no-preference) { .race-card.in .race-pic img { animation: raceIn 900ms cubic-bezier(0.2, 0.8, 0.2, 1); } @keyframes raceIn { from { transform: translateX(-9%) scale(1.2); } to { transform: none; } } }
+    @media (prefers-reduced-motion: reduce) { .race-card { transition: none; } }
     .also-daily { text-align: center; margin: 18px 0 0; font-size: 0.84rem; line-height: 1.4; }
     .also-daily a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 16px 6px 12px; color: #475569; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
     .also-daily a:hover { color: #162033; border-color: #b9ad97; }
@@ -1557,6 +1572,10 @@
         <div class="difficulty-kicker">Common Ground Estimate</div>
         <div class="difficulty-grid" id="daily-complete-difficulty-grid"></div>
       </div>
+      <a class="race-card" href="/regatta/" data-race-card>
+        <span class="race-pic"><img alt="" width="880" height="300"></span>
+        <span class="race-body"><span class="race-words"><span class="race-tag"></span><strong>Can you outrun the ghost?</strong><span class="race-sub">Ghost Regatta, a new race every day.</span></span><span class="race-go">Race now</span></span>
+      </a>
       <div class="modal-actions">
         <button id="daily-complete-stats">View Stats</button>
         <button id="daily-complete-share" class="modal-primary">Challenge a Friend</button>
@@ -1579,6 +1598,10 @@
         <div class="difficulty-kicker">Common Ground Estimate</div>
         <div class="difficulty-grid" id="hard-missed-difficulty-grid"></div>
       </div>
+      <a class="race-card" href="/regatta/" data-race-card>
+        <span class="race-pic"><img alt="" width="880" height="300"></span>
+        <span class="race-body"><span class="race-words"><span class="race-tag"></span><strong>Can you outrun the ghost?</strong><span class="race-sub">Ghost Regatta, a new race every day.</span></span><span class="race-go">Race now</span></span>
+      </a>
       <div class="modal-actions">
         <button id="hard-missed-stats">View Stats</button>
         <button id="hard-missed-share" class="modal-primary">Challenge a Friend</button>
@@ -1592,6 +1615,32 @@
 
   <script src="daily-sets-reviewed.js"></script>
   <script src="app.js?v=20261015a"></script>
+  <script>
+  // Ghost Regatta card in the end-of-day pop-ups: today's scenery, and a nod to anyone already on a streak
+  (function () {
+    var plan = "FCBDDCGHCAACBCCAABDDABDBCABDAACABCBBADADDCACBBBCAADIADDDBABDCDCABBCBCCDADCABADBBBBJCBAACAADABKABCDBDDBCBACAADCABACCCDABCACBDBCADABCADCACCACABAABCDCBBDDBCBCDCACDAABABBDCDDCDDACAADACBBCDCADDBDALAADDABACDDCDBBCACBBABAABBCCBDDACBCBCCABABDCBACDDDACDBDABAAABAABDBDBAAABABCBBBABACADACCCCADABBADDDBADDACCDBBBBCABBBCADAMAAADCDADBCCBBAAABBAABADANDCBABADCCDBBBAABDBDBABBDDCABEFCCDCBGHBCBAADACDDBBDCBABBBBDDDBDBCDDCBDCDADCBCBACDIBAAACABABBAACDCADCBDDCBDCBCDCBBJBBCDDDACBDBDDCDDDCDDCBACBDACAKBAADCABBACAABDBDDBBDBDCDCCBCACBCDBACADBCACCACCCACDADCDBCCACDBACDBCCBDCADADCAABLCDBBCCAABBCBCABBDADCCCBADBCBCBADCAABDDCCDABABBACABACCBDDDDCCCADABBBBDCABCDDACCABDDDACCCDCADCCADAADAABCAAAABAACBCADABBAMCABBCDBBDDDBCCDCADAAABNBCCDDDDDADCADABCBCCDAABABADCCA";
+    var kinds = { A: ["tropics", "Tropics"], B: ["new-england", "New England"], C: ["canyon", "Red Canyon"], D: ["arctic", "Arctic"], E: ["christmas-eve", "Christmas Eve"], F: ["christmas", "North Pole"], G: ["new-years-eve", "New Year\u2019s Eve"], H: ["new-years-day", "New Year\u2019s Day"], I: ["valentines", "Valentine\u2019s Day"], J: ["st-patricks", "St. Patrick\u2019s Day"], K: ["easter", "Easter"], L: ["july-4", "Fourth of July"], M: ["halloween", "Halloween"], N: ["thanksgiving", "Thanksgiving"] };
+    var send = function (name, place) { if (typeof window.gtag === "function") window.gtag("event", name, { placement: place, transport_type: "beacon" }); };
+    document.querySelectorAll("[data-race-card]").forEach(function (card) {
+      var modal = card.closest(".modal-overlay"), place = modal.id, img = card.querySelector("img");
+      var fill = function () {
+        var d = new Date(), today = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5), k = kinds[plan[today - 358]] || kinds.A, run = [];
+        try { run = (localStorage.getItem("gr.streak") || "").split(",").map(Number); } catch (e) {}
+        img.onerror = function () { card.querySelector(".race-pic").style.display = "none"; };
+        img.src = "/regatta/go/today-" + k[0] + ".jpg";
+        card.querySelector(".race-tag").textContent = "Today: " + k[1];
+        if (run[0] === today) { card.querySelector("strong").textContent = "Beat your own ghost"; card.querySelector(".race-sub").textContent = "You raced today. Go shave off a second."; card.querySelector(".race-go").textContent = "Race again"; }
+        else if (run[0] === today - 1 && run[1] > 1) { card.querySelector("strong").textContent = "Keep your " + run[1] + "-day race streak"; card.querySelector(".race-sub").textContent = "Today\u2019s Ghost Regatta course is ready."; }
+      };
+      var shown = false, look = function () {
+        if (modal.hidden) { shown = false; card.classList.remove("in"); return; }
+        if (shown) return; shown = true; fill(); card.classList.add("in"); send("regatta_card_shown", place);
+      };
+      new MutationObserver(look).observe(modal, { attributes: true, attributeFilter: ["hidden"] }); look();
+      card.addEventListener("click", function () { send("regatta_card_click", place); });
+    });
+  })();
+  </script>
   </body>
   </html>
 
