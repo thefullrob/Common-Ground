@@ -388,7 +388,7 @@ function hoverGoal(C){const r=new JetRace(C);let n=0;while(!r.over&&n++<12000)r.
 function targetOf(C){const r=new Race(C);let n=0;while(!r.over&&n++<12000)r.step({auto:true});return Math.ceil(r.b[0].fin/60*1.06)*60}
 
 // The lead rival finishes right on the time that opens the next ride; the second one runs a bit behind it
-function traceOf(C,v){const K='tr'+v;if(!C[K]){const r=raceOf(C,v),t=[];r.b.length=1;let n=0;while(!r.over&&n++<12000){r.step({auto:true});if(r.f>=0)t.push(r.b[0].prog)}const m=r.b[0];C[K]={tr:t,total:m.fin+adj(m)}}return C[K]}
+function traceOf(C,v){const K='tr'+v;if(!C[K]){const r=raceOf(C,v),t=[];r.b.length=1;let n=0;while(!r.over&&n++<12000){r.step({auto:true});if(r.f>=0)t.push(r.b[0].prog)}const m=r.b[0];if(!m.fin){t.length=0;for(let i=0;i<=3300;i++)t.push(LAPS*C.N*i/3300);m.fin=3300}C[K]={tr:t,total:m.fin+adj(m)}}return C[K]}
 const toughGlide=C=>Math.round((traceOf(C,3).total-120)*.97/60)*60;
 function paceRace(r,goal){r.b.length=3;r.pace={tr:traceOf(r.C,r.veh).tr,T:[0,goal,Math.round(goal*1.05)]};r.b[1].skill=r.b[2].skill=1;return r}
 // Where you placed, by the clock. A rival that kept to its pace is held to its exact time
@@ -836,11 +836,11 @@ function addBoard(v,list){const m=new Map();for(const[n,f]of[...readBoard(v),...
 const others=v=>readBoard(v).filter(e=>norm(e[0])!==norm(myName()));
 let live={},lbWait=0;const lbOn=()=>own&&!!LB.url&&!!LB.key,lbKey=()=>C.day+'-'+veh;
 function player(){let p=store.get('player');if(!/^[0-9a-f-]{36}$/.test(p||'')){const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;p=[...b].map(v=>v.toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');store.set('player',p)}return p}
-async function lbCall(fn,args){if(!lbOn())return;const k=lbKey(),ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
-  try{const a=await fetch(LB.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:LB.key},body:JSON.stringify({p_day:C.day,p_veh:veh,p_player:player(),...args})});if(!a.ok)throw new Error(a.status);const j=await a.json();if(j&&Array.isArray(j.rows)){live[k]={...j,at:Date.now()};if(k===lbKey()&&mode!=='race')drawBoard()}}
+async function lbCall(fn,args,alt){if(!lbOn())return;const k=lbKey(),ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
+  try{const a=await fetch(LB.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:LB.key},body:JSON.stringify({p_day:C.day,p_veh:veh,p_player:player(),...args})});if(a.status===404&&alt)return await alt();if(!a.ok)throw new Error(a.status);const j=await a.json();if(j&&Array.isArray(j.rows)){live[k]={...j,at:Date.now()};if(k===lbKey()&&mode!=='race')drawBoard()}}
   catch(e){console.warn('Leaderboard is unavailable',e.message)}finally{clearTimeout(t)}}
 // Send today's best (again if an earlier try failed or the name changed), otherwise just refresh
-function syncBoard(){if(!lbOn()||C.day>today||trial)return;const k=lbKey();if(best&&C.day===today){const tag=k+':'+best.frames+':'+myName();if(live[k]?.tag!==tag||!live[k])return lbCall('regatta_submit',{p_name:myName().replace(/[^A-Za-z0-9 ]/g,''),p_frames:best.frames}).then(()=>{if(live[k])live[k].tag=tag})}
+function syncBoard(){if(!lbOn()||C.day>today||trial)return;const k=lbKey();if(best&&C.day===today){const tag=k+':'+best.frames+':'+myName();if(live[k]?.tag!==tag||!live[k]){const sent={p_name:myName().replace(/[^A-Za-z0-9 ]/g,''),p_frames:best.frames};best.name=myName();return lbCall('regatta_race',{...sent,p_code:ghostCode()},()=>lbCall('regatta_submit',sent)).then(()=>{if(live[k])live[k].tag=tag})}}
   if(!live[k]||Date.now()-live[k].at>20000)lbCall('regatta_board',{})}
 let tab='ride';const NAMES=['Sailboat','Jet ski','Hoverboard','Hang glider'];
 function drawBoard(){const mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},day=isToday()&&!(friend&&mode==='menu'),all=day&&tab==='all',G=!trial&&lbOn()?live[lbKey()]:null;
@@ -848,6 +848,7 @@ function drawBoard(){const mk=(t,x,c)=>{const e=document.createElement(t);if(x)e
   if(all){const n=dayRuns().filter(Boolean).length;rows=(total?.rows||[]).map(e=>({n:e.n,name:e.name,f:+e.frames,me:e.me}));line=total?.rank?"You're "+place(total.rank)+' of '+total.total+'. Your four best times, added up.':n===4?'Your total is '+fmt(dayRuns().reduce((t,g)=>t+g.frames,0))+'.':"You've done "+n+' of 4 rides. Finish all four to get on this board.'}
   else if(G){rows=G.rows.map(e=>({n:e.n,name:e.name,f:+e.frames,me:e.me}));line=G.rank?"You're "+place(G.rank)+' of '+G.total+'.':G.total?'Race to get on the board.':'Nobody has raced yet. Be the first!'}
   else{const L=others(veh).map(e=>({name:e[0],f:e[1]}));if(best)L.push({name:myName(),f:best.frames,me:1});L.sort((a,b)=>a.f-b.f);rows=L.map((e,i)=>({...e,n:i+1}));if(rows.length<2&&best)line='Text your result to friends. Everyone who races back shows up here.'}
+  if(rows.some(e=>e.me&&e.name==='Racer')&&norm(myName())!=='racer')line+=' That name can\'t go on the board, so you show up as Racer.';
   const w=day&&!all&&champs[veh];
   for(const d of document.querySelectorAll('.board')){d.replaceChildren();if(trial||(!rows.length&&!line&&!all))continue;d.append(mk('h3',C.day===today?"Today's leaderboard":'Leaderboard'));
     if(day){const t=mk('div','','tabs');for(const[k,x]of[['ride',NAMES[veh]],['all','All four combined']]){const b=mk('button',x);b.setAttribute('aria-pressed',tab===k);b.onclick=()=>{tab=k;drawBoard();if(k==='all')syncTotal()};t.append(b)}d.append(t)}
