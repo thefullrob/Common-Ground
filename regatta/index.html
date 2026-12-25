@@ -43,7 +43,8 @@ button{cursor:pointer}
 #pausedW{position:fixed;inset:0;background:#0d2536aa;z-index:4}
 #pl{left:14px}#pr{right:14px}
 #fire{position:absolute;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));width:88px;height:88px;margin-left:-44px;border-radius:50%;border:4px solid var(--sail);background:var(--red);color:#fff;pointer-events:auto;font:italic 800 21px/1 "Barlow Condensed",sans-serif;touch-action:none;padding:0}
-#fire b{display:block;font-size:30px}#fire.empty{opacity:.45}#fire[hidden],.done .pad,.done #fire,.done #pauseB{display:none}
+#fire b{display:block;font-size:30px}#fire.empty{opacity:.45}#nameE{color:#c4201a;font-weight:700;margin:6px 0 0}#name[aria-invalid]{border-color:#c4201a;box-shadow:0 0 0 3px #e5322d44}#name::placeholder{font-size:17px}
+#fire[hidden],.done .pad,.done #fire,.done #pauseB{display:none}
 #res button,#res input,#res textarea{transition:opacity .25s}#res.wait button,#res.wait input,#res.wait textarea{visibility:hidden;opacity:0}
 .wide .pad{width:calc(50% - 22px);max-width:none}.hop #fire{left:16px;right:16px;margin:0;width:auto;height:84px;bottom:calc(138px + env(safe-area-inset-bottom));border-radius:24px;font-size:36px;background:#e5322dd9}.hop #hint{bottom:calc(236px + env(safe-area-inset-bottom))}
 @media(max-height:500px){.wide .pad{width:26%}.hop #fire{left:calc(26% + 34px);right:calc(26% + 34px);height:104px;bottom:calc(22px + env(safe-area-inset-bottom));background:#e5322d99}.hop #hint{bottom:calc(142px + env(safe-area-inset-bottom))}}
@@ -78,10 +79,10 @@ input{width:100%;height:48px;border:2px solid var(--ink);border-radius:12px;back
   <h2 id="cname"></h2><p id="cinfo"></p>
   <div id="chal" hidden><b id="chalT"></b><span id="chalS"></span></div>
   <div id="garage" role="group" aria-label="Choose your ride"></div>
-  <label>Name on your ghost<input id="name" maxlength="10" autocomplete="off" placeholder="Captain"></label>
+  <label>Your name or initials<input id="name" maxlength="10" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-describedby="nameE" placeholder="So friends know whose ghost it is"></label><p id="nameE" role="alert" hidden></p>
   <button class="go" id="start">Race</button>
   <div class="board"></div>
-  <button class="plain" id="skip" style="width:100%" hidden>Skip to today's race</button>
+  <button class="plain" id="skip" style="width:100%" hidden>See all four rides</button>
   <button class="plain" id="pasteB" style="width:100%">I have a ghost link</button>
   <div id="pasteW" hidden><label style="margin-top:10px">Paste the text your friend sent<input id="paste" autocomplete="off"></label><p id="pasteE" role="status"></p></div>
   <p style="text-align:center;margin:12px 0 0;font-size:16px"><a href="/" style="color:inherit;display:inline-block;padding:8px">Today's Common Ground puzzle</a></p>
@@ -93,6 +94,7 @@ input{width:100%;height:48px;border:2px solid var(--ink);border-radius:12px;back
   <button class="go" id="ride" hidden>Ride the jet ski</button>
   <button class="go" id="share">Text my ghost to a friend</button>
   <div id="shareW" hidden><label style="margin-top:10px"><span id="shareM"></span><input id="shareT" readonly></label></div>
+  <button class="go" id="next" hidden>Play all four rides</button>
   <button class="go alt" id="again">Race again</button>
   <button class="plain" id="home" style="width:100%">Back to start</button>
 </section>
@@ -816,7 +818,7 @@ function finish(){$('hud').classList.add('done');ptr.clear();steer();const me=ra
   if(friend){const d=friend.frames-F;h=d>0?'You beat '+friend.name+'!':d<0?friend.name+' is still ahead':'Dead heat with '+friend.name;i=(d?(Math.abs(d)/60).toFixed(2)+'s '+(d>0?'faster':'slower')+' than '+friend.name+'. ':'')+i}
   if(veh===3)i=(me.miss?me.miss+(me.miss===1?' missed hoop':' missed hoops')+' added '+me.miss*3+' seconds. ':'You made every hoop! ')+(me.bon===120?'Bullseye landing, 2 seconds off! ':me.bon?'Good landing, 1 second off. ':'')+i;
   const goal=base.goal[veh+1],won=!top&&!had&&unlocked(veh+1);if(won){h=RIDES[veh+1]+' unlocked!';i='You beat '+clock(goal)+'. '+i}else if(!had&&!friend)i+=' Beat '+clock(goal)+' to win '+PRIZE[veh+1]+', you were '+((F-goal)/60).toFixed(2)+'s off.';
-  drawBoard();syncBoard();setTimeout(readyLink,1200);$('n2').hidden=!!$('name').value;$('name2').value='';$('ride').hidden=top||!!friend||!unlocked(veh+1);$('ride').textContent=(veh===2?'Fly ':'Ride ')+(PRIZE[veh+1]||'');$('share').classList.toggle('alt',!$('ride').hidden);
+  drawBoard();syncBoard();setTimeout(readyLink,1200);$('n2').hidden=!!$('name').value;$('name2').value='';$('next').hidden=!friend;$('ride').hidden=top||!!friend||!unlocked(veh+1);$('ride').textContent=(veh===2?'Fly ':'Ride ')+(PRIZE[veh+1]||'');$('share').classList.toggle('alt',!$('ride').hidden);if(friend)i+=' Next: start in the sailboat and win the jet ski, hoverboard and hang glider.';
   set('rh',h);set('rtime',fmt(F));set('rinfo',i);$('share').textContent=friend?'Send my ghost back':'Text my ghost to a friend';$('shareW').hidden=true;$('share').hidden=!saved;[523,659,784,1047].forEach((f,i)=>tone(f,i>2?.6:.16,'square',f,.15,i*.13));setTimeout(()=>{show('res');drawBoard()},900)}
 // Short links: the ghost is saved online as soon as a race ends, so the link is ready before anyone taps the button
 const links={},linkKey=()=>best&&[base.day,veh,best.frames,myName()].join('|'),ghostCode=()=>encodeGhost({...best,name:$('name').value,board:others(veh)});
@@ -830,8 +832,12 @@ $('share').onclick=async()=>{best.name=$('name').value;const id=links[linkKey()]
   try{await navigator.clipboard.writeText(t+url);m='Copied. Paste it into a text message.'}catch{}
   set('shareM',m);$('shareW').hidden=false;$('shareT').select()};
 function take(txt){const g=decodeGhost(txt,today+1);if(!g)return false;setCourse(g.day);friend=loadGhost(g,courseOf(g.veh));pickVeh(g.veh);addBoard(g.veh,[...g.board,[g.name,g.frames]]);return true}
-$('skip').onclick=()=>{friend=null;setCourse(today);menu()};$('ride').onclick=()=>{pickVeh(veh+1);begin()};
-$('start').onclick=$('again').onclick=begin;$('home').onclick=menu;
+$('skip').onclick=$('next').onclick=()=>{friend=null;setCourse(today);menu();$('menu').scrollTop=0};$('ride').onclick=()=>{pickVeh(veh+1);begin()};
+// A name is needed once, so every ghost and every time on the board belongs to somebody
+const hasName=()=>!!cleanName($('name').value).replace(/-/g,'');
+$('start').onclick=()=>{if(hasName()){$('nameE').hidden=true;$('name').removeAttribute('aria-invalid');begin();return}$('nameE').textContent=$('name').value.trim()?'Use letters A to Z or numbers.':'Type your name or initials to race.';$('nameE').hidden=false;$('name').setAttribute('aria-invalid','true');$('name').scrollIntoView({block:'center'});$('name').focus()};
+$('name').addEventListener('input',()=>{if(hasName()){$('nameE').hidden=true;$('name').removeAttribute('aria-invalid')}});
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});$('again').onclick=begin;$('home').onclick=menu;
 $('pasteB').onclick=()=>{$('pasteW').hidden=false;$('pasteB').hidden=true;$('paste').focus()};
 $('paste').oninput=()=>{const v=$('paste').value;if(!v)return set('pasteE','');if(take(v)){$('paste').value='';$('pasteW').hidden=true;$('pasteB').hidden=false;set('pasteE','');menu()}else set('pasteE','No ghost found in that text. Copy the whole message and try again.')};
 $('name').value=store.get('name')||'';let nameT;const named=()=>{store.set('name',$('name').value);drawBoard();clearTimeout(nameT);nameT=setTimeout(()=>{if(mode!=='race'){syncBoard();if(mode==='res')readyLink()}},900)};$('name').oninput=named;$('name2').oninput=()=>{$('name').value=$('name2').value;named()};
