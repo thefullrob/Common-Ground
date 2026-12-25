@@ -46,7 +46,8 @@ button{cursor:pointer}
 #fire b{display:block;font-size:30px}#fire.empty{opacity:.45}#fire{display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.tick{position:absolute;inset:0;opacity:0;margin:0;touch-action:none}.tick input{pointer-events:none}
 #tip{background:#eceee8;border-radius:14px;padding:12px 14px;margin:12px 0}#tip b{display:block;font:italic 800 21px/1.1 "Barlow Condensed",sans-serif;margin-bottom:3px}#tip button{margin:8px 0 0;padding:6px 16px;width:auto}
 #streak{display:inline-block;background:var(--sun);border-radius:9px;padding:2px 10px;margin:0 0 8px}#rtime span{font-size:46px;margin-left:10px;vertical-align:8px;font-style:normal}
-.day{border:2px solid var(--ink);border-radius:16px;padding:10px 12px;margin:12px 0}.day h3{font:italic 800 26px/1.1 "Barlow Condensed",sans-serif;margin:6px 0 0}.day p{margin:4px 0 0;font-size:16px;line-height:1.25}.day .plain{width:100%;min-height:44px}.day .rides{display:flex;justify-content:space-between;gap:4px}.rides span{display:flex;align-items:center;gap:3px;font-size:23px}.rides i{font-style:normal}.rides .off{opacity:.38}.day ol{list-style:none;margin:6px 0 0;padding:0}.day li{display:flex;gap:10px;padding:4px 8px;border-radius:9px;font-variant-numeric:tabular-nums}.day li.me{background:var(--sun)}.day li b{width:26px}.day li span{flex:1}
+.board .tabs{display:flex;background:#0d253614;border-radius:12px;padding:4px;margin:0 0 8px}.tabs button{flex:1;min-height:42px;border:0;background:none;border-radius:9px;font-size:18px}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}.board ol{margin-top:6px}.board .champs{margin-top:8px}
+.link{border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:12px 6px;font-size:16px}.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:10px}#nameS{margin:0}#nameS .link{padding:8px 4px}
 #skipP{display:none;position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));height:52px;padding:0 18px;border-radius:15px;border:3px solid #fffdf6cc;background:#0d2536cc;color:#fff;pointer-events:auto}.prac #skipP{display:block}.prac #place{font-size:36px}.prac #time,.prac #letters,.prac #gap{display:none}#fire.launch{background:#1f8f4d}
 #nameE{color:#c4201a;font-weight:700;margin:6px 0 0}#name[aria-invalid]{border-color:#c4201a;box-shadow:0 0 0 3px #e5322d44}#name::placeholder{font-size:17px}
 #fire[hidden],.done .pad,.done #fire,.done #pauseB{display:none}
@@ -85,15 +86,14 @@ input{width:100%;height:48px;border:2px solid var(--ink);border-radius:12px;back
   <p id="streak" hidden></p><h2 id="cname"></h2><p id="cinfo"></p>
   <div id="chal" hidden><b id="chalT"></b><span id="chalS"></span></div>
   <div id="garage" role="group" aria-label="Choose your ride"></div>
-  <label>Your name or initials<input id="name" maxlength="10" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-describedby="nameE" placeholder="So friends know whose ghost it is"></label><p id="nameE" role="alert" hidden></p>
+  <p id="nameS" hidden>Racing as <b id="nameV"></b> <button class="link" id="nameC">Change</button></p>
+  <label id="nameW">Your name or initials<input id="name" maxlength="10" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-describedby="nameE" placeholder="So friends know whose ghost it is"></label><p id="nameE" role="alert" hidden></p>
   <button class="go" id="start">Race</button>
-  <div class="day" id="dayM" hidden></div>
   <div class="board"></div>
+  <button class="plain" id="textM" style="width:100%" hidden>Text my results</button>
   <button class="plain" id="skip" style="width:100%" hidden>See all four rides</button>
-  <button class="plain" id="learn" style="width:100%">How to play</button>
-  <button class="plain" id="pasteB" style="width:100%">I have a ghost link</button>
+  <div class="links"><button class="link" id="learn">How to play</button><button class="link" id="pasteB">Paste a ghost link</button><a class="link" href="/">Daily puzzle</a></div>
   <div id="pasteW" hidden><label style="margin-top:10px">Paste the text your friend sent<input id="paste" autocomplete="off"></label><p id="pasteE" role="status"></p></div>
-  <p style="text-align:center;margin:12px 0 0;font-size:16px"><a href="/" style="color:inherit;display:inline-block;padding:8px">Today's Common Ground puzzle</a></p>
 </section>
 <section class="sheet" id="res" hidden>
   <h2 id="rh"></h2><div id="rtime"></div><p id="rinfo"></p>
@@ -103,7 +103,6 @@ input{width:100%;height:48px;border:2px solid var(--ink);border-radius:12px;back
   <div id="shareW" hidden><label style="margin-top:10px"><span id="shareM"></span><input id="shareT" readonly></label></div>
   <button class="go" id="next" hidden>Play all four rides</button>
   <button class="go alt" id="again">Race again</button>
-  <div class="day" id="dayR" hidden></div>
   <div id="tip" hidden><b>Keep the game one tap away</b><span id="tipT"></span><br><button class="plain" id="tipX">Got it</button></div>
   <div class="board"></div>
   <button class="plain" id="home" style="width:100%">Back to start</button>
@@ -827,7 +826,7 @@ addEventListener('pointerdown',e=>{down.add(e.pointerId);if(clearAt)clearAt=Math
 function settle(){const n=performance.now();if(mode!=='res'){clearAt=0;$('res').classList.remove('wait');return}if(n>clearMax||(!down.size&&n>clearAt)){clearAt=0;$('res').classList.remove('wait')}else setTimeout(settle,60)}
 function show(m){if(m==='res'){$('res').classList.add('wait');clearAt=performance.now()+1100;clearMax=clearAt+5000;setTimeout(settle,60)}mode=m;$('menu').hidden=$('title').hidden=m!=='menu';$('res').hidden=m!=='res';$('hud').hidden=m!=='race';$('mute').hidden=m==='race';satV=null;inp.auto=m!=='race'}
 const clock=f=>Math.floor(f/3600)+':'+String(Math.round(f/60)%60).padStart(2,'0');
-function garage(){const g=$('garage');g.hidden=!!friend;g.replaceChildren(...RIDES.map((n,v)=>{const b=document.createElement('button'),t=document.createElement('b'),o=unlocked(v),r=loadBest(v);t.textContent=n;const nx=v<3&&o&&!unlocked(v+1)?'Beat '+clock(base.goal[v+1])+' to win '+PRIZE[v+1]:'';b.append(t,o?(r?'Best '+fmt(r.frames)+(isToday()?' '+MED[medal(v,r.frames)]:'')+(nx?'. '+nx:''):nx||'Ready to ride'):'Locked. Beat '+clock(base.goal[v])+' '+ON[v-1]);b.setAttribute('aria-pressed',v===veh);b.setAttribute('aria-disabled',!o);b.onclick=()=>{if(!o)return;pickVeh(v);menu()};return b}))}
+function garage(){const g=$('garage');g.hidden=!!friend;g.replaceChildren(...RIDES.map((n,v)=>{const b=document.createElement('button'),t=document.createElement('b'),o=unlocked(v),r=loadBest(v);t.textContent=n;const nx=v<3&&o&&!unlocked(v+1)?'Beat '+clock(base.goal[v+1])+' to win '+PRIZE[v+1]:'';b.append(t,o?(r?fmt(r.frames)+(isToday()?' '+MED[medal(v,r.frames)]:'')+(nx?'. '+nx:''):nx||'Ready to ride'):'Locked. Beat '+clock(base.goal[v])+' '+ON[v-1]);b.setAttribute('aria-pressed',v===veh);b.setAttribute('aria-disabled',!o);b.onclick=()=>{if(!o)return;tab='ride';pickVeh(v);menu()};return b}))}
 // The board is built from ghosts: every link carries the times its sender knows, and opening one merges them into yours
 const boardKey=v=>(v===3?'fly3b-':'board'+v+'-')+C.day,myName=()=>cleanName($('name').value).replace(/-/g,' ').trim()||'Captain',norm=n=>n.toLowerCase();
 function readBoard(v){try{const a=JSON.parse(store.get(boardKey(v))||'[]');return Array.isArray(a)?a.filter(e=>Array.isArray(e)&&typeof e[0]==='string'&&e[1]>0):[]}catch{return[]}}
@@ -841,14 +840,17 @@ async function lbCall(fn,args){if(!lbOn())return;const k=lbKey(),ctl=new AbortCo
 // Send today's best (again if an earlier try failed or the name changed), otherwise just refresh
 function syncBoard(){if(!lbOn()||C.day>today||trial)return;const k=lbKey();if(best&&C.day===today){const tag=k+':'+best.frames+':'+myName();if(live[k]?.tag!==tag||!live[k])return lbCall('regatta_submit',{p_name:myName().replace(/[^A-Za-z0-9 ]/g,''),p_frames:best.frames}).then(()=>{if(live[k])live[k].tag=tag})}
   if(!live[k]||Date.now()-live[k].at>20000)lbCall('regatta_board',{})}
-function drawBoard(){const L=others(veh).map(e=>({n:e[0],f:e[1]}));if(best)L.push({n:myName(),f:best.frames,me:1});L.sort((a,b)=>a.f-b.f);const at=L.findIndex(e=>e.me),nth=i=>{const n=i+1;return n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th')},mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
-  const G=!trial&&lbOn()?live[lbKey()]:null;
-  for(const d of document.querySelectorAll('.board')){d.replaceChildren();if(trial)continue;
-    if(G){d.append(mk('h3',G.rank?"You're "+nth(G.rank-1)+' of '+G.total+' today':G.total?G.total+(G.total===1?' player':' players')+' today':'Nobody has raced yet. Be the first!'));const o=mk('ol');for(const e of G.rows){const li=mk('li','',e.me?'me':'');li.append(mk('b',e.n+'.'),mk('span',String(e.name)+(e.me?' (you)':'')),mk('em',fmt(+e.frames||0)));o.append(li)}d.append(o);
-      if(L.length>1&&at>=0)d.append(mk('p','Among friends who sent you a ghost: '+nth(at)+' of '+L.length+'.'));continue}
-    if(!L.length)continue;const h=mk('h3',L.length>1&&at>=0?"You're "+nth(at)+' of '+L.length:'Leaderboard');d.append(h);
-    if(L.length<2&&at>=0){d.append(mk('p','Text your ghost to friends. Everyone who races back shows up here.'));continue}
-    const o=mk('ol');L.forEach((e,i)=>{if(i>7&&!e.me)return;const li=mk('li','',e.me?'me':'');li.append(mk('b',i+1+'.'),mk('span',e.n+(e.me?' (you)':'')),mk('em',fmt(e.f)));o.append(li)});d.append(o)}}
+let tab='ride';const NAMES=['Sailboat','Jet ski','Hoverboard','Hang glider'];
+function drawBoard(){const mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},day=isToday()&&!(friend&&mode==='menu'),all=day&&tab==='all',G=!trial&&lbOn()?live[lbKey()]:null;
+  let rows=[],line='';
+  if(all){const n=dayRuns().filter(Boolean).length;rows=(total?.rows||[]).map(e=>({n:e.n,name:e.name,f:+e.frames,me:e.me}));line=total?.rank?"You're "+place(total.rank)+' of '+total.total+'. Your four best times, added up.':n===4?'Your total is '+fmt(dayRuns().reduce((t,g)=>t+g.frames,0))+'.':"You've done "+n+' of 4 rides. Finish all four to get on this board.'}
+  else if(G){rows=G.rows.map(e=>({n:e.n,name:e.name,f:+e.frames,me:e.me}));line=G.rank?"You're "+place(G.rank)+' of '+G.total+'.':G.total?'Race to get on the board.':'Nobody has raced yet. Be the first!'}
+  else{const L=others(veh).map(e=>({name:e[0],f:e[1]}));if(best)L.push({name:myName(),f:best.frames,me:1});L.sort((a,b)=>a.f-b.f);rows=L.map((e,i)=>({...e,n:i+1}));if(rows.length<2&&best)line='Text your result to friends. Everyone who races back shows up here.'}
+  const w=day&&!all&&champs[veh];
+  for(const d of document.querySelectorAll('.board')){d.replaceChildren();if(trial||(!rows.length&&!line&&!all))continue;d.append(mk('h3',C.day===today?"Today's leaderboard":'Leaderboard'));
+    if(day){const t=mk('div','','tabs');for(const[k,x]of[['ride',NAMES[veh]],['all','All four combined']]){const b=mk('button',x);b.setAttribute('aria-pressed',tab===k);b.onclick=()=>{tab=k;drawBoard();if(k==='all')syncTotal()};t.append(b)}d.append(t)}
+    if(line)d.append(mk('p',line));const o=mk('ol');for(const e of rows.filter(e=>e.n<=5||e.me)){const li=mk('li','',e.me?'me':'');li.append(mk('b',e.n+'.'),mk('span',String(e.name)+(e.me?' (you)':'')),mk('em',fmt(e.f||0)));o.append(li)}if(rows.length)d.append(o);
+    if(w)d.append(mk('p','\u{1F451} Yesterday\'s fastest: '+(w.me?'you! You ride in gold today.':w.name),'champs'))}}
 // Medals by the clock: silver is the time that opens the next ride, gold is a good bit quicker. On the glider, gold is beating the time to beat
 const MED=['\u{1F947}','\u{1F948}','\u{1F949}'],ICON=['\u26F5','\u{1F6A4}','\u{1F6F9}','\u{1FA82}'];
 const cuts=v=>{if(v===3){const g=toughGlide(skyOf(base));return[g,Math.round(g*1.06)]}const g=base.goal[v+1];return[Math.round(g*.95),g]},medal=(v,f)=>{const[a,b]=cuts(v);return f<=a?0:f<=b?1:2},bull=g=>g.veh===3&&(g.jumps||[]).some(j=>j[1]===2);
@@ -856,21 +858,17 @@ const isToday=()=>C.day===today&&!trial,dayRuns=()=>[0,1,2,3].map(loadBest),stre
 function keepStreak(){const[l,n]=(store.get('streak')||'-9,0').split(',').map(Number);if(l===today)return;let k=l===today-1?n+1:1;if(!store.get('streak'))for(let d=today-1;[0,1,2,3].some(v=>store.get(bkey(d,v)));d--)k++;store.set('streak',today+','+k)}
 let total=null,totalAt=0;
 async function syncTotal(force){if(!lbOn()||!isToday()||(!force&&Date.now()-totalAt<20000))return;totalAt=Date.now();const j=await rpc('regatta_total',{p_day:today,p_player:player()});if(j&&Array.isArray(j.rows)){total=j;if(mode!=='race')drawDay()}}
-function drawDay(){const R=isToday()?dayRuns():[],done=R.filter(Boolean),mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
-  for(const d of document.querySelectorAll('.day')){d.replaceChildren();d.hidden=!R.length||(!done.length&&!champs.some(Boolean))||(!!friend&&d.id==='dayM');if(d.hidden)continue;
-    if(done.length){const row=mk('div','','rides');R.forEach((g,v)=>{const e=mk('span','',g?'':'off');e.append(mk('i',ICON[v]),mk('b',g?MED[medal(v,g.frames)]+(bull(g)?'\u{1F3AF}':''):'\u2013'));row.append(e)});d.append(row)}
-    if(done.length===4){const T=done.reduce((a,g)=>a+g.frames,0),n=total?.rank;d.append(mk('h3','Regatta time '+fmt(T)),mk('p',n?place(n)+' of '+total.total+' who finished all four today':'All four done. That is your score for the day.'));
-      if(n&&total.rows.length>1){const o=mk('ol');for(const e of total.rows.filter(e=>e.n<=3||e.me)){const li=mk('li','',e.me?'me':'');li.append(mk('b',e.n+'.'),mk('span',String(e.name)+(e.me?' (you)':'')),mk('em',fmt(+e.frames||0)));o.append(li)}d.append(o)}}
-    else if(done.length)d.append(mk('p',done.length+' of 4 done. Finish all four for one Regatta time and a spot on the daily board.'));
-    if(d.id==='dayM'){const w=champs.map((c,v)=>c&&ICON[v]+' '+(c.me?'You':c.name)).filter(Boolean);if(w.length)d.append(mk('p','\u{1F451} Yesterday: '+w.join('  ')+(champs.some(c=>c?.me)?'. You ride in gold today.':''),'champs'));if(done.length){const b=mk('button','Text my results','plain');b.onclick=()=>shareIt(b);d.append(b)}}}}
+const drawDay=()=>{if(mode!=='race')drawBoard()};
 const place=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 async function getChamps(){if(!lbOn())return;const k='champ'+(today-1);try{const c=JSON.parse(store.get(k));if(Array.isArray(c)){champs=c;drawDay();return}}catch{}
   const a=await Promise.all([0,1,2,3].map(v=>rpc('regatta_board',{p_day:today-1,p_veh:v,p_player:player()})));if(a.some(j=>!j||!Array.isArray(j.rows)))return;champs=a.map(j=>j.rows[0]?{name:String(j.rows[0].name),me:!!j.rows[0].me}:null);store.set(k,JSON.stringify(champs));if(mode!=='race')drawDay()}
 // The text: today's medals, the total, the streak, then a link that races this ghost
 function resultText(){const R=dayRuns(),done=R.filter(Boolean),n=streakNow(),row=R.map((g,v)=>ICON[v]+(g?MED[medal(v,g.frames)]+(bull(g)?'\u{1F3AF}':''):'\u25AB\uFE0F')).join(' ');
   return'Ghost Regatta, '+dateOf(today).toLocaleDateString('en-US',{month:'short',day:'numeric'})+'\n'+row+(done.length===4?'\nTotal '+fmt(done.reduce((a,g)=>a+g.frames,0))+(total?.rank?', '+place(total.rank)+' of '+total.total:''):'')+(n>1?'\n\u{1F525} '+n+' days in a row':'')+'\n'}
-function menu(){prac=null;if(!friend&&!unlocked(veh))pickVeh(0);newRace();race.f=-1;show('menu');set('cname',C.name);set('cinfo',(C.day===today?'Today, ':C.day>today&&!friend?'Sneak peek, ':'')+dstr(C.day)+'. '+C.theme.n+', three laps.'+(DAYSONG[C.theme.n]?' Music: '+songsFor(C.theme).map(i=>SONGS[i].t).join(', ')+'.':''));
-  drawBoard();syncBoard();garage();drawDay();syncTotal();if(best)readyLink();{const n=streakNow();$('streak').hidden=n<2||!!friend||!isToday();set('streak','\u{1F525} '+n+' days in a row'+(store.get('streak')?.startsWith(today+',')?'':'. Race today to keep it.'))}$('learn').hidden=!!friend;$('chal').hidden=$('skip').hidden=!friend;if(friend){set('chalT',friend.name+' wants a race');set('chalS',RIDES[friend.veh]+'. Time to beat: '+fmt(friend.frames)+(C.day!==today?'. This is the course from the day it was sent.':''))}$('start').textContent=friend?'Race '+friend.name:'Race'}
+function menu(){prac=null;if(!friend&&!unlocked(veh))pickVeh(0);newRace();race.f=-1;show('menu');set('cname',C.name);set('cinfo',(C.day===today?'Today, ':C.day>today&&!friend?'Sneak peek, ':'')+dstr(C.day)+'.');
+  drawBoard();syncBoard();garage();drawDay();syncTotal();if(best)readyLink();{const n=streakNow();$('streak').hidden=n<2||!!friend||!isToday();set('streak','\u{1F525} '+n+' days in a row'+(store.get('streak')?.startsWith(today+',')?'':'. Race today to keep it.'))}$('learn').hidden=!!friend;$('chal').hidden=$('skip').hidden=!friend;if(friend){set('chalT',friend.name+' wants a race');set('chalS',RIDES[friend.veh]+'. Time to beat: '+fmt(friend.frames)+(C.day!==today?'. This is the course from the day it was sent.':''))}$('start').textContent=friend?'Race '+friend.name:['Race the sailboat','Ride the jet ski','Ride the hoverboard','Fly the hang glider'][veh];$('textM').hidden=!!friend||!isToday()||!dayRuns().some(Boolean);$('textM').textContent='Text my results';showName()}
+// Once there's a name, the box folds down to one line
+function showName(edit){const on=hasName()&&!edit;$('nameW').hidden=on;$('nameS').hidden=!on;set('nameV',myName())}
 function begin(p){prac=p&&p===prac?p:null;hintT='';$('hud').classList.toggle('prac',!!prac);wake();document.activeElement?.blur();ptr.clear();steer();inp.fire=false;ghost=friend||best;if(ghost){ghost.label=friend?(isToday()&&champs[veh]&&norm(champs[veh].name)===norm(friend.name)?'\u{1F451} ':'')+friend.name:'Your best';ghost.who=friend?friend.name:'your best'}if(prac)ghost=null;newRace();if(prac){race.b.length=1;race.f=-1}else store.set('seen'+veh,(+store.get('seen'+veh)||0)+1);const fb=$('fire');$('hud').classList.remove('done');$('hud').classList.toggle('hop',veh===2);$('hud').classList.toggle('wide',veh===2);fb.lastChild.data='';setBtn();inp.dive=held=false;goalF=veh<3&&!trial&&!unlocked(veh+1)?base.goal[veh+1]:0;$('goal').classList.remove('late');if(veh===3)goalF=toughGlide(C);set('goal',goalF?'Beat '+clock(goalF)+(veh===3?' to win':' for '+PRIZE[veh+1]):'');$('letters').replaceChildren(...LETTERS[veh].map(l=>{const e=document.createElement('i');e.textContent=l;return e}));set('gap','');lapN=0;bar=stepN=0;show('race')}
 const first=()=>!store.get('taught')&&!(+store.get('races'))&&![0,1,2,3].some(loadBest);
 // After the second race, show how to put the game on the home screen. A few times at most, never once it's there or dismissed
@@ -887,7 +885,7 @@ function finish(){homeTip();buzz(60);$('hud').classList.add('done');ptr.clear();
   const goal=base.goal[veh+1],won=!top&&!had&&unlocked(veh+1);if(won){h=RIDES[veh+1]+' unlocked!';i='You beat '+clock(goal)+'. '+i}else if(!had&&!friend)i+=' Beat '+clock(goal)+' to win '+PRIZE[veh+1]+', you were '+((F-goal)/60).toFixed(2)+'s off.';
   let md='';if(isToday()&&saved){keepStreak();const k=medal(veh,F),c=cuts(veh);md=MED[k];if(k)i+=' '+['','Gold','Silver'][k]+' is '+fmt(c[k-1])+'.'}
   drawBoard();Promise.resolve(syncBoard()).then(()=>syncTotal(true));drawDay();setTimeout(readyLink,1200);$('n2').hidden=!!$('name').value;$('name2').value='';$('next').hidden=!friend;$('ride').hidden=top||!!friend||!unlocked(veh+1);$('ride').textContent=(veh===2?'Fly ':'Ride ')+(PRIZE[veh+1]||'');$('share').classList.toggle('alt',!$('ride').hidden);if(friend)i+=' Next: start in the sailboat and win the jet ski, hoverboard and hang glider.';
-  set('rh',h);$('rtime').replaceChildren(fmt(F),Object.assign(document.createElement('span'),{textContent:md}));set('rinfo',i);$('share').textContent=friend?'Send my ghost back':'Text my result';$('shareW').hidden=true;$('share').hidden=!saved;[523,659,784,1047].forEach((f,i)=>tone(f,i>2?.6:.16,'square',f,.15,i*.13));setTimeout(()=>{show('res');$('res').scrollTop=0;drawBoard();drawDay()},900)}
+  set('rh',h);$('rtime').replaceChildren(fmt(F),Object.assign(document.createElement('span'),{textContent:md}));set('rinfo',i);$('share').textContent=friend?'Send my ghost back':'Text my result';$('shareW').hidden=true;$('share').hidden=!saved;[523,659,784,1047].forEach((f,i)=>tone(f,i>2?.6:.16,'square',f,.15,i*.13));tab=isToday()&&!friend&&top&&dayRuns().every(Boolean)?'all':'ride';setTimeout(()=>{show('res');$('res').scrollTop=0;drawBoard();drawDay()},900)}
 // Short links: the ghost is saved online as soon as a race ends, so the link is ready before anyone taps the button
 const links={},linkKey=()=>best&&[base.day,veh,best.frames,myName()].join('|'),ghostCode=()=>encodeGhost({...best,name:$('name').value,board:others(veh)});
 async function rpc(fn,args){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);try{const a=await fetch(LB.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',apikey:LB.key},body:JSON.stringify(args)});if(!a.ok)throw new Error(a.status);return await a.json()}catch(e){console.warn(fn,e.message);return null}finally{clearTimeout(t)}}
@@ -906,7 +904,7 @@ $('skip').onclick=$('next').onclick=()=>{friend=null;setCourse(today);menu();$('
 const hasName=()=>!!cleanName($('name').value).replace(/-/g,'');
 $('start').onclick=()=>{if(hasName()){$('nameE').hidden=true;$('name').removeAttribute('aria-invalid');first()?practice():begin();return}$('nameE').textContent=$('name').value.trim()?'Use letters A to Z or numbers.':'Type your name or initials to race.';$('nameE').hidden=false;$('name').setAttribute('aria-invalid','true');$('name').scrollIntoView({block:'center'});$('name').focus()};
 $('name').addEventListener('input',()=>{if(hasName()){$('nameE').hidden=true;$('name').removeAttribute('aria-invalid')}});
-$('name').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});$('again').onclick=()=>begin();$('skipP').onclick=()=>endPractice();$('learn').onclick=()=>{if(!hasName())return $('start').onclick();practice()};$('home').onclick=menu;
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});$('nameC').onclick=()=>{showName(true);$('name').focus();$('name').select()};$('name').addEventListener('blur',()=>{if(hasName())setTimeout(()=>showName(),150)});$('textM').onclick=()=>shareIt($('textM'));$('again').onclick=()=>begin();$('skipP').onclick=()=>endPractice();$('learn').onclick=()=>{if(!hasName())return $('start').onclick();practice()};$('home').onclick=()=>{tab='ride';menu();$('menu').scrollTop=0};
 $('pasteB').onclick=()=>{$('pasteW').hidden=false;$('pasteB').hidden=true;$('paste').focus()};
 $('paste').oninput=()=>{const v=$('paste').value;if(!v)return set('pasteE','');if(take(v)){$('paste').value='';$('pasteW').hidden=true;$('pasteB').hidden=false;set('pasteE','');menu()}else set('pasteE','No ghost found in that text. Copy the whole message and try again.')};
 $('name').value=store.get('name')||'';let nameT;const named=()=>{store.set('name',$('name').value);drawBoard();clearTimeout(nameT);nameT=setTimeout(()=>{if(mode!=='race'){syncBoard();if(mode==='res')readyLink()}},900)};$('name').oninput=named;$('name2').oninput=()=>{$('name').value=$('name2').value;named()};
