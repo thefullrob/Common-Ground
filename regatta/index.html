@@ -759,6 +759,8 @@ function compass(w,me){const X=W-52,Y=sat()+104,r=36,g=me.wf??windFactor(me.h,w)
   x.font='700 16px "Barlow Condensed",sans-serif';x.textAlign='center';x.fillStyle='#fff';const s=nextShift(C,race.f/60),l=s?s.t-race.f/60:99;x.fillStyle='#0d2536bb';x.fillRect(X-36,Y+r+4,72,21);x.fillStyle='#fff';x.fillText(l<4&&race.f>0?'Shift in '+Math.ceil(l):'Wind',X,Y+r+19)}
 let satV=null;function sat(){if(satV===null){satV=parseFloat(getComputedStyle($('hud')).paddingTop)-12||0}return satV}
 function mini(){const s=84/Math.max(box[2]-box[0],box[3]-box[1]),X=W-14-(box[2]-box[0])*s,Y=sat()+178,m=p=>[X+(p[0]-box[0])*s,Y+(p[1]-box[1])*s];x.beginPath();for(let i=0;i<C.N;i+=3){const q=m(C.p[i]);i?x.lineTo(...q):x.moveTo(...q)}x.closePath();x.lineJoin='round';x.lineWidth=8;x.strokeStyle='#0d2536bb';x.stroke();x.lineWidth=3;x.strokeStyle='#ffffffbb';x.stroke();
+  // the finish line, checkered, straight across the track
+  {const q=m(C.p[0]);x.save();x.translate(q[0],q[1]);x.rotate(C.th[0]);x.fillStyle='#0d2536';x.fillRect(-4.5,-10.5,9,21);for(let i=0;i<6;i++)for(let j=0;j<2;j++){x.fillStyle=(i+j)%2?'#0d2536':'#fff';x.fillRect(j*3-3,i*3-9,3,3)}x.restore()}
   const dot=(p,c,r)=>{const q=m(p);x.beginPath();x.arc(q[0],q[1],r,0,TAU);x.fillStyle=c;x.fill();x.lineWidth=1.5;x.strokeStyle='#0d2536';x.stroke()};for(const b of race.b)if(b.id)dot([b.x,b.y],tint(b.id)[0],4);if(ghost&&race.f<ghost.play){const q=ghostAt(ghost,Math.max(0,race.f));dot([q.x,q.y],'#cdf3ff',4.5)}dot([race.b[0].x,race.b[0].y],tint(0)[0],5.5)}
 
 /* loop */
