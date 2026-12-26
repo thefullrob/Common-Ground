@@ -20,6 +20,246 @@
 window.COMMON_GROUND_DAILY_SETS = [
 
   {
+  date: "2027-01-09",
+  easy: {
+    title: "A Shape + Has Four Sides + Has Equal Sides",
+    difficultyEstimate: 82,
+    labels: { A: "A Shape", B: "Has Four Sides", C: "Has Equal Sides" },
+    tiles: [
+      { label: "Rectangle", correctSlot: "S1", logicNote: "A rectangle is a shape with four sides, but two of them are longer than the other two.", fact: "A sheet of A4 paper is a rectangle whose sides are in the ratio of 1 to the square root of 2, so folding it in half gives the exact same proportions." },
+      { label: "Equilateral Triangle", correctSlot: "S2", logicNote: "An equilateral triangle is a shape with equal sides, but it has three sides, not four.", fact: "Every angle in an equilateral triangle is exactly 60 degrees, no matter how big or small the triangle is." },
+      { label: "Baseball Diamond", correctSlot: "S3", logicNote: "A baseball diamond has four equal sides, but it is a playing field, not a geometric shape.", fact: "The bases on a baseball diamond are 90 feet apart, a distance that has not changed since 1857." },
+      { label: "Square", correctSlot: "S4", logicNote: "A square is a shape with four sides that are all equal.", fact: "Times Square is not a square at all; the famous intersection is shaped more like a bowtie." },
+      { label: "Circle", correctSlot: null },
+      { label: "Postcard", correctSlot: null },
+      { label: "Yield Sign", correctSlot: null },
+      { label: "Cloud", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Famous Painter + A Common English Word + Born in the US",
+    difficultyEstimate: 52,
+    labels: { A: "A Famous Painter", B: "A Common English Word", C: "Born in the US" },
+    tiles: [
+      { label: "Constable", correctSlot: "S1", logicNote: "Constable was a famous painter and a constable is a police officer, but John Constable was born in England.", fact: "John Constable painted The Hay Wain in 1821, and the mill pond he painted at Flatford is still recognizable today." },
+      { label: "Warhol", correctSlot: "S2", logicNote: "Andy Warhol was a famous painter born in Pittsburgh, but warhol is not an English word.", fact: "Warhol's Campbell's Soup Cans has 32 canvases, one for every soup flavor the company sold in 1962." },
+      { label: "Cruise", correctSlot: "S3", logicNote: "Cruise is a common word and Tom Cruise was born in Syracuse, New York, but he is an actor, not a painter.", fact: "Tom Cruise really did hang from the side of an Airbus during takeoff for the 2015 Mission: Impossible film Rogue Nation." },
+      { label: "Pollock", correctSlot: "S4", logicNote: "Jackson Pollock was a famous painter born in Wyoming, and a pollock is a common fish.", fact: "Jackson Pollock painted his drip canvases on the floor of a barn in Springs, New York, walking around and onto them as he worked." },
+      { label: "Rembrandt", correctSlot: null },
+      { label: "Pebble", correctSlot: null },
+      { label: "Obama", correctSlot: null },
+      { label: "Puzzle", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Board Game + A Medical Term + A Military Term",
+    difficultyEstimate: 37,
+    labels: { A: "A Board Game", B: "A Medical Term", C: "A Military Term" },
+    tiles: [
+      { label: "Cranium", correctSlot: "S1", logicNote: "Cranium is a board game and the medical name for the skull, but it is not a military term.", fact: "Cranium was the first board game ever sold at Starbucks, a deal that helped make it a hit after its 1998 launch." },
+      { label: "Battleship", correctSlot: "S2", logicNote: "Battleship is a board game and a military warship, but it is not a medical term.", fact: "Battleship started as a pencil-and-paper game in the 1930s before Milton Bradley released the plastic version in 1967." },
+      { label: "Discharge", correctSlot: "S3", logicNote: "Patients are discharged from hospitals and soldiers are discharged from the military, but Discharge is not a board game.", fact: "The US military has five kinds of discharge, from honorable down to dishonorable, and the last one can only be handed down by a court-martial." },
+      { label: "Operation", correctSlot: "S4", logicNote: "Operation is a board game, a surgical procedure, and a military mission.", fact: "The patient in the board game Operation is named Cavity Sam, and his nose lights up red when the tweezers touch the sides." },
+      { label: "Scrabble", correctSlot: null },
+      { label: "Battalion", correctSlot: null },
+      { label: "Stethoscope", correctSlot: null },
+      { label: "Hairbrush", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2027-01-08",
+  easy: {
+    title: "A Dairy Product + Yellow + Spreadable",
+    difficultyEstimate: 82,
+    labels: { A: "A Dairy Product", B: "Yellow", C: "Spreadable" },
+    tiles: [
+      { label: "American Cheese", correctSlot: "S1", logicNote: "American cheese is a yellow dairy product, but it comes in slices for melting, not for spreading.", fact: "James L. Kraft patented processed American cheese in 1916 as a cheese that would keep without refrigeration." },
+      { label: "Cream Cheese", correctSlot: "S2", logicNote: "Cream cheese is a spreadable dairy product, but it is white, not yellow.", fact: "Philadelphia cream cheese has never been made in Philadelphia; the name was picked in the 1880s because the city was famous for fine dairy." },
+      { label: "Mustard", correctSlot: "S3", logicNote: "Mustard is yellow and spreadable, but it is made from seeds, not milk.", fact: "Classic yellow mustard gets its bright color from turmeric, not from the mustard seeds themselves." },
+      { label: "Butter", correctSlot: "S4", logicNote: "Butter is a dairy product that is yellow and spreadable.", fact: "It takes roughly 21 pounds of whole milk to churn a single pound of butter." },
+      { label: "Milk", correctSlot: null },
+      { label: "Sunflower", correctSlot: null },
+      { label: "Peanut Butter", correctSlot: null },
+      { label: "Backpack", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Famous Band + Has a Color in Its Name + From the UK",
+    difficultyEstimate: 50,
+    labels: { A: "A Famous Band", B: "Has a Color in Its Name", C: "From the UK" },
+    tiles: [
+      { label: "Green Day", correctSlot: "S1", logicNote: "Green Day is a famous band with a color in its name, but it comes from California, not the UK.", fact: "Green Day's album American Idiot was turned into a Broadway musical that won two Tony Awards in 2010." },
+      { label: "The Rolling Stones", correctSlot: "S2", logicNote: "The Rolling Stones are a famous British band, but there is no color in their name.", fact: "The Rolling Stones took their name from a Muddy Waters song, Rollin' Stone, in 1962." },
+      { label: "Black Cab", correctSlot: "S3", logicNote: "The black cab is a British icon with a color in its name, but it is a taxi, not a band.", fact: "London black cab drivers must pass The Knowledge, a test of some 25,000 streets that typically takes three to four years to learn." },
+      { label: "Deep Purple", correctSlot: "S4", logicNote: "Deep Purple is a famous British band with a color in its name.", fact: "Deep Purple's Smoke on the Water describes a real fire that burned down a Swiss casino during a Frank Zappa concert in 1971." },
+      { label: "Metallica", correctSlot: null },
+      { label: "Scotland Yard", correctSlot: null },
+      { label: "Red Square", correctSlot: null },
+      { label: "Trombone", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Word in a US State Name + A Word in a Country Name + A Common Noun",
+    difficultyEstimate: 36,
+    labels: { A: "A Word in a US State Name", B: "A Word in a Country Name", C: "A Common Noun" },
+    tiles: [
+      { label: "New", correctSlot: "S1", logicNote: "New appears in New York and New Zealand, but it is an adjective, not a common noun.", fact: "Four US states begin with New, and New Zealand got its name from Dutch mapmakers after the province of Zeeland." },
+      { label: "West", correctSlot: "S2", logicNote: "West appears in West Virginia and is a common noun, but no current country has West in its name.", fact: "West Virginia split from Virginia in 1863, during the Civil War, and is the only state formed by seceding from a Confederate state." },
+      { label: "Republic", correctSlot: "S3", logicNote: "Republic appears in country names like the Dominican Republic and is a common noun, but it is in no US state name.", fact: "The Dominican Republic shares the island of Hispaniola with Haiti, the only island in the Caribbean split between two countries." },
+      { label: "North", correctSlot: "S4", logicNote: "North appears in North Dakota and North Korea, and it is a common noun.", fact: "North and South Dakota joined the Union on the same day in 1889, and President Harrison shuffled the papers so no one knows which was admitted first." },
+      { label: "Hampshire", correctSlot: null },
+      { label: "United", correctSlot: null },
+      { label: "Window", correctSlot: null },
+      { label: "Happy", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2027-01-07",
+  easy: {
+    title: "A Dessert + Served Cold + Contains Fruit",
+    difficultyEstimate: 81,
+    labels: { A: "A Dessert", B: "Served Cold", C: "Contains Fruit" },
+    tiles: [
+      { label: "Chocolate Pudding", correctSlot: "S1", logicNote: "Chocolate pudding is a dessert served cold, but there is no fruit in it.", fact: "In Britain, pudding means dessert of any kind, so a British pudding might turn out to be a cake." },
+      { label: "Peach Cobbler", correctSlot: "S2", logicNote: "Peach cobbler is a fruit dessert, but it comes out of the oven and is served warm.", fact: "Cobbler is said to get its name from its lumpy biscuit topping, which looks like a street of cobblestones." },
+      { label: "Sangria", correctSlot: "S3", logicNote: "Sangria is served cold and full of fruit, but it is a drink, not a dessert.", fact: "Sangria takes its name from sangre, the Spanish word for blood, after the deep red color of the wine." },
+      { label: "Cherry Cheesecake", correctSlot: "S4", logicNote: "Cherry cheesecake is a dessert that is served cold and topped with fruit.", fact: "New York cheesecake owes its dense texture to cream cheese, which was invented in New York State in 1872." },
+      { label: "Brownie", correctSlot: null },
+      { label: "Iced Tea", correctSlot: null },
+      { label: "Trail Mix", correctSlot: null },
+      { label: "Doorknob", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Founding Father + On US Paper Money + Was President",
+    difficultyEstimate: 50,
+    labels: { A: "A Founding Father", B: "On US Paper Money", C: "Was President" },
+    tiles: [
+      { label: "Franklin", correctSlot: "S1", logicNote: "Benjamin Franklin was a Founding Father and is on the $100 bill, but he was never president.", fact: "The $100 bill is nicknamed a Benjamin, and Franklin is one of only two non-presidents on current US paper money." },
+      { label: "John Adams", correctSlot: "S2", logicNote: "John Adams was a Founding Father and the second president, but he is not on any US paper money.", fact: "John Adams was the first president to live in the White House, moving in in 1800 while the building was still unfinished." },
+      { label: "Jackson", correctSlot: "S3", logicNote: "Andrew Jackson was president and is on the $20 bill, but he was born in 1767 and was not one of the Founding Fathers.", fact: "Andrew Jackson distrusted paper money and killed the national bank, which makes his face on the $20 bill a favorite irony of historians." },
+      { label: "Washington", correctSlot: "S4", logicNote: "George Washington was a Founding Father, is on the $1 bill, and was the first president.", fact: "Washington has appeared on the $1 bill since 1869, longer than any other face on American money." },
+      { label: "Thomas Paine", correctSlot: null },
+      { label: "Reagan", correctSlot: null },
+      { label: "Nixon", correctSlot: null },
+      { label: "Elvis", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Can Follow 'Sun' + Can Follow 'Moon' + Can Follow 'Star'",
+    difficultyEstimate: 37,
+    labels: { A: "Can Follow 'Sun'", B: "Can Follow 'Moon'", C: "Can Follow 'Star'" },
+    tiles: [
+      { label: "Beam", correctSlot: "S1", logicNote: "Beam makes sunbeam and moonbeam, but starbeam is not a word.", fact: "A sunbeam you see right now left the Sun a little over eight minutes ago." },
+      { label: "Burst", correctSlot: "S2", logicNote: "Burst makes sunburst and starburst, but moonburst is not a word.", fact: "Starburst candies were sold in Britain as Opal Fruits for decades before taking the American name worldwide." },
+      { label: "Dust", correctSlot: "S3", logicNote: "Dust makes moondust and stardust, but sundust is not a word.", fact: "Stardust is literal: the calcium in your bones and the iron in your blood were forged inside stars that died long before the Sun was born." },
+      { label: "Less", correctSlot: "S4", logicNote: "Less makes sunless, moonless, and starless.", fact: "On a clear, moonless night far from city lights, the naked eye can pick out roughly 2,500 stars." },
+      { label: "Burn", correctSlot: null },
+      { label: "Walk", correctSlot: null },
+      { label: "Ship", correctSlot: null },
+      { label: "Doorbell", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2027-01-06",
+  easy: {
+    title: "A Vegetable + Orange + Eaten Raw",
+    difficultyEstimate: 82,
+    labels: { A: "A Vegetable", B: "Orange", C: "Eaten Raw" },
+    tiles: [
+      { label: "Sweet Potato", correctSlot: "S1", logicNote: "A sweet potato is an orange vegetable, but it is baked, roasted, or mashed, not eaten raw.", fact: "The orange sweet potatoes Americans often call yams are not yams at all; true yams are starchy tubers from Africa and Asia." },
+      { label: "Celery", correctSlot: "S2", logicNote: "Celery is a vegetable eaten raw, but it is green, not orange.", fact: "Celery was once so prized in America that Victorian hosts displayed it on the table in special glass vases." },
+      { label: "Cantaloupe", correctSlot: "S3", logicNote: "Cantaloupe is orange and eaten raw, but it is a fruit, not a vegetable.", fact: "Cantaloupe is named for Cantalupo, a papal estate near Rome where the melon was grown in the 1700s." },
+      { label: "Carrot", correctSlot: "S4", logicNote: "A carrot is an orange vegetable that is eaten raw.", fact: "Carrots were mostly purple and white until Dutch growers bred the orange variety in the 1600s." },
+      { label: "Artichoke", correctSlot: null },
+      { label: "Basketball", correctSlot: null },
+      { label: "Sushi", correctSlot: null },
+      { label: "Blanket", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Cartoon Dog + A Disney Character + Also an Everyday Word",
+    difficultyEstimate: 50,
+    labels: { A: "A Cartoon Dog", B: "A Disney Character", C: "Also an Everyday Word" },
+    tiles: [
+      { label: "Pongo", correctSlot: "S1", logicNote: "Pongo is the Disney dalmatian dad in 101 Dalmatians, but pongo is not an everyday word.", fact: "Pongo and Perdita end up with 99 puppies, and Disney animators used Xerox copying to get all those spots on screen in 1961." },
+      { label: "Snoopy", correctSlot: "S2", logicNote: "Snoopy is a cartoon dog and snoopy means nosy, but he belongs to Peanuts, not Disney.", fact: "Snoopy has been NASA's safety mascot since 1968, and the Apollo 10 lunar module was nicknamed Snoopy." },
+      { label: "Grumpy", correctSlot: "S3", logicNote: "Grumpy is a Disney dwarf and an everyday word, but he is a dwarf, not a dog.", fact: "Before settling on the seven dwarfs, Walt Disney's team considered names like Jumpy, Deafy, and Burpy." },
+      { label: "Goofy", correctSlot: "S4", logicNote: "Goofy is a cartoon dog, a Disney character, and an everyday word for silly.", fact: "Goofy debuted in 1932 under the name Dippy Dawg and did not become Goofy until a few years later." },
+      { label: "Odie", correctSlot: null },
+      { label: "Elsa", correctSlot: null },
+      { label: "Lazy", correctSlot: null },
+      { label: "Microwave", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Has an NBA Team + Has an NFL Team + A State Capital",
+    difficultyEstimate: 38,
+    labels: { A: "Has an NBA Team", B: "Has an NFL Team", C: "A State Capital" },
+    tiles: [
+      { label: "Philadelphia", correctSlot: "S1", logicNote: "Philadelphia has the 76ers and the Eagles, but Pennsylvania's capital is Harrisburg.", fact: "Philadelphia fans famously booed Santa Claus at an Eagles game in 1968, a story the city has never lived down." },
+      { label: "Salt Lake City", correctSlot: "S2", logicNote: "Salt Lake City has the Jazz and is Utah's capital, but it has no NFL team.", fact: "The Jazz kept their name when they moved from New Orleans to Salt Lake City in 1979, which is why a Utah team is named for Louisiana music." },
+      { label: "Nashville", correctSlot: "S3", logicNote: "Nashville has the Titans and is Tennessee's capital, but it has no NBA team.", fact: "The Titans arrived as the Houston Oilers in 1997 and played two seasons as the Tennessee Oilers before taking their new name." },
+      { label: "Atlanta", correctSlot: "S4", logicNote: "Atlanta has the Hawks, the Falcons, and the Georgia state capitol.", fact: "Atlanta became Georgia's capital in 1868, and it hosted the Summer Olympics in 1996." },
+      { label: "Austin", correctSlot: null },
+      { label: "Green Bay", correctSlot: null },
+      { label: "Memphis", correctSlot: null },
+      { label: "Tulsa", correctSlot: null }
+    ]
+  }
+},
+  {
+  date: "2027-01-05",
+  easy: {
+    title: "A Fruit + Red + Found in a Pie",
+    difficultyEstimate: 82,
+    labels: { A: "A Fruit", B: "Red", C: "Found in a Pie" },
+    tiles: [
+      { label: "Pomegranate", correctSlot: "S1", logicNote: "A pomegranate is a red fruit, but nobody bakes it into a pie.", fact: "A single pomegranate can hold more than 600 seeds, each wrapped in its own juicy red coating." },
+      { label: "Blueberry", correctSlot: "S2", logicNote: "Blueberries are a fruit found in pies, but they are blue, not red.", fact: "Maine grows most of the world's wild blueberries, and blueberries are one of the very few naturally blue foods." },
+      { label: "Rhubarb", correctSlot: "S3", logicNote: "Rhubarb is red and found in pies, but it is a vegetable, not a fruit.", fact: "Rhubarb stalks are safe to eat, but the big leaves are poisonous because they are loaded with oxalic acid." },
+      { label: "Cherry", correctSlot: "S4", logicNote: "A cherry is a red fruit that is found in pies.", fact: "The cherry trees around Washington, DC's Tidal Basin were a gift of about 3,000 trees from the mayor of Tokyo in 1912." },
+      { label: "Mango", correctSlot: null },
+      { label: "Stop Sign", correctSlot: null },
+      { label: "Pecan", correctSlot: null },
+      { label: "Keyboard", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A European City + A Food Is Named After It + In Germany",
+    difficultyEstimate: 50,
+    labels: { A: "A European City", B: "A Food Is Named After It", C: "In Germany" },
+    tiles: [
+      { label: "Vienna", correctSlot: "S1", logicNote: "Vienna is a European city that gave its name to the Vienna sausage, but it is in Austria, not Germany.", fact: "In Vienna the sausage Americans call a wiener is known as a Frankfurter, while in Frankfurt it is called a Wiener." },
+      { label: "Munich", correctSlot: "S2", logicNote: "Munich is a European city in Germany, but no food is named after it.", fact: "Munich's Oktoberfest began in 1810 as a public party for the wedding of Crown Prince Ludwig, and the city simply kept celebrating every year." },
+      { label: "Black Forest", correctSlot: "S3", logicNote: "The Black Forest is in Germany and gave its name to Black Forest cake, but it is a mountain region, not a city.", fact: "Black Forest cake is named less for the trees than for kirsch, the cherry brandy from the region that soaks the cake." },
+      { label: "Hamburg", correctSlot: "S4", logicNote: "Hamburg is a European city in Germany, and the hamburger is named after it.", fact: "The hamburger traces back to Hamburg steak, a minced beef dish German immigrants brought to American port cities in the 1800s." },
+      { label: "Barcelona", correctSlot: null },
+      { label: "Buffalo", correctSlot: null },
+      { label: "Autobahn", correctSlot: null },
+      { label: "Accordion", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Can Precede 'Board' + Can Precede 'Light' + Can Precede 'Line'",
+    difficultyEstimate: 37,
+    labels: { A: "Can Precede 'Board'", B: "Can Precede 'Light'", C: "Can Precede 'Line'" },
+    tiles: [
+      { label: "Star", correctSlot: "S1", logicNote: "Star makes starboard and starlight, but starline is not a word.", fact: "Starboard comes from the Old English steer board, the steering oar that hung off the right side of early ships." },
+      { label: "Base", correctSlot: "S2", logicNote: "Base makes baseboard and baseline, but baselight is not a word.", fact: "Baseboards exist mostly to hide the gap builders leave where a wall meets the floor." },
+      { label: "Sky", correctSlot: "S3", logicNote: "Sky makes skylight and skyline, but skyboard is not a word.", fact: "Skyline originally meant the horizon itself, long before it described a city's silhouette." },
+      { label: "Head", correctSlot: "S4", logicNote: "Head makes headboard, headlight, and headline.", fact: "The New York Post's 1983 headline Headless Body in Topless Bar is still taught in journalism classes." },
+      { label: "Surf", correctSlot: null },
+      { label: "Flash", correctSlot: null },
+      { label: "Finish", correctSlot: null },
+      { label: "Velvet", correctSlot: null }
+    ]
+  }
+},
+  {
   date: "2027-01-04",
   easy: {
     title: "A Body of Water + Salty + Named After a Color",
