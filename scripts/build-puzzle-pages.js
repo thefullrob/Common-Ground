@@ -101,7 +101,7 @@ const head = ({ title, description, canonical }) => `<!DOCTYPE html>
   <a class="brand" href="/">COMMON GROUND</a>
 `;
 const foot = `
-  <p class="foot">Common Ground is a free daily Venn diagram word game. <a href="/">Play today's puzzle</a> · <a href="/puzzles/">All past puzzles</a></p>
+  <p class="foot">Common Ground is a free daily Venn diagram word game. <a href="/">Play today's puzzle</a> · <a href="/puzzles/">All past puzzles</a><br>Also daily: <a href="/regatta/">Ghost Regatta, a free racing game</a></p>
 </div>
 </body>
 </html>
@@ -173,7 +173,8 @@ function indexPage() {
 }
 
 function sitemap() {
-  const urls = [`${SITE}/`, `${SITE}/puzzles/`, ...days.map((d) => `${SITE}/puzzles/${d.date}/`)];
+  const race = ['', 'how-to-play/', 'sailing-game/', 'jet-ski-game/', 'hoverboard-game/', 'hang-gliding-game/'].map((p) => `${SITE}/regatta/${p}`); // Ghost Regatta, the daily racing game
+  const urls = [`${SITE}/`, `${SITE}/puzzles/`, ...race, ...days.map((d) => `${SITE}/puzzles/${d.date}/`)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
