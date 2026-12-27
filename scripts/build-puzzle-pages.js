@@ -1,7 +1,7 @@
 // Builds static "past puzzle" pages for Common Ground from daily-sets-reviewed.js.
 // Usage: node build-puzzle-pages.js <path-to-daily-sets-reviewed.js> <output-dir> [today YYYY-MM-DD]
 // Writes <output-dir>/puzzles/<date>/index.html, <output-dir>/puzzles/index.html,
-// <output-dir>/sitemap.xml. Only days BEFORE today, and only days where every board has
+// <output-dir>/sitemap.xml. The sitemap also lists the Ghost Regatta pages. Only days BEFORE today, and only days where every board has
 // explanations and facts. Never touches the game's own files.
 const fs = require('fs');
 const path = require('path');
