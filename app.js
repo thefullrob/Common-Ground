@@ -1741,7 +1741,7 @@ function openSubmitModal(source = "unknown") {
   if (!modal) return;
   closeDailyCompleteModal();
   modal.hidden = false;
-  trackEvent("submit_puzzle_open", { source });
+  trackEvent("submit_puzzle_open", { opened_from: source });
 }
 function closeSubmitModal() { const modal = document.getElementById("submit-modal"); if (modal) modal.hidden = true; }
 function wireSubmitModal() {
@@ -1827,7 +1827,7 @@ function renderRetentionPanels({ freezeEarned = false } = {}) {
 
 document.getElementById("dc-saveapp-btn")?.addEventListener("click", (event) => {
   safeSetStorage(SAVE_APP_PROMPT_KEY, "99");
-  trackEvent("save_app_click", { source: "daily_complete" });
+  trackEvent("save_app_click", { opened_from: "daily_complete" });
   closeDailyCompleteModal();
   triggerAddToHomeScreen(event);
 });
@@ -1837,11 +1837,11 @@ wireSubmitModal();
 /* ---- Extra analytics for existing UI ---- */
 tutorialSkipBtn?.addEventListener("click", () => trackEvent("tutorial_dismiss", { method: "skip" }));
 tutorialStartBtn?.addEventListener("click", () => trackEvent("tutorial_dismiss", { method: "start_playing" }));
-launchHowBtn?.addEventListener("click", () => trackEvent("tutorial_open", { source: "launch" }));
+launchHowBtn?.addEventListener("click", () => trackEvent("tutorial_open", { opened_from: "launch" }));
 archiveBtn?.addEventListener("click", () => trackEvent("archive_open", {}));
 statsBtn?.addEventListener("click", () => trackEvent("stats_open", {}));
 badgesBtn?.addEventListener("click", () => trackEvent("badges_open", {}));
-homeScreenTriggerEls.forEach((button) => button?.addEventListener("click", () => trackEvent("save_app_click", { source: button?.id || "nav" })));
+homeScreenTriggerEls.forEach((button) => button?.addEventListener("click", () => trackEvent("save_app_click", { opened_from: button?.id || "nav" })));
 
 stats = loadStats();
 applyStreakFreezes();
