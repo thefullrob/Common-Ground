@@ -45,6 +45,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(freshRequest)
         .then((response) => {
+          // A page address without its last slash redirects. Hand that back so the browser can follow it.
+          if (response && response.type === 'opaqueredirect') return response;
           if (!response || !response.ok) throw new Error('Fresh fetch failed');
           return response;
         })
