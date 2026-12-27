@@ -54,6 +54,7 @@ button{cursor:pointer}
 .pday{display:flex;align-items:center;gap:12px;width:100%;padding:8px;margin:0 0 10px;border:2px solid var(--ink);border-radius:16px;background:#fff;color:inherit;text-align:left}.pday img{flex:none;width:112px;height:92px;object-fit:cover;object-position:27% 60%;border-radius:10px;background:#2676a7}.pday .w{display:grid;gap:1px;min-width:0;font-size:16px;line-height:1.25;font-weight:600}.pday .w b{font:italic 800 23px/1.05 "Barlow Condensed",sans-serif}.own4{display:grid;grid-template-columns:1fr 1fr;gap:1px 8px}.own4 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pday small{font-size:14.5px;font-weight:600;opacity:.8}#arch>p{margin:4px 0 12px}#archB,#back{padding:6px 0 8px;margin:0;width:auto}#archR{margin-top:16px}
 .rec{display:grid;gap:2px;background:var(--sun);border-radius:14px;padding:10px 12px;margin:0 0 14px}.rec b{font-size:15px}.rec span{font:italic 800 25px/1.1 "Barlow Condensed",sans-serif}.rec button{margin:7px 0 0;min-height:46px;background:var(--ink);color:#fff;border-radius:12px;border:0;font-size:18px}
 #about{margin:18px 0 0;font-size:16px;line-height:1.7;text-align:center;opacity:.85}#about .link{padding:0;margin:0;font-size:inherit;display:inline;min-height:0}
+#fullW{background:#0d253612;border-radius:14px;padding:12px 14px;margin:8px 0 0}#fullW b{display:block;font-size:19px}
 #nameE{color:#c4201a;font-weight:700;margin:6px 0 0}#name[aria-invalid]{border-color:#c4201a;box-shadow:0 0 0 3px #e5322d44}#name::placeholder{font-size:17px}
 #fire[hidden],.done .pad,.done #fire,.done #pauseB{display:none}
 #res button,#res input,#res textarea{transition:opacity .25s}#res.wait button,#res.wait input,#res.wait textarea{visibility:hidden;opacity:0}
@@ -97,8 +98,9 @@ input{width:100%;height:48px;border:2px solid var(--ink);border-radius:12px;back
   <div class="board"></div>
   <button class="plain" id="textM" style="width:100%" hidden>Text my results</button>
   <button class="plain" id="skip" style="width:100%" hidden>See all four rides</button>
-  <div class="links"><button class="link" id="past">Past courses</button><button class="link" id="learn">How to play</button><button class="link" id="pasteB">Paste a ghost link</button><a class="link" href="/">Daily puzzle</a></div>
+  <div class="links"><button class="link" id="past">Past courses</button><button class="link" id="learn">How to play</button><button class="link" id="full" hidden>Full screen</button><button class="link" id="pasteB">Paste a ghost link</button><a class="link" href="/">Daily puzzle</a></div>
   <p id="about">Ghost Regatta is a free racing game in your browser, with a new course every day. No download, no sign-up. <a class="link" href="how-to-play/">Rules and tips</a>, <a class="link" href="sailing-game/">sailboat</a>, <a class="link" href="jet-ski-game/">jet ski</a>, <a class="link" href="hoverboard-game/">hoverboard</a>, <a class="link" href="hang-gliding-game/">hang glider</a></p>
+  <div id="fullW" role="status" hidden><b>Play with no address bar</b><span>iPhones only allow this from the home screen. Tap your browser's Share button (it may be under the three dots), then Add to Home Screen. Open the game from its new icon and it fills the whole screen. Type your name again the first time.</span></div>
   <div id="pasteW" hidden><label style="margin-top:10px">Paste the text your friend sent<input id="paste" autocomplete="off"></label><p id="pasteE" role="status"></p></div>
 </section>
 <section class="sheet" id="arch" hidden>
@@ -123,6 +125,7 @@ input{width:100%;height:48px;border:2px solid var(--ink);border-radius:12px;back
   <h2>Paused</h2><p id="pinfo"></p>
   <button class="go" id="resume">Keep racing</button>
   <button class="go alt" id="restart">Restart race</button>
+  <button class="plain" id="full2" style="width:100%" hidden>Full screen</button>
   <div class="row"><button class="plain" id="mute2"></button><button class="plain" id="quit">Back to start</button></div>
 </section></div>
 <button id="mute">Sound on</button>
@@ -830,6 +833,16 @@ document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.prev
 /* pause: freezes the race and all sound; coming back gives a short count so nobody is caught out */
 function pause(){if(mode!=='race'||paused||(land?land.hit:race.b[0].fin))return;paused=true;ptr.clear();held=false;for(const k in keys)keys[k]=0;steer();inp.fire=false;set('pinfo',C.name+', '+$('lap').textContent.toLowerCase()+', '+$('time').textContent);$('pausedW').hidden=false;hush?.pause();ac?.suspend();$('resume').focus({preventScroll:true})}
 function unpause(){paused=false;$('pausedW').hidden=true;hush?.play().catch(()=>{});wake()}
+// Full screen: a choice that sticks, so each race goes back to it. iPhones don't allow it for web games, so there it explains the home screen way
+const root=document.documentElement,fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),fsCan=own&&!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!!(root.requestFullscreen||root.webkitRequestFullscreen),
+  fsApp=navigator.standalone||(!fsOn()&&matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches);let fsMine=false;
+const fsLab=()=>{$('full').textContent=$('full2').textContent=fsOn()?'Exit full screen':'Full screen'};
+function goFull(){if(!fsCan||fsApp||fsOn())return;try{const q=root.requestFullscreen?root.requestFullscreen({navigationUI:'hide'}):root.webkitRequestFullscreen();q?.catch?.(()=>{})}catch{}}
+function setFull(){if(!fsCan){$('fullW').hidden=!$('fullW').hidden;if(!$('fullW').hidden)$('fullW').scrollIntoView({block:'nearest'});return}
+  if(fsOn()){fsMine=true;store.set('full','0');(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{store.set('full','1');goFull()}}
+$('full').hidden=fsApp||!(fsCan||own&&IOS);$('full2').hidden=fsApp||!fsCan;$('full').onclick=$('full2').onclick=setFull;
+for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{fsLab();if(!fsOn()&&!fsMine&&!document.hidden){store.set('full','0');pause()}fsMine=false});
+for(const b of['start','again','ride','restart'])$(b).addEventListener('click',()=>{if(store.get('full')==='1')goFull()});
 $('pauseB').onclick=pause;$('resume').onclick=()=>{unpause();hold=race.f>0?120:0};$('restart').onclick=()=>{unpause();prac?practice():begin()};$('quit').onclick=()=>{unpause();menu()};
 addEventListener('keydown',e=>{if(mode==='race'&&(e.key==='Escape'||e.key==='p'))paused?$('resume').click():pause()});
 /* screens */
