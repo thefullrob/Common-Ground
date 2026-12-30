@@ -173,7 +173,7 @@ function indexPage() {
 }
 
 function sitemap() {
-  const race = ['', 'how-to-play/', 'sailing-game/', 'jet-ski-game/', 'hoverboard-game/', 'hang-gliding-game/'].map((p) => `${SITE}/regatta/${p}`); // Ghost Regatta, the daily racing game
+  const race = ['', 'how-to-play/', 'sailing-game/', 'jet-ski-game/', 'hoverboard-game/', 'hang-gliding-game/', 'snowboarding-game/'].map((p) => `${SITE}/regatta/${p}`); // Ghost Regatta, the daily racing game
   const urls = [`${SITE}/`, `${SITE}/puzzles/`, ...race, ...days.map((d) => `${SITE}/puzzles/${d.date}/`)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
