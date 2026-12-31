@@ -20,6 +20,251 @@
 window.COMMON_GROUND_DAILY_SETS = [
 
   {
+  date: "2027-01-14",
+  easy: {
+    title: "Sold at a Bakery + Has a Hole in the Middle + Sweet",
+    difficultyEstimate: 82,
+    labels: { A: "Sold at a Bakery", B: "Has a Hole in the Middle", C: "Sweet" },
+    tiles: [
+      { label: "Bagel", correctSlot: "S1", logicNote: "A bagel is sold at bakeries and has a hole in the middle, but it is savory, not sweet.", fact: "Bagels get their chewy crust from being boiled in water before they are baked, a step almost no other bread takes." },
+      { label: "Cupcake", correctSlot: "S2", logicNote: "A cupcake is a sweet treat sold at bakeries, but it has no hole in the middle.", fact: "The earliest known cupcake recipe appeared in an American cookbook in 1796, and the name came from baking the batter in small cups." },
+      { label: "Life Savers", correctSlot: "S3", logicNote: "Life Savers are sweet and have a hole in the middle, but you buy them at a candy counter, not a bakery.", fact: "Life Savers were introduced in 1912 as a candy that would not melt in summer like chocolate, and the hole was punched so the mints looked like tiny life preservers." },
+      { label: "Donut", correctSlot: "S4", logicNote: "A donut is a sweet treat sold at every bakery, and it has a hole in the middle.", fact: "The first Krispy Kreme shop, opened in Winston-Salem, North Carolina in 1937, cut a hole in its wall to sell hot doughnuts straight to people on the sidewalk." },
+      { label: "Baguette", correctSlot: null },
+      { label: "Tire", correctSlot: null },
+      { label: "Honey", correctSlot: null },
+      { label: "Paperclip", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "An Inventor + A Company Bears Their Name + Lived in the 1800s",
+    difficultyEstimate: 50,
+    labels: { A: "An Inventor", B: "A Company Bears Their Name", C: "Lived in the 1800s" },
+    tiles: [
+      { label: "Dyson", correctSlot: "S1", logicNote: "James Dyson is an inventor with a company named after him, but he was born in 1947, long after the 1800s.", fact: "James Dyson built 5,127 prototypes over five years before his first bagless vacuum cleaner worked the way he wanted." },
+      { label: "Morse", correctSlot: "S2", logicNote: "Samuel Morse invented the telegraph code that bears his name in the 1800s, but no company is named after him.", fact: "The first official telegraph message Samuel Morse sent, from Washington to Baltimore in 1844, read 'What hath God wrought'." },
+      { label: "Macy", correctSlot: "S3", logicNote: "Rowland Hussey Macy lived in the 1800s and his name is still on the department store he founded, but he was a merchant, not an inventor.", fact: "The first Macy's Thanksgiving Day Parade in 1924 featured live animals borrowed from the Central Park Zoo; the giant balloons did not arrive until 1927." },
+      { label: "Edison", correctSlot: "S4", logicNote: "Thomas Edison was an 1800s inventor, and companies such as Con Edison still carry his name.", fact: "Edison set his Menlo Park lab the goal of a minor invention every ten days and a big one every six months, and he ended up with 1,093 US patents." },
+      { label: "Archimedes", correctSlot: null },
+      { label: "Dell", correctSlot: null },
+      { label: "Jane Austen", correctSlot: null },
+      { label: "Teaspoon", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Can Follow 'Dog' + Can Follow 'Cat' + Can Follow 'Horse'",
+    difficultyEstimate: 36,
+    labels: { A: "Can Follow 'Dog'", B: "Can Follow 'Cat'", C: "Can Follow 'Horse'" },
+    tiles: [
+      { label: "Fight", correctSlot: "S1", logicNote: "Dogfight and catfight are both everyday words, but nobody says horsefight.", fact: "The word dogfight for aerial combat dates to World War I, when pilots in open-cockpit biplanes twisted and turned to get behind one another." },
+      { label: "Race", correctSlot: "S2", logicNote: "Dog races and horse races are both real events, but there is no such thing as a cat race.", fact: "The Kentucky Derby, first run in 1875, is the longest continuously held sporting event in the United States." },
+      { label: "Woman", correctSlot: "S3", logicNote: "Catwoman and horsewoman are both words, but dog woman is not.", fact: "Catwoman first appeared in Batman #1 in 1940 as a jewel thief called simply 'the Cat', and only later picked up her trademark costume." },
+      { label: "Show", correctSlot: "S4", logicNote: "Dog shows, cat shows and horse shows are all real competitions.", fact: "The Westminster Kennel Club Dog Show, first held in 1877, is the second-oldest continuously held sporting event in the US, behind only the Kentucky Derby." },
+      { label: "Wood", correctSlot: null },
+      { label: "Nip", correctSlot: null },
+      { label: "Power", correctSlot: null },
+      { label: "Lamp", correctSlot: null }
+    ]
+  }
+},
+
+  {
+  date: "2027-01-13",
+  easy: {
+    title: "A Fish + Lives in Freshwater + Served in Restaurants",
+    difficultyEstimate: 81,
+    labels: { A: "A Fish", B: "Lives in Freshwater", C: "Served in Restaurants" },
+    tiles: [
+      { label: "Goldfish", correctSlot: "S1", logicNote: "A goldfish is a freshwater fish, but it belongs in a bowl, not on a restaurant menu.", fact: "Goldfish were first bred for their color in China more than a thousand years ago, and a well-kept one can live for decades; the record holder reached 43." },
+      { label: "Tuna", correctSlot: "S2", logicNote: "Tuna is a fish served in restaurants everywhere, but it lives in the open ocean, not freshwater.", fact: "A single bluefin tuna sold for a record 333.6 million yen, about 3.1 million dollars, at Tokyo's New Year fish auction in 2019." },
+      { label: "Frog", correctSlot: "S3", logicNote: "Frogs live in freshwater ponds and frog legs are served in restaurants, but a frog is an amphibian, not a fish.", fact: "France eats an estimated 4,000 tons of frog legs a year, and most of them are imported from Indonesia." },
+      { label: "Trout", correctSlot: "S4", logicNote: "Trout is a freshwater fish that shows up on restaurant menus across the country.", fact: "Rainbow trout are native to the Pacific coast of North America but have been stocked so widely that they now swim on every continent except Antarctica." },
+      { label: "Clownfish", correctSlot: null },
+      { label: "Beaver", correctSlot: null },
+      { label: "Chicken", correctSlot: null },
+      { label: "Wheelbarrow", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "Has Hosted the Olympics + In Asia + A National Capital",
+    difficultyEstimate: 51,
+    labels: { A: "Has Hosted the Olympics", B: "In Asia", C: "A National Capital" },
+    tiles: [
+      { label: "Nagano", correctSlot: "S1", logicNote: "Nagano hosted the 1998 Winter Olympics and is in Japan, but Japan's capital is Tokyo.", fact: "The 1998 Nagano Games were the first Winter Olympics to include snowboarding and women's ice hockey." },
+      { label: "London", correctSlot: "S2", logicNote: "London has hosted the Olympics and is the capital of the United Kingdom, but it is in Europe, not Asia.", fact: "London is the only city to have hosted the Summer Olympics three times: 1908, 1948 and 2012." },
+      { label: "Bangkok", correctSlot: "S3", logicNote: "Bangkok is the capital of Thailand in Asia, but it has never hosted the Olympics.", fact: "Bangkok's full ceremonial Thai name runs to more than 160 letters and is often listed as the longest place name in the world." },
+      { label: "Tokyo", correctSlot: "S4", logicNote: "Tokyo is the capital of Japan in Asia and has hosted the Summer Olympics twice.", fact: "Tokyo hosted the Summer Olympics in 1964 and again in 2021, after the 2020 Games were pushed back a year by the pandemic." },
+      { label: "Los Angeles", correctSlot: null },
+      { label: "Mumbai", correctSlot: null },
+      { label: "Ottawa", correctSlot: null },
+      { label: "Harmonica", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Fishing Term + A Movie Term + An Internet Term",
+    difficultyEstimate: 37,
+    labels: { A: "A Fishing Term", B: "A Movie Term", C: "An Internet Term" },
+    tiles: [
+      { label: "Cast", correctSlot: "S1", logicNote: "You cast a fishing line and a movie has a cast, but cast is not an internet term.", fact: "A fly-fishing cast lands a nearly weightless fly by using the weight of the line itself, which is why fly line is thick and heavy compared with ordinary fishing line." },
+      { label: "Net", correctSlot: "S2", logicNote: "Anglers haul fish in with a net and the Net is a nickname for the internet, but it is not a movie term.", fact: "The word Internet first appeared in 1974 as shorthand for 'internetworking', and the capital I held on for decades until the Associated Press switched to lowercase internet in 2016." },
+      { label: "Zoom", correctSlot: "S3", logicNote: "A movie camera zooms in on a scene and people meet on Zoom over the internet, but it is not a fishing term.", fact: "The slow zoom shot became a signature of 1970s filmmaking, and in the first months of 2020 the video-call company Zoom went from 10 million daily meeting participants to 300 million." },
+      { label: "Reel", correctSlot: "S4", logicNote: "You wind a fishing line onto a reel, movies were shot on reels of film, and a Reel is a short video posted on Instagram.", fact: "The earliest known pictures of fishing reels appear in Chinese paintings from around the 12th century, hundreds of years before Europeans wrote about them." },
+      { label: "Lure", correctSlot: null },
+      { label: "Sequel", correctSlot: null },
+      { label: "Hashtag", correctSlot: null },
+      { label: "Violin", correctSlot: null }
+    ]
+  }
+},
+
+  {
+  date: "2027-01-12",
+  easy: {
+    title: "A Candy + Chewy + Fruit-Flavored",
+    difficultyEstimate: 81,
+    labels: { A: "A Candy", B: "Chewy", C: "Fruit-Flavored" },
+    tiles: [
+      { label: "Caramel", correctSlot: "S1", logicNote: "Caramel is a chewy candy, but it tastes of cooked sugar and butter, not fruit.", fact: "Caramel forms when sugar is heated to around 340 degrees Fahrenheit and breaks down into hundreds of new compounds that give it its color and flavor." },
+      { label: "Jolly Rancher", correctSlot: "S2", logicNote: "A Jolly Rancher is a fruit-flavored candy, but it is a hard candy you suck on, not a chewy one.", fact: "Jolly Rancher began in 1949 as a small Colorado candy company, and its founders picked the name because it sounded friendly and Western." },
+      { label: "Gummy Vitamins", correctSlot: "S3", logicNote: "Gummy vitamins are chewy and fruit flavored, but they are a supplement, not a candy.", fact: "Gummy vitamins were first aimed at children in the late 1990s, but adults now buy the majority of them." },
+      { label: "Skittles", correctSlot: "S4", logicNote: "Skittles are a chewy, fruit-flavored candy.", fact: "Skittles were first made in Britain in 1974 and imported to the US until American production began in 1982; the 'Taste the Rainbow' slogan arrived in 1994." },
+      { label: "Chocolate Bar", correctSlot: null },
+      { label: "Beef Jerky", correctSlot: null },
+      { label: "Lemonade", correctSlot: null },
+      { label: "Hammer", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Tom Hanks Movie + Set at Sea + Based on a True Story",
+    difficultyEstimate: 50,
+    labels: { A: "A Tom Hanks Movie", B: "Set at Sea", C: "Based on a True Story" },
+    tiles: [
+      { label: "Cast Away", correctSlot: "S1", logicNote: "Cast Away stars Tom Hanks stranded on an island after a plane crash at sea, but its story is fiction.", fact: "Wilson the volleyball was dreamed up by screenwriter William Broyles Jr., who stranded himself on a beach for research and found a volleyball washed ashore." },
+      { label: "Apollo 13", correctSlot: "S2", logicNote: "Apollo 13 stars Tom Hanks in the true story of the 1970 moon mission, but it is set in space, not at sea.", fact: "The movie line 'Houston, we have a problem' tidies up what Jim Lovell actually radioed in 1970: 'Houston, we've had a problem.'" },
+      { label: "The Perfect Storm", correctSlot: "S3", logicNote: "The Perfect Storm is set at sea and based on a real 1991 fishing disaster, but it stars George Clooney, not Tom Hanks.", fact: "The Perfect Storm tells the story of the Andrea Gail, a Gloucester swordfishing boat lost with all six crew in the 1991 nor'easter that gave the film its name." },
+      { label: "Captain Phillips", correctSlot: "S4", logicNote: "Captain Phillips stars Tom Hanks in the true story of a cargo ship hijacked by pirates at sea.", fact: "Captain Phillips recreates the 2009 seizure of the Maersk Alabama, the first American cargo ship taken by pirates in about 200 years." },
+      { label: "Forrest Gump", correctSlot: null },
+      { label: "Jaws", correctSlot: null },
+      { label: "Schindler's List", correctSlot: null },
+      { label: "Shrek", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Hides an Animal + A Place + Found in a Kitchen",
+    difficultyEstimate: 37,
+    labels: { A: "Hides an Animal", B: "A Place", C: "Found in a Kitchen" },
+    tiles: [
+      { label: "Moscow", correctSlot: "S1", logicNote: "Moscow hides a cow in its letters and is a place, but you will not find it in a kitchen.", fact: "Moscow's Kremlin is the largest active fortress in Europe, with red brick walls running nearly a mile and a half around the old citadel." },
+      { label: "Grater", correctSlot: "S2", logicNote: "A grater hides a rat in its letters and is found in a kitchen, but it is a tool, not a place.", fact: "The cheese grater is credited to a French inventor named Francois Boullier in the 1540s, who wanted a way to use up cheese that had gone too hard to eat." },
+      { label: "Breakfast Nook", correctSlot: "S3", logicNote: "A breakfast nook is a place found in a kitchen, but no animal hides in its letters.", fact: "Breakfast nooks became fashionable in the 1920s and 30s, when house plans began carving a small built-in seating corner out of the kitchen for informal meals." },
+      { label: "Pantry", correctSlot: "S4", logicNote: "A pantry hides an ant in its letters, is a place, and is found in a kitchen.", fact: "The word pantry comes from the Old French paneterie, a bread room, from pain, the French word for bread." },
+      { label: "Dogma", correctSlot: null },
+      { label: "Attic", correctSlot: null },
+      { label: "Spatula", correctSlot: null },
+      { label: "Piano", correctSlot: null }
+    ]
+  }
+},
+
+  {
+  date: "2027-01-11",
+  easy: {
+    title: "Found in a Garage + Has Wheels + Has an Engine",
+    difficultyEstimate: 82,
+    labels: { A: "Found in a Garage", B: "Has Wheels", C: "Has an Engine" },
+    tiles: [
+      { label: "Bicycle", correctSlot: "S1", logicNote: "A bicycle hangs in plenty of garages and has two wheels, but your legs are the engine.", fact: "The first pedal bicycles of the 1860s were nicknamed boneshakers because their iron-rimmed wheels rattled riders over cobblestones." },
+      { label: "Chainsaw", correctSlot: "S2", logicNote: "A chainsaw lives in the garage and has a small gas engine, but it has no wheels.", fact: "The chainsaw was first developed in the late 1700s as a surgical tool for cutting bone, decades before anyone used one on a tree." },
+      { label: "Locomotive", correctSlot: "S3", logicNote: "A locomotive has wheels and a powerful engine, but it lives in a rail yard, not a garage.", fact: "Union Pacific's Big Boy locomotives of the 1940s were among the largest steam engines ever built, each stretching more than 132 feet and weighing about 1.2 million pounds." },
+      { label: "Car", correctSlot: "S4", logicNote: "A car is parked in the garage and has both wheels and an engine.", fact: "The first speeding ticket in the United States went to a New York City cab driver in 1899 for racing along at 12 miles per hour." },
+      { label: "Toolbox", correctSlot: null },
+      { label: "Shopping Cart", correctSlot: null },
+      { label: "Submarine", correctSlot: null },
+      { label: "Teacup", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A Music Genre + Also an Everyday Word + Originated in the US",
+    difficultyEstimate: 50,
+    labels: { A: "A Music Genre", B: "Also an Everyday Word", C: "Originated in the US" },
+    tiles: [
+      { label: "Classical", correctSlot: "S1", logicNote: "Classical is a music genre and an everyday word for anything traditional, but the music was born in Europe, not the US.", fact: "The term classical music was not widely used until the early 1800s, after the era it describes, when listeners began looking back at Haydn, Mozart and Beethoven as the classics." },
+      { label: "Hip-Hop", correctSlot: "S2", logicNote: "Hip-hop is a music genre that started in the Bronx in the 1970s, but the words have no everyday meaning outside music.", fact: "Hip-hop is often dated to August 11, 1973, when DJ Kool Herc spun records at his sister's back-to-school party on Sedgwick Avenue in the Bronx." },
+      { label: "Skateboard", correctSlot: "S3", logicNote: "Skateboard is an everyday word for something invented by California surfers, but it is not a music genre.", fact: "Skateboarding began in 1950s California as sidewalk surfing, when surfers bolted roller-skate wheels to planks so they could ride on days with no waves." },
+      { label: "Rock", correctSlot: "S4", logicNote: "Rock is a music genre that grew out of 1950s America, and a rock is also an everyday word for a stone.", fact: "The phrase rock and roll was popularized by Cleveland disc jockey Alan Freed in the early 1950s, and the city later landed the Rock and Roll Hall of Fame largely because of him." },
+      { label: "Reggae", correctSlot: null },
+      { label: "Pizza", correctSlot: null },
+      { label: "Hollywood", correctSlot: null },
+      { label: "Stonehenge", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "A Computer Term + Something You Eat + Means a Small Piece",
+    difficultyEstimate: 37,
+    labels: { A: "A Computer Term", B: "Something You Eat", C: "Means a Small Piece" },
+    tiles: [
+      { label: "Cookie", correctSlot: "S1", logicNote: "A cookie is a small file a website stores on your computer and a treat you eat, but cookie does not mean a small piece of something.", fact: "Browser cookies were invented in 1994 by Netscape programmer Lou Montulli, who borrowed the name from 'magic cookie', an older programming term for a small packet of data." },
+      { label: "Bit", correctSlot: "S2", logicNote: "A bit is the smallest unit of computer data and the word means a small piece of something, but you do not eat a bit.", fact: "The word bit, short for binary digit, was coined by statistician John Tukey in 1947 and made famous by Claude Shannon's 1948 paper that founded information theory." },
+      { label: "Nugget", correctSlot: "S3", logicNote: "A nugget is a small lump of something and chicken nuggets are something you eat, but nugget is not a computer term.", fact: "McDonald's Chicken McNuggets, launched nationwide in 1983, come in exactly four official shapes: the ball, the bell, the boot, and the bow tie." },
+      { label: "Chip", correctSlot: "S4", logicNote: "A chip is the silicon brain inside a computer, a snack you eat, and a word for a small piece broken off something.", fact: "By popular legend, the potato chip was born in 1853 in Saratoga Springs, New York, when cook George Crum sliced potatoes paper thin to spite a customer who kept sending back his fries." },
+      { label: "Mouse", correctSlot: null },
+      { label: "Pretzel", correctSlot: null },
+      { label: "Sliver", correctSlot: null },
+      { label: "Sofa", correctSlot: null }
+    ]
+  }
+},
+
+  {
+  date: "2027-01-10",
+  easy: {
+    title: "A Big Cat + Has Spots + Lives in Africa",
+    difficultyEstimate: 82,
+    labels: { A: "A Big Cat", B: "Has Spots", C: "Lives in Africa" },
+    tiles: [
+      { label: "Jaguar", correctSlot: "S1", logicNote: "A jaguar is a spotted big cat, but it lives in Central and South America, not Africa.", fact: "The jaguar has the strongest bite of any big cat for its size, powerful enough to pierce a turtle's shell or a caiman's skull." },
+      { label: "Lion", correctSlot: "S2", logicNote: "A lion is a big cat that lives in Africa, but its tawny coat has no spots.", fact: "Lions are the only cats that live in social groups, called prides, and the females do most of the hunting." },
+      { label: "Giraffe", correctSlot: "S3", logicNote: "A giraffe has spots and lives in Africa, but it is not a cat.", fact: "Each giraffe's spot pattern is unique, and the dark patches hide a web of blood vessels that help the animal release body heat." },
+      { label: "Leopard", correctSlot: "S4", logicNote: "A leopard is a spotted big cat that lives across Africa.", fact: "Leopards are strong enough to haul prey heavier than themselves up into trees, keeping their meals away from lions and hyenas." },
+      { label: "Tiger", correctSlot: null },
+      { label: "Dalmatian", correctSlot: null },
+      { label: "Hippo", correctSlot: null },
+      { label: "Saxophone", correctSlot: null }
+    ]
+  },
+  medium: {
+    title: "A US State Capital + Also a First Name + In the South",
+    difficultyEstimate: 51,
+    labels: { A: "A US State Capital", B: "Also a First Name", C: "In the South" },
+    tiles: [
+      { label: "Madison", correctSlot: "S1", logicNote: "Madison is the capital of Wisconsin and a popular first name, but Wisconsin is in the Midwest, not the South.", fact: "Madison took off as a girl's name after the 1984 movie Splash, in which Daryl Hannah's mermaid picks it off a Madison Avenue street sign." },
+      { label: "Tallahassee", correctSlot: "S2", logicNote: "Tallahassee is the capital of Florida, a Southern state, but nobody is named Tallahassee.", fact: "Tallahassee became Florida's capital in 1824 because it sat roughly halfway between the territory's two main towns at the time, St. Augustine and Pensacola." },
+      { label: "Charlotte", correctSlot: "S3", logicNote: "Charlotte is a common first name and the biggest city in North Carolina, a Southern state, but the state capital is Raleigh.", fact: "Charlotte, North Carolina is named after Queen Charlotte, the wife of King George III, which is why it is nicknamed the Queen City." },
+      { label: "Montgomery", correctSlot: "S4", logicNote: "Montgomery is the capital of Alabama, a Southern state, and a first name, as in Montgomery Clift.", fact: "Montgomery was the first capital of the Confederacy in 1861 and, 94 years later, the home of the bus boycott that made Martin Luther King Jr. a national figure." },
+      { label: "Boise", correctSlot: null },
+      { label: "Birmingham", correctSlot: null },
+      { label: "Oliver", correctSlot: null },
+      { label: "Umbrella", correctSlot: null }
+    ]
+  },
+  hard: {
+    title: "Found in a Deck of Cards + A Tennis Term + A Golf Term",
+    difficultyEstimate: 33,
+    labels: { A: "Found in a Deck of Cards", B: "A Tennis Term", C: "A Golf Term" },
+    tiles: [
+      { label: "Deuce", correctSlot: "S1", logicNote: "A deuce is the two in a deck of cards and the tied score at 40-40 in tennis, but it is not a golf term.", fact: "Deuce in tennis comes from the French 'a deux', a reminder that a player needs two points in a row from there to win the game." },
+      { label: "Club", correctSlot: "S2", logicNote: "Clubs are one of the four suits in a deck of cards and a club is what you swing in golf, but it is not a tennis term.", fact: "Golfers may carry no more than 14 clubs during a round, a limit the rules have set since 1938." },
+      { label: "Slice", correctSlot: "S3", logicNote: "A slice is a spin shot in tennis and a shot that curves badly right for a right-handed golfer, but it is not found in a deck of cards.", fact: "A golf slice happens when the clubface is open compared with the swing path, and it is the single most common miss among weekend golfers." },
+      { label: "Ace", correctSlot: "S4", logicNote: "An ace is the top card in a deck, an unreturned serve in tennis, and a hole-in-one in golf.", fact: "The odds of an average golfer making an ace on a par 3 are usually put at about 12,500 to 1." },
+      { label: "Heart", correctSlot: null },
+      { label: "Backhand", correctSlot: null },
+      { label: "Birdie", correctSlot: null },
+      { label: "Pelican", correctSlot: null }
+    ]
+  }
+},
+
+  {
   date: "2027-01-09",
   easy: {
     title: "A Shape + Has Four Sides + Has Equal Sides",
