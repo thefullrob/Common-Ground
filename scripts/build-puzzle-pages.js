@@ -1,7 +1,8 @@
 // Builds static "past puzzle" pages for Common Ground from daily-sets-reviewed.js.
 // Usage: node build-puzzle-pages.js <path-to-daily-sets-reviewed.js> <output-dir> [today YYYY-MM-DD]
 // Writes <output-dir>/puzzles/<date>/index.html, <output-dir>/puzzles/index.html,
-// <output-dir>/sitemap.xml. The sitemap also lists the Ghost Regatta pages. Only days BEFORE today, and only days where every board has
+// <output-dir>/puzzles/today/index.html (spoiler-free hints for the live puzzle, never answers),
+// <output-dir>/games-like-connections/index.html and <output-dir>/sitemap.xml. The sitemap also lists the Ghost Regatta pages. Only days BEFORE today, and only days where every board has
 // explanations and facts. Never touches the game's own files.
 const fs = require('fs');
 const path = require('path');
@@ -19,6 +20,7 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const parse = (d) => { const [y, m, day] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, day)); };
 const longDate = (d) => { const x = parse(d); return `${MONTHS[x.getUTCMonth()]} ${x.getUTCDate()}, ${x.getUTCFullYear()}`; };
+const shortDate = (d) => { const x = parse(d); return `${MONTHS[x.getUTCMonth()].slice(0, 3)} ${x.getUTCDate()}, ${x.getUTCFullYear()}`; };
 const weekday = (d) => DAYS[parse(d).getUTCDay()];
 const isSunday = (d) => parse(d).getUTCDay() === 0;
 const isRich = (set) => STAGES.every(([k]) => set[k] && set[k].tiles.filter((t) => t.correctSlot).every((t) => t.logicNote && t.fact));
@@ -101,7 +103,7 @@ const head = ({ title, description, canonical }) => `<!DOCTYPE html>
   <a class="brand" href="/">COMMON GROUND</a>
 `;
 const foot = `
-  <p class="foot">Common Ground is a free daily Venn diagram word game. <a href="/">Play today's puzzle</a> · <a href="/puzzles/">All past puzzles</a><br>Also daily: <a href="/regatta/">Ghost Regatta, a free racing game</a></p>
+  <p class="foot">Common Ground is a free daily Venn diagram word game. <a href="/">Play today's puzzle</a> · <a href="/puzzles/today/">Today's hints</a> · <a href="/puzzles/">All past puzzles</a> · <a href="https://www.instagram.com/commongroundpuzzle/">Instagram</a><br>Also daily: <a href="/regatta/">Ghost Regatta, a free racing game</a></p>
 </div>
 </body>
 </html>
@@ -109,10 +111,26 @@ const foot = `
 
 const WHERE = { S1: (l) => `${l.A} + ${l.B}`, S2: (l) => `${l.A} + ${l.C}`, S3: (l) => `${l.B} + ${l.C}`, S4: () => 'All three (the center)' };
 
-function boardHtml(levelName, p, stumper) {
+// Two gentle nudges that never name an answer: one decoy to set aside, then the center tile's first letter.
+function hintsHtml(p) {
+  const decoy = p.tiles.filter((t) => !t.correctSlot).map((t) => t.label).sort((a, b) => a.localeCompare(b))[0];
+  const center = p.tiles.find((t) => t.correctSlot === 'S4').label;
+  const words = center.trim().split(/\s+/).length;
+  return `    <details>
+      <summary>Hint 1: rule one out</summary>
+      <p>${esc(decoy)} is a decoy. Leave it in the tray.</p>
+    </details>
+    <details>
+      <summary>Hint 2: the center tile</summary>
+      <p>The tile that fits all three categories starts with ${esc(center.trim()[0].toUpperCase())}${words > 1 ? ` and is ${words} words long` : ''}.</p>
+    </details>
+`;
+}
+
+function boardHtml(levelName, p, stumper, hintsOnly) {
   const l = p.labels;
   const tilesSorted = p.tiles.map((t) => t.label).sort((a, b) => a.localeCompare(b));
-  const answers = ['S4', 'S1', 'S2', 'S3'].map((slot) => {
+  const answers = hintsOnly ? '' : ['S4', 'S1', 'S2', 'S3'].map((slot) => {
     const t = p.tiles.find((x) => x.correctSlot === slot);
     return `        <li><div class="where">${esc(WHERE[slot](l))}</div><div class="tile">${esc(t.label)}</div><p>${esc(t.logicNote)}</p><p class="fact">Did you know? ${esc(t.fact)}</p></li>`;
   }).join('\n');
@@ -129,25 +147,25 @@ function boardHtml(levelName, p, stumper) {
     <ul class="tiles">
 ${tilesSorted.map((t) => `      <li>${esc(t)}</li>`).join('\n')}
     </ul>
-    <details>
+${hintsHtml(p)}${hintsOnly ? '' : `    <details>
       <summary>Show the solution</summary>
       <ul class="ans">
 ${answers}
       </ul>
       <p class="decoys"><strong>Decoys</strong> (fit one category at most): ${decoys}</p>
     </details>
-  </section>
+`}  </section>
 `;
 }
 
 function dayPage(set, i) {
   const newer = days[i - 1]; const older = days[i + 1];
-  const title = `Common Ground Venn Diagram Puzzle for ${longDate(set.date)}: Answers and Explanations`;
-  const description = `Common Ground, the daily Venn diagram word game, for ${weekday(set.date)}, ${longDate(set.date)}. Categories: ${set.hard.title}. See all three boards with answers and why each tile fits.`.slice(0, 300);
+  const title = `${shortDate(set.date)}: Common Ground Puzzle Hints and Answers`;
+  const description = `Common Ground, the daily Venn diagram word game, for ${weekday(set.date)}, ${longDate(set.date)}. Categories: ${set.hard.title}. Spoiler-free hints first, then answers and why each tile fits.`.slice(0, 300);
   const canonical = `${SITE}/puzzles/${set.date}/`;
   const tags = [set.theme ? `<span class="tag">${esc(set.theme)}</span>` : '', isSunday(set.date) ? '<span class="tag sunday">Sunday Stumper</span>' : ''].filter(Boolean).join('');
   return head({ title, description, canonical }) + `  <h1>Common Ground Venn Diagram Puzzle: ${weekday(set.date)}, ${longDate(set.date)}</h1>
-  <p class="sub">Three boards from the daily word game where you sort tiles into a three-circle Venn diagram. Try them first, then open the solutions.</p>
+  <p class="sub">Three boards from the daily word game where you sort tiles into a three-circle Venn diagram. Start with the hints, then open the solutions when you're ready.</p>
 ${tags ? `  <div class="tags">${tags}</div>\n` : ''}  <a class="cta" href="/?day=${set.date}">Play this day's puzzle</a>
   <p class="alt"><a href="/">Or play today's puzzle</a></p>
   <div class="how"><p><strong>How it works:</strong> each board has three categories and eight tiles. Four tiles belong in the overlaps of the Venn diagram: one for each pair of categories, and one in the center that fits all three. The other four are decoys.</p></div>
@@ -156,11 +174,12 @@ ${STAGES.map(([k, name]) => boardHtml(name, set[k], k === 'hard' && isSunday(set
 }
 
 function indexPage() {
-  const title = 'Past Common Ground Puzzles: Daily Venn Diagram Word Game Archive with Answers';
+  const title = 'Past Common Ground Puzzles: Hints, Answers and Archive';
   const description = 'Every past puzzle from Common Ground, the daily Venn diagram word game, with categories, answers and explanations. Browse by date, then play today\'s puzzle free.';
   let body = head({ title, description, canonical: `${SITE}/puzzles/` }) + `  <h1>Past Common Ground puzzles</h1>
   <p class="sub">Every day's categories, answers and explanations from the daily Venn diagram word game. Today's puzzle is never listed here until the day is over.</p>
   <a class="cta" href="/">Play today's puzzle</a>
+  <p class="alt"><a href="/puzzles/today/">Stuck? See today's spoiler-free hints</a></p>
 `;
   let month = '';
   for (const set of days) {
@@ -172,9 +191,47 @@ function indexPage() {
   return body + foot;
 }
 
+function todayPage(set) {
+  const title = `Common Ground Hints for Today, ${shortDate(set.date)}`;
+  const description = `Spoiler-free hints for today's Common Ground puzzle, ${longDate(set.date)}. Two nudges for each of the Easy, Medium and Hard boards, with no answers given away.`;
+  const latest = days[0];
+  return head({ title, description, canonical: `${SITE}/puzzles/today/` }) + `  <h1>Today's Common Ground hints: ${weekday(set.date)}, ${longDate(set.date)}</h1>
+  <p class="sub" id="fresh">Two nudges for each board and no answers. The full solutions go up after the day ends.</p>
+  <script>(function(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};if(d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())>'${set.date}')document.getElementById('fresh').textContent='These hints are for ${longDate(set.date)}. Hints for the newest puzzle go up overnight, Eastern time.';})();</script>
+  <a class="cta" href="/">Play today's puzzle</a>
+${STAGES.map(([k, name]) => boardHtml(name, set[k], k === 'hard' && isSunday(set.date), true)).join('')}${latest ? `  <div class="nav"><span><a href="/puzzles/${latest.date}/">&larr; Answers for ${longDate(latest.date)}</a></span></div>\n` : ''}` + foot;
+}
+
+// Other people's games, described in our own words. Common Ground is ours and the page says so.
+const SIMILAR = [
+  ['Connections', 'https://www.nytimes.com/games/connections', 'The New York Times original. Sort words into groups of four that share a common thread.'],
+  ['4 x 3', 'https://www.hankgreen.com/fourbythree/', "Hank Green's twist. Four groups of three words, with one extra word shared by every group."],
+  ['Categories', 'https://categories.clevergoat.com', 'Sort a grid of words into four secret categories.'],
+  ['Word Grid', 'https://wordgrid.clevergoat.com', 'Fill each cell with a word that fits both its row and its column. A good pick if you like overlaps.'],
+  ['GeoConnections', 'https://geoconnections.net', 'Group geography clues that share a theme.'],
+  ['Connectrade', 'https://oec.world/en/games/connectrade', 'Group exported products by the country they are tied to.'],
+  ['Harmonies', 'https://harmonies.io', 'Find groups of four that share a musical theme.'],
+];
+function similarPage() {
+  const title = 'Games Like NYT Connections: 8 Daily Puzzles to Try';
+  const description = 'Finished Connections and want another? Eight daily category and grouping games to play in your browser, including one played on a Venn diagram.';
+  return head({ title, description, canonical: `${SITE}/games-like-connections/` }) + `  <h1>Games like NYT Connections</h1>
+  <p class="sub">Finished today's Connections? Here are eight daily games about finding what things have in common. We make the first one, so we're biased about it.</p>
+  <section class="board">
+    <span class="level">Our game</span>
+    <h2>Common Ground</h2>
+    <p>Connections puts each word in one group. Common Ground uses a three-circle Venn diagram, so the answers belong in more than one category at once. You get eight tiles: one for each pair of categories, one for the center that fits all three, and four decoys.</p>
+    <p>There are three puzzles a day (Easy, Medium and Hard). It's free and there's no login.</p>
+    <a class="cta" href="/">Play today's puzzle</a>
+  </section>
+${SIMILAR.map(([name, url, copy]) => `  <section class="board">\n    <h2><a href="${url}" rel="noopener">${esc(name)}</a></h2>\n    <p>${esc(copy)}</p>\n  </section>`).join('\n')}
+  <p class="foot">Common Ground isn't affiliated with The New York Times or the other games listed here.</p>
+` + foot;
+}
+
 function sitemap() {
   const race = ['', 'how-to-play/', 'sailing-game/', 'jet-ski-game/', 'hoverboard-game/', 'hang-gliding-game/', 'snowboarding-game/'].map((p) => `${SITE}/regatta/${p}`); // Ghost Regatta, the daily racing game
-  const urls = [`${SITE}/`, `${SITE}/puzzles/`, ...race, ...days.map((d) => `${SITE}/puzzles/${d.date}/`)];
+  const urls = [`${SITE}/`, `${SITE}/puzzles/`, `${SITE}/puzzles/today/`, `${SITE}/games-like-connections/`, ...race, ...days.map((d) => `${SITE}/puzzles/${d.date}/`)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 }
 
@@ -186,5 +243,12 @@ days.forEach((set, i) => {
 });
 fs.mkdirSync(path.join(outDir, 'puzzles'), { recursive: true });
 fs.writeFileSync(path.join(outDir, 'puzzles', 'index.html'), indexPage(), 'utf8');
+const live = SETS.find((s) => s.date === today);
+if (live && STAGES.every(([k]) => live[k])) {
+  fs.mkdirSync(path.join(outDir, 'puzzles', 'today'), { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'puzzles', 'today', 'index.html'), todayPage(live), 'utf8');
+}
+fs.mkdirSync(path.join(outDir, 'games-like-connections'), { recursive: true });
+fs.writeFileSync(path.join(outDir, 'games-like-connections', 'index.html'), similarPage(), 'utf8');
 fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap(), 'utf8');
 console.log(`today=${today} pages=${written} newest=${days[0] && days[0].date} oldest=${days[days.length - 1] && days[days.length - 1].date}`);

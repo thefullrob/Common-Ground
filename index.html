@@ -31,6 +31,13 @@
   <meta name="twitter:title" content="Common Ground: The Daily Venn Diagram Word Game" />
   <meta name="twitter:description" content="A free daily word game played on a Venn diagram. Sort eight tiles into three overlapping categories. Three new puzzles every day, no login, about two minutes." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/thefullrob/Common-Ground/main/social-post-today.png?v=20270101" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebSite","@id":"https://commongroundpuzzle.com/#website","url":"https://commongroundpuzzle.com/","name":"Common Ground","alternateName":["Common Ground Puzzle","commongroundpuzzle.com"],"publisher":{"@id":"https://commongroundpuzzle.com/#org"}},
+    {"@type":"Organization","@id":"https://commongroundpuzzle.com/#org","name":"Common Ground Puzzle","url":"https://commongroundpuzzle.com/","logo":"https://commongroundpuzzle.com/icon-512.png","sameAs":["https://www.instagram.com/commongroundpuzzle/"]},
+    {"@type":["VideoGame","WebApplication"],"name":"Common Ground","alternateName":"Common Ground Puzzle","url":"https://commongroundpuzzle.com/","description":"A free daily word game played on a Venn diagram. Sort eight tiles into three overlapping categories.","image":"https://commongroundpuzzle.com/icon-512.png","genre":["Word game","Puzzle"],"applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","playMode":"SinglePlayer","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://commongroundpuzzle.com/#org"}}
+  ]}
+  </script>
   <title>Common Ground: The Daily Venn Diagram Word Game</title>
       <style>
     :root {
@@ -1320,6 +1327,11 @@
     .also-daily.quiet a:hover { color: #4f311e; text-decoration: underline; text-underline-offset: 3px; }
     .also-daily.quiet strong { color: #4f311e; }
     .also-daily strong { color: #162033; font-weight: 700; }
+    .h1-tag { display: block; margin-top: 4px; font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.78rem; line-height: 1.2; letter-spacing: 0.02em; font-weight: 700; color: #6b4a2f; text-transform: none; }
+    .about-game { width: min(470px, 100%); margin: 22px auto 0; padding: 0 8px; text-align: center; font-size: 0.9rem; line-height: 1.5; color: #475569; }
+    .about-game h2 { margin: 0 0 6px; font-size: 1rem; color: #162033; }
+    .about-game p { margin: 0 0 6px; }
+    .about-game a { color: #51341f; font-weight: 700; display: inline-block; padding: 8px 6px; text-underline-offset: 3px; }
     .business-contact { text-align: center; margin: 16px 0 8px; font-size: 0.8rem; line-height: 1.5; }
     .business-contact a { color: #475569; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 10px 8px; }
     .business-contact a:hover { color: #162033; }
@@ -1329,7 +1341,6 @@
 <body class="app-loading">
   <div class="app">
     <section class="card top">
-      <h1>COMMON GROUND</h1>
       <div class="top-row">
         <div class="subtitle" id="subtitle">Today</div>
         <div class="nav-row">
@@ -1354,7 +1365,7 @@
     </section>
 
     <section class="card game">
-      <div class="game-wordmark">COMMON GROUND</div>
+      <h1 class="game-wordmark">COMMON GROUND <span class="h1-tag">Daily Venn Diagram Word Game</span></h1>
       <div class="stage-row">
         <button id="easy-btn" class="stage-btn active">Easy</button>
         <button id="medium-btn" class="stage-btn locked" disabled>Medium</button>
@@ -1400,7 +1411,12 @@
   </div>
 
   <div class="also-daily"><a href="/regatta/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.2 3v12.6H3.6C6 8.700 8 5 11.200 3z" fill="#e5322d"/><path d="M12.700 5.400c4.200 3.600 5.700 6.500 6.700 10.200h-6.700z" fill="#f2b81f"/><path d="M2.800 17.200h18.400l-2.300 3.800H5.200z" fill="#162033"/></svg><span><strong>Ghost Regatta</strong>, a quick daily boat race</span></a></div>
-  <footer class="business-contact"><a href="/puzzles/">Past puzzles &amp; answers</a> <span aria-hidden="true">·</span> <a href="mailto:robert@hartfordnoodles.com?subject=Common%20Ground%20Business%20Inquiry">Business &amp; acquisition inquiries</a></footer>
+  <section class="about-game">
+    <h2>A daily word game for fans of Connections and Wordle</h2>
+    <p>Sort eight tiles into three overlapping categories. Four fit the overlaps, four are decoys. Three free puzzles a day, no login.</p>
+    <p><a href="/puzzles/today/">Today's hints</a> <a href="/games-like-connections/">Games like Connections</a></p>
+  </section>
+  <footer class="business-contact"><a href="/puzzles/">Past puzzles &amp; answers</a> <span aria-hidden="true">·</span> <a href="https://www.instagram.com/commongroundpuzzle/" rel="me noopener" target="_blank">Instagram</a> <span aria-hidden="true">·</span> <a href="mailto:robert@hartfordnoodles.com?subject=Common%20Ground%20Business%20Inquiry">Business &amp; acquisition inquiries</a></footer>
 
   <div class="modal-overlay" id="tile-info-modal" hidden>
     <div class="tile-info-panel tile-info-modal-card" id="tile-info-panel" role="dialog" aria-modal="true" aria-labelledby="tile-info-title">
@@ -1614,7 +1630,7 @@
   </div>
 
   <script src="daily-sets-reviewed.js"></script>
-  <script src="app.js?v=20261015a"></script>
+  <script src="app.js?v=20270102a"></script>
   <script>
   // Ghost Regatta card in the end-of-day pop-ups: today's scenery, and a nod to anyone already on a streak
   (function () {

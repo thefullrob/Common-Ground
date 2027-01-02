@@ -38,7 +38,7 @@ jobs:
 
       - name: Commit new pages
         run: |
-          git add puzzles sitemap.xml
+          git add puzzles games-like-connections sitemap.xml
           if git diff --cached --quiet; then
             echo "Puzzle pages already up to date."
             exit 0

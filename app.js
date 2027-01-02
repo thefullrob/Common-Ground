@@ -335,6 +335,8 @@ const PUZZLE_SUBMIT_EMAIL = "robert@hartfordnoodles.com";
 const STATS_KEY = "common-ground-stats-v2";
 // Share metadata: update these three values if you ever refresh the public branding.
 const APP_URL = "https://commongroundpuzzle.com/";
+// Shared links carry a tag so Analytics can show how many visits come from players sharing.
+const SHARE_URL = `${APP_URL}?utm_source=share`;
 const SHARE_TITLE = "Common Ground: The Daily Connection Game";
 const SHARE_DESCRIPTION = "Find the hidden overlap between three categories. Play today's puzzle in under 2 minutes.";
 const DAILY_SETS = [...(window.COMMON_GROUND_DAILY_SETS || [])].sort((a, b) => a.date.localeCompare(b.date));
@@ -1093,14 +1095,27 @@ function getShareSummaryLine() {
 }
 // Share-sheet text stays lean because rich previews already show the title and art.
 // Clipboard text keeps a slightly clearer CTA because it may travel without a preview.
+function buildStageGrid(stage, record) {
+  const maxLives = STAGE_TRIES[stage] || BASE_LIVES;
+  if (record.status !== "solved") return "\u{1F7E5}".repeat(maxLives);
+  const tries = record.tries || 1;
+  return Array.from({ length: maxLives }, (_, index) => index + 1 === tries ? "\u{1F7E9}" : index + 1 < tries ? "\u{1F7E5}" : "\u{2B1C}").join("");
+}
+// Every board finished that day, one line each: "Easy" then its squares.
+function buildDayShareLines(day = getActiveDate()) {
+  return getAvailableStages(day)
+    .map((stage) => ({ stage, record: getStageRecord(day, stage) }))
+    .filter(({ record }) => record?.status === "solved" || record?.status === "failed")
+    .map(({ stage, record }) => `${capitalize(stage)} ${buildStageGrid(stage, record)}`);
+}
 function buildShareText(mode = "web") {
-  const grid = buildShareGrid();
-  const summary = getShareSummaryLine();
   const challenge = state?.solved ? "Think you can beat me?" : "Think you can crack it?";
-  if (mode === "clipboard") {
-    return `${grid}\n${summary}\n\n${challenge}\nPlay at:\n${APP_URL}`;
-  }
-  return `${grid}\n${summary}\n\n${challenge}`;
+  const lines = state?.practiceMode ? [] : buildDayShareLines();
+  const results = lines.length
+    ? `Common Ground #${getPuzzleNumber(getActiveDate())}\n${lines.join("\n")}`
+    : `${buildShareGrid()}\n${getShareSummaryLine()}`;
+  const text = `${results}\n\n${challenge}`;
+  return mode === "clipboard" ? `${text}\n${SHARE_URL}` : text;
 }
 function shouldUseNativeShare() {
   const ua = navigator.userAgent || "";
@@ -1126,7 +1141,7 @@ function updateShareUi() {
 async function copyShareResults(event) {
   const shareText = buildShareText("web");
   const clipboardText = buildShareText("clipboard");
-  const url = APP_URL;
+  const url = SHARE_URL;
   const sourceMap = {
     "share-btn": "share_panel",
     "daily-complete-share": "daily_complete_modal",
